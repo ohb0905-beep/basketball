@@ -80,6 +80,11 @@ export default function RootLayout({
   return (
     <html lang="ko" suppressHydrationWarning>
       <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1093276138771824"
+          crossOrigin="anonymous"
+        />
         <link
           rel="stylesheet"
           as="style"
