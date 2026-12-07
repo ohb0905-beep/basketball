@@ -11,7 +11,7 @@ export default function PrivacyPolicyPage() {
   return (
     <LegalDocumentLayout
       title="개인정보처리방침"
-      updatedAt="2026.11.26"
+      updatedAt="2026.12.07"
       currentPath="/privacy"
     >
       <p>
@@ -127,7 +127,62 @@ export default function PrivacyPolicyPage() {
 
       <section className="space-y-2">
         <h2 className="text-[16px] font-bold text-[var(--t-g900)]">
-          6. 방침 변경 및 문의
+          6. 광고와 쿠키
+        </h2>
+        <p>
+          본 서비스는 Google AdSense를 통해 광고를 게재할 수 있습니다. 광고가
+          게재되는 경우 아래 내용이 적용됩니다.
+        </p>
+        <ul className="list-disc pl-5 space-y-1 text-[var(--t-g700)]">
+          <li>
+            Google을 포함한 제3자 광고 사업자는 쿠키를 사용해 이용자가 본
+            서비스나 다른 웹사이트를 방문한 기록을 바탕으로 광고를 게재합니다.
+          </li>
+          <li>
+            Google은 광고 쿠키를 사용해 Google과 파트너가 본 서비스 및 인터넷의
+            다른 사이트 방문 기록을 바탕으로 이용자에게 맞춤 광고를 게재할 수
+            있도록 합니다.
+          </li>
+          <li>
+            이용자는{' '}
+            <a
+              href="https://adssettings.google.com"
+              rel="noopener"
+              className="font-medium text-[var(--t-g900)] underline underline-offset-4"
+            >
+              Google 광고 설정
+            </a>
+            에서 맞춤 광고를 끌 수 있고,{' '}
+            <a
+              href="https://www.aboutads.info/choices"
+              rel="noopener"
+              className="font-medium text-[var(--t-g900)] underline underline-offset-4"
+            >
+              www.aboutads.info
+            </a>
+            에서 다른 제3자 사업자의 맞춤 광고 쿠키도 거부할 수 있습니다.
+          </li>
+          <li>
+            Google이 정보를 어떻게 사용하는지는{' '}
+            <a
+              href="https://policies.google.com/technologies/partner-sites"
+              rel="noopener"
+              className="font-medium text-[var(--t-g900)] underline underline-offset-4"
+            >
+              Google 파트너 사이트 데이터 사용 안내
+            </a>
+            에서 확인할 수 있습니다.
+          </li>
+          <li>
+            브라우저 설정에서 쿠키 저장을 거부할 수 있으며, 이 경우에도 게임
+            이용에는 지장이 없습니다.
+          </li>
+        </ul>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-[16px] font-bold text-[var(--t-g900)]">
+          7. 방침 변경 및 문의
         </h2>
         <p>
           서비스 기능 변경 등에 따라 본 방침이 수정될 경우 본 페이지를 통해

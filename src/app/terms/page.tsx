@@ -11,7 +11,7 @@ export default function TermsOfServicePage() {
   return (
     <LegalDocumentLayout
       title="이용약관"
-      updatedAt="2026.11.26"
+      updatedAt="2026.12.07"
       currentPath="/terms"
     >
       <p>
@@ -28,7 +28,7 @@ export default function TermsOfServicePage() {
           본 서비스는 별도의 회원가입 없이 웹 브라우저에서 무료로 즐길 수 있는
           농구 커리어 시뮬레이션 게임입니다. 게임 내 경기 결과, 선수 성장,
           드래프트, 수상 및 서사는 시뮬레이션 규칙과 확률 모델에 따라
-          생성됩니다.
+          생성됩니다. 본 서비스에는 Google AdSense 광고가 게재될 수 있습니다.
         </p>
       </section>
 
