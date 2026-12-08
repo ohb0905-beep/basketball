@@ -43,7 +43,13 @@ export function BestFiveCourt() {
   const hofList = useCareerStore((s) => s.hofList);
   const recordBook = useCareerStore((s) => s.recordBook);
   const openHofRetrospective = useCareerStore((s) => s.openHofRetrospective);
+  const removeHallOfFameEntry = useCareerStore((s) => s.removeHallOfFameEntry);
   const [selectedEntry, setSelectedEntry] = useState<HallOfFameEntry | null>(null);
+  const [confirmingRemove, setConfirmingRemove] = useState(false);
+  const closeEntry = () => {
+    setSelectedEntry(null);
+    setConfirmingRemove(false);
+  };
   const [compendiumTab, setCompendiumTab] = useState<'TIERS' | 'RECORDS'>('TIERS');
   const [selectedRecordLeague, setSelectedRecordLeague] = useState<LeagueId>('NBA');
   const [showResetSheet, setShowResetSheet] = useState(false);
@@ -451,7 +457,7 @@ export function BestFiveCourt() {
             ? `${selectedEntry.primaryPos} · ${selectedEntry.legacyTitle}`
             : undefined
         }
-        onClose={() => setSelectedEntry(null)}
+        onClose={closeEntry}
       >
         {selectedEntry && (
           <div className="space-y-5">
@@ -566,7 +572,7 @@ export function BestFiveCourt() {
               data-testid="open-hof-retrospective-btn"
               onClick={() => {
                 const entryId = selectedEntry.id;
-                setSelectedEntry(null);
+                closeEntry();
                 openHofRetrospective(entryId);
               }}
               className="t-cta gap-2"
@@ -574,6 +580,47 @@ export function BestFiveCourt() {
               <Play className="w-4 h-4 fill-current" />
               <span>커리어 회고 다시 보기</span>
             </button>
+
+            {!confirmingRemove ? (
+              <button
+                type="button"
+                data-testid="request-hof-remove-btn"
+                onClick={() => setConfirmingRemove(true)}
+                className="t-cta-sub gap-1.5 hover:text-[var(--t-up)]"
+              >
+                <Trash2 className="w-4 h-4" />
+                <span>명예의 전당에서 제거</span>
+              </button>
+            ) : (
+              <div className="p-4 rounded-2xl bg-[var(--t-g100)] space-y-3">
+                <p className="text-[14px] font-bold text-[var(--t-up)]">
+                  {selectedEntry.name} 선수를 제거할까요?
+                </p>
+                <p className="text-[12px] text-[var(--t-g600)] leading-relaxed">
+                  제거한 선수는 JSON 백업이 없으면 복구할 수 없습니다.
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setConfirmingRemove(false)}
+                    className="t-cta-sub"
+                  >
+                    취소
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="confirm-hof-remove-btn"
+                    onClick={() => {
+                      removeHallOfFameEntry(selectedEntry.id);
+                      closeEntry();
+                    }}
+                    className="w-full min-h-[48px] rounded-2xl bg-[var(--t-up)] text-white text-[14px] font-bold cursor-pointer t-tap"
+                  >
+                    제거
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         )}
       </Modal>

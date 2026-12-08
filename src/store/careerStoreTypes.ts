@@ -108,6 +108,7 @@ export interface CareerStoreState {
   dismissInternationalSummary: () => void;
   resetRecordBookOnly: () => void;
   resetHallOfFameOnly: () => void;
+  removeHallOfFameEntry: (entryId: string) => void;
   resetAllGameData: () => void;
   resetByScope: (scope: ResetScope) => void;
 }
