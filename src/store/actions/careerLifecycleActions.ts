@@ -62,7 +62,7 @@ import type {
   ToastMessage,
 } from '../careerStoreTypes';
 
-export type CareerLifecycleActions = Pick<CareerStoreState, 'startNewCareer' | 'triggerRetirement' | 'completeRetirementAndReturnHome' | 'resetActiveCareer' | 'resetRecordBookOnly' | 'declareNationalTeamRetirement' | 'resetHallOfFameOnly' | 'resetAllGameData' | 'resetByScope'>;
+export type CareerLifecycleActions = Pick<CareerStoreState, 'startNewCareer' | 'triggerRetirement' | 'completeRetirementAndReturnHome' | 'resetActiveCareer' | 'resetRecordBookOnly' | 'declareNationalTeamRetirement' | 'resetHallOfFameOnly' | 'removeHallOfFameEntry' | 'resetAllGameData' | 'resetByScope'>;
 
 export function createCareerLifecycleActions(
   set: CareerStoreSet,
@@ -477,6 +477,20 @@ export function createCareerLifecycleActions(
           title: '명예의 전당 초기화 완료',
           description:
             '헌액된 은퇴 선수와 올타임 베스트 5 목록을 모두 비웠습니다.',
+          tone: 'emerald',
+        },
+      });
+    },
+
+    removeHallOfFameEntry: (entryId) => {
+      const target = get().hofList.find((entry) => entry.id === entryId);
+      if (!target) return;
+      set({
+        hofList: get().hofList.filter((entry) => entry.id !== entryId),
+        toast: {
+          id: `TOAST_${Date.now()}`,
+          title: '명예의 전당에서 제거',
+          description: `${target.name} 선수를 명예의 전당에서 제거했습니다.`,
           tone: 'emerald',
         },
       });
