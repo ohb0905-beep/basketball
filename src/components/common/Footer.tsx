@@ -45,7 +45,7 @@ export function Footer({
           wide ? 'max-w-[760px]' : 'max-w-[560px]'
         }`}
       >
-        {/* 1행: 게임 버전 + 법적 필수 정책 링크 + 문의/피드백 */}
+        {/* 1행: 게임 버전 + 소개·가이드·사이트맵 + 법적 필수 정책 링크 + 문의/피드백 */}
         <div className="flex flex-wrap items-center justify-center sm:justify-between gap-x-4 gap-y-1">
           <span className="inline-flex items-center gap-1.5">
             <span
@@ -78,6 +78,42 @@ export function Footer({
             aria-label="정책 및 문의"
             className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5"
           >
+            <a
+              href="https://home.roadtomvp.com/about"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="footer-about-link"
+              className="min-h-[36px] px-1.5 inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
+            >
+              서비스 소개
+            </a>
+            <span className="text-[var(--t-g400)] select-none" aria-hidden="true">
+              ·
+            </span>
+            <a
+              href="https://home.roadtomvp.com/guide#mvp"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="footer-guide-link"
+              className="min-h-[36px] px-1.5 inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
+            >
+              이용 가이드
+            </a>
+            <span className="text-[var(--t-g400)] select-none" aria-hidden="true">
+              ·
+            </span>
+            <a
+              href="/sitemap.xml"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="footer-sitemap-link"
+              className="min-h-[36px] px-1.5 inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
+            >
+              사이트맵
+            </a>
+            <span className="text-[var(--t-g400)] select-none" aria-hidden="true">
+              ·
+            </span>
             <a
               href="/privacy"
               target="_blank"
