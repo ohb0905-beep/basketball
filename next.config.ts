@@ -39,6 +39,13 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // 서비스 소개·이용 가이드는 홈페이지(home.roadtomvp.com)에 있습니다. 이 주소로 들어와도 그곳으로 보냅니다.
+  async redirects() {
+    return [
+      { source: '/about', destination: 'https://home.roadtomvp.com/about', permanent: false },
+      { source: '/guide', destination: 'https://home.roadtomvp.com/guide#mvp', permanent: false },
+    ];
+  },
   transpilePackages: ['motion'],
   webpack: (config, {dev}) => {
     // HMR is disabled in AI Studio via DISABLE_HMR env var.
