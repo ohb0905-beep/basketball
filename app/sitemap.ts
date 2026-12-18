@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const deployedAt = new Date();
   return [
     ...['', '/patch-notes', '/privacy', '/terms'].map((path) => ({ url: `${NEW_SITE_ORIGIN}${path}` })),
-    ...['/about', '/guide'].map((path) => ({
+    ...['/about', '/guide', '/mvp-guide', '/manager-guide'].map((path) => ({
       url: `https://home.roadtomvp.com${path}`,
       lastModified: deployedAt,
     })),
