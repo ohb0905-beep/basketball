@@ -103,6 +103,30 @@ export function Footer({
               ·
             </span>
             <a
+              href="https://home.roadtomvp.com/mvp-guide"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="footer-mvp-guide-link"
+              className="min-h-[36px] px-1.5 inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
+            >
+              로드투MVP 공략
+            </a>
+            <span className="text-[var(--t-g400)] select-none" aria-hidden="true">
+              ·
+            </span>
+            <a
+              href="https://home.roadtomvp.com/manager-guide"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="footer-manager-guide-link"
+              className="min-h-[36px] px-1.5 inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
+            >
+              감독모드 공략
+            </a>
+            <span className="text-[var(--t-g400)] select-none" aria-hidden="true">
+              ·
+            </span>
+            <a
               href="/privacy"
               target="_blank"
               rel="noopener noreferrer"
