@@ -45,125 +45,128 @@ export function Footer({
           wide ? 'max-w-[760px]' : 'max-w-[560px]'
         }`}
       >
-        {/* 1행: 게임 버전 + 소개·가이드 + 법적 필수 정책 링크 + 문의/피드백 */}
-        <div className="flex flex-wrap items-center justify-center sm:justify-between gap-x-4 gap-y-1">
-          <span className="inline-flex items-center gap-1.5">
-            <span
-              data-testid="footer-game-version"
-              className="text-[12px] font-medium text-[var(--t-g500)] tabular-nums"
-            >
-              v{GAME_VERSION}
+        {/* 링크 그룹: 비슷한 것끼리 세로 나열 */}
+        <div className="flex flex-wrap justify-center sm:justify-between gap-x-8 gap-y-4">
+          <div className="flex flex-col items-center sm:items-start">
+            <span className="inline-flex items-center gap-1.5 min-h-[32px]">
+              <span
+                data-testid="footer-game-version"
+                className="text-[12px] font-medium text-[var(--t-g500)] tabular-nums"
+              >
+                v{GAME_VERSION}
+              </span>
+              <a
+                href="/patch-notes"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="footer-patch-notes-link"
+                onClick={() => markPatchNotesSeen()}
+                className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors gap-1"
+              >
+                패치노트
+                {showPatchBadge && (
+                  <span
+                    data-testid="footer-patch-notes-badge"
+                    className="rounded-full bg-[var(--t-accent-soft)] px-1.5 py-px text-[10px] font-bold leading-[14px] text-[var(--t-accent-ink)] no-underline"
+                  >
+                    NEW
+                  </span>
+                )}
+              </a>
             </span>
-            <a
-              href="/patch-notes"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="footer-patch-notes-link"
-              onClick={() => markPatchNotesSeen()}
-              className="min-h-[36px] px-1.5 inline-flex items-center gap-1 font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
-            >
-              패치노트
-              {showPatchBadge && (
-                <span
-                  data-testid="footer-patch-notes-badge"
-                  className="rounded-full bg-[var(--t-accent-soft)] px-1.5 py-px text-[10px] font-bold leading-[14px] text-[var(--t-accent-ink)] no-underline"
-                >
-                  NEW
-                </span>
-              )}
-            </a>
-          </span>
+          </div>
 
-          <nav
-            aria-label="정책 및 문의"
-            className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5"
-          >
-            <a
-              href="https://home.roadtomvp.com/about"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="footer-about-link"
-              className="min-h-[36px] px-1.5 inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
-            >
-              서비스 소개
-            </a>
-            <span className="text-[var(--t-g400)] select-none" aria-hidden="true">
-              ·
-            </span>
-            <a
-              href="https://home.roadtomvp.com/guide#mvp"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="footer-guide-link"
-              className="min-h-[36px] px-1.5 inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
-            >
-              이용 가이드
-            </a>
-            <span className="text-[var(--t-g400)] select-none" aria-hidden="true">
-              ·
-            </span>
-            <a
-              href="https://home.roadtomvp.com/mvp-guide"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="footer-mvp-guide-link"
-              className="min-h-[36px] px-1.5 inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
-            >
-              로드투MVP 공략
-            </a>
-            <span className="text-[var(--t-g400)] select-none" aria-hidden="true">
-              ·
-            </span>
-            <a
-              href="https://home.roadtomvp.com/manager-guide"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="footer-manager-guide-link"
-              className="min-h-[36px] px-1.5 inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
-            >
-              감독모드 공략
-            </a>
-            <span className="text-[var(--t-g400)] select-none" aria-hidden="true">
-              ·
-            </span>
-            <a
-              href="/privacy"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="footer-privacy-link"
-              className="min-h-[36px] px-1.5 inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
-            >
-              개인정보처리방침
-            </a>
-            <span className="text-[var(--t-g400)] select-none" aria-hidden="true">
-              ·
-            </span>
-            <a
-              href="/terms"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="footer-terms-link"
-              className="min-h-[36px] px-1.5 inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
-            >
-              이용약관
-            </a>
+          <nav aria-label="바로가기" className="flex flex-col items-center sm:items-start">
+            <span className="min-h-[32px] inline-flex items-center font-bold text-[var(--t-g500)]">바로가기</span>
+              <a
+                href="https://home.roadtomvp.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="footer-home-link"
+                className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
+              >
+                홈페이지
+              </a>
+              <a
+                href="https://manager.roadtomvp.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="footer-manager-link"
+                className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
+              >
+                감독모드(BETA)
+              </a>
+          </nav>
+
+          <nav aria-label="공략과 가이드" className="flex flex-col items-center sm:items-start">
+            <span className="min-h-[32px] inline-flex items-center font-bold text-[var(--t-g500)]">공략·가이드</span>
+              <a
+                href="https://home.roadtomvp.com/guide#mvp"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="footer-guide-link"
+                className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
+              >
+                이용 가이드
+              </a>
+              <a
+                href="https://home.roadtomvp.com/mvp-guide"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="footer-mvp-guide-link"
+                className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
+              >
+                로드투MVP 공략
+              </a>
+              <a
+                href="https://home.roadtomvp.com/manager-guide"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="footer-manager-guide-link"
+                className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
+              >
+                감독모드 공략
+              </a>
+          </nav>
+
+          <nav aria-label="정책 및 문의" className="flex flex-col items-center sm:items-start">
+            <span className="min-h-[32px] inline-flex items-center font-bold text-[var(--t-g500)]">정책·문의</span>
+              <a
+                href="https://home.roadtomvp.com/about"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="footer-about-link"
+                className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
+              >
+                서비스 소개
+              </a>
+              <a
+                href="/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="footer-privacy-link"
+                className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
+              >
+                개인정보처리방침
+              </a>
+              <a
+                href="/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="footer-terms-link"
+                className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
+              >
+                이용약관
+              </a>
             {onRequestFeedbackModal && (
-              <>
-                <span
-                  className="text-[var(--t-g400)] select-none"
-                  aria-hidden="true"
-                >
-                  ·
-                </span>
-                <button
-                  type="button"
-                  data-testid="footer-feedback-btn"
-                  onClick={onRequestFeedbackModal}
-                  className="min-h-[36px] px-1.5 inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap cursor-pointer transition-colors"
-                >
-                  문의 / 피드백
-                </button>
-              </>
+              <button
+                type="button"
+                data-testid="footer-feedback-btn"
+                onClick={onRequestFeedbackModal}
+                className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors cursor-pointer"
+              >
+                문의 / 피드백
+              </button>
             )}
           </nav>
         </div>
