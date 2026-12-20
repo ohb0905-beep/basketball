@@ -698,6 +698,8 @@ export const ko = {
   'home.HeroSection.2': '고교 신입생으로 시작해 드래프트와 파이널 우승, 영구결번에 도전하는 농구 커리어 시뮬레이션',
   'home.HeroSection.3': '새 선수 만들기',
   'home.HeroSection.4': '{name} 이어하기',
+  'home.HeroSection.5': '감독 모드',
+  'home.HeroSection.6': '직접 팀을 맡아 전술을 짜고 시즌을 운영해보세요',
   // ── src/components/pwa/InstallGuideBanner.tsx
   'pwa.InstallGuideBanner.1': '홈 화면에 앱으로 추가하기',
   'pwa.InstallGuideBanner.2': '주소창 없이 전체 화면으로, 인터넷이 약해도 바로 열립니다.',
@@ -860,6 +862,10 @@ export const ko = {
   'retirement.RetirementCeremony.89': '커리어 카드',
   'retirement.RetirementCeremony.90': '명예의 전당 헌액 후 홈으로',
   'retirement.RetirementCeremony.91': '새 유망주 바로 시작',
+  'retirement.RetirementCeremony.92': '선수는 은퇴했지만, 농구는 끝나지 않았습니다',
+  'retirement.RetirementCeremony.93': '감독 모드에서 직접 팀을 맡아 전술을 짜고, 시즌을 운영해보세요. 선수 모드 기록은 그대로 남아 있습니다.',
+  'retirement.RetirementCeremony.94': '감독 모드 시작하기',
+  'retirement.RetirementCeremony.95': '나중에 할게요',
   // ── src/components/retirement/RetirementSurveyModal.tsx
   'retirement.RetirementSurveyModal.1': '설문에 참여해 주셔서 감사합니다',
   'retirement.RetirementSurveyModal.2': '다음 밸런스 조정에 꼭 반영하겠습니다.',
