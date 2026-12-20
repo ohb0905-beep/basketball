@@ -860,6 +860,10 @@ export const ko = {
   'retirement.RetirementCeremony.89': '커리어 카드',
   'retirement.RetirementCeremony.90': '명예의 전당 헌액 후 홈으로',
   'retirement.RetirementCeremony.91': '새 유망주 바로 시작',
+  'retirement.RetirementCeremony.92': '선수는 은퇴했지만, 농구는 끝나지 않았습니다',
+  'retirement.RetirementCeremony.93': '감독 모드에서 직접 팀을 맡아 전술을 짜고, 시즌을 운영해보세요. 선수 모드 기록은 그대로 남아 있습니다.',
+  'retirement.RetirementCeremony.94': '감독 모드 시작하기',
+  'retirement.RetirementCeremony.95': '나중에 할게요',
   // ── src/components/retirement/RetirementSurveyModal.tsx
   'retirement.RetirementSurveyModal.1': '설문에 참여해 주셔서 감사합니다',
   'retirement.RetirementSurveyModal.2': '다음 밸런스 조정에 꼭 반영하겠습니다.',

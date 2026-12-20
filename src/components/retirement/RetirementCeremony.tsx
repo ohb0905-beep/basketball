@@ -330,6 +330,62 @@ function SeasonStatsTable({ retro }: { retro: CareerRetrospective }) {
   );
 }
 
+const MANAGER_ENTRY_DISMISSED_KEY = 'roadtomvp:manager-entry-dismissed';
+
+function ManagerModeEntryCard() {
+  const [dismissed, setDismissed] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    try {
+      return window.localStorage.getItem(MANAGER_ENTRY_DISMISSED_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+
+  if (dismissed) return null;
+
+  const dismiss = () => {
+    try {
+      window.localStorage.setItem(MANAGER_ENTRY_DISMISSED_KEY, '1');
+    } catch {
+      // localStorage를 쓸 수 없는 환경에서는 이번 화면에서만 닫습니다.
+    }
+    setDismissed(true);
+  };
+
+  return (
+    <section
+      data-testid="manager-mode-entry-card"
+      className="t-card space-y-3 border border-[var(--t-accent)]/30"
+    >
+      <h3 className="text-[17px] font-bold tracking-[-0.02em] text-[var(--t-g900)] text-balance">
+        {t('retirement.RetirementCeremony.92')}
+      </h3>
+      <p className="text-[14px] text-[var(--t-g600)] leading-[1.7]">
+        {t('retirement.RetirementCeremony.93')}
+      </p>
+      <a
+        href="https://manager.roadtomvp.com/?ref=player-retirement"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-testid="manager-mode-entry-cta"
+        className="t-cta"
+      >
+        {t('retirement.RetirementCeremony.94')}
+      </a>
+      <div className="text-center">
+        <button
+          type="button"
+          onClick={dismiss}
+          className="text-[13px] font-semibold text-[var(--t-g500)] hover:text-[var(--t-g800)] cursor-pointer"
+        >
+          {t('retirement.RetirementCeremony.95')}
+        </button>
+      </div>
+    </section>
+  );
+}
+
 export function RetirementCeremony({
   replayEntry = null,
   onCloseReplay,
@@ -1055,6 +1111,8 @@ export function RetirementCeremony({
             </section>
           )}
 
+          <ManagerModeEntryCard />
+
           {/* 하단 액션 */}
           <div className="space-y-2.5 pt-2">
             <button
@@ -1093,3 +1151,4 @@ export function RetirementCeremony({
     </div>
   );
 }
+
