@@ -698,6 +698,8 @@ export const ko = {
   'home.HeroSection.2': '고교 신입생으로 시작해 드래프트와 파이널 우승, 영구결번에 도전하는 농구 커리어 시뮬레이션',
   'home.HeroSection.3': '새 선수 만들기',
   'home.HeroSection.4': '{name} 이어하기',
+  'home.HeroSection.5': '감독 모드',
+  'home.HeroSection.6': '직접 팀을 맡아 전술을 짜고 시즌을 운영해보세요',
   // ── src/components/pwa/InstallGuideBanner.tsx
   'pwa.InstallGuideBanner.1': '홈 화면에 앱으로 추가하기',
   'pwa.InstallGuideBanner.2': '주소창 없이 전체 화면으로, 인터넷이 약해도 바로 열립니다.',

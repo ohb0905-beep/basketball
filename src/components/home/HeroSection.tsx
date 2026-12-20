@@ -22,6 +22,26 @@ export function HeroSection({ onRequestResetModal }: HeroSectionProps = {}) {
       {/* 1.1.4 홈 화면 추가 안내 (휴대폰 브라우저에서만) */}
       <InstallGuideBanner />
 
+      {/* 감독모드 진입 배너 (메인 화면 상단) */}
+      <a
+        href="https://manager.roadtomvp.com/?ref=player-main"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-testid="home-manager-entry-banner"
+        className="min-h-[54px] px-4 rounded-2xl bg-[var(--t-accent-soft)] hover:bg-[var(--t-g200)] flex items-center justify-between gap-2 text-left cursor-pointer t-tap"
+      >
+        <div className="min-w-0">
+          <span className="flex items-center gap-1.5 text-[14px] font-bold text-[var(--t-g900)]">
+            {t('home.HeroSection.5')}
+            <span className="px-1.5 py-0.5 rounded-md bg-[var(--t-accent)] text-white text-[10px] font-bold leading-none">BETA</span>
+          </span>
+          <span className="block text-[12px] text-[var(--t-g600)] truncate">
+            {t('home.HeroSection.6')}
+          </span>
+        </div>
+        <ChevronRight className="w-5 h-5 text-[var(--t-g400)] shrink-0" />
+      </a>
+
       {/* 메인 히어로 카드 */}
       <section className="t-card space-y-6">
         <div className="space-y-2">
