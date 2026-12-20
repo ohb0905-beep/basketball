@@ -17,6 +17,7 @@ import {
   formatCurrencyDetailed,
 } from '../../../utils/formatters';
 import { Modal } from '../../common/Modal';
+import { t } from '../../../i18n';
 
 const PERSONAL_CARE_ITEMS: {
   id: PersonalCareId;
@@ -25,18 +26,18 @@ const PERSONAL_CARE_ITEMS: {
 }[] = [
   {
     id: 'BIOMECH_SKILL_LAB',
-    effect: '성장 +15% · 노쇠화 -15% 완화',
-    title: '바이오메카닉스 스킬 랩',
+    effect: t('dashboard.season.PersonalCareSheet.1'),
+    title: t('dashboard.season.PersonalCareSheet.2'),
   },
   {
     id: 'REHAB_LOAD_MGMT',
-    effect: '부상률 -48% · 결장 기간 단축',
-    title: '전담 재활 · 로드 매니지먼트',
+    effect: t('dashboard.season.PersonalCareSheet.3'),
+    title: t('dashboard.season.PersonalCareSheet.4'),
   },
   {
     id: 'SIGNATURE_SNEAKER_MARKETING',
-    effect: '스카우트 주가 +7 · 레거시 보너스',
-    title: '시그니처 스니커즈 런칭',
+    effect: t('dashboard.season.PersonalCareSheet.5'),
+    title: t('dashboard.season.PersonalCareSheet.6'),
   },
 ];
 
@@ -56,8 +57,8 @@ export function PersonalCareSheet({
     <>
       <Modal
         open={showPersonalCareSheet}
-        title="퍼스널 케어 · 에이전시"
-        subtitle={`보유 자산 ${formatCurrencyDetailed(effectiveCash)}`}
+        title={t('dashboard.season.PersonalCareSheet.7')}
+        subtitle={t('dashboard.season.PersonalCareSheet.8', { formatCurrencyDetailed: formatCurrencyDetailed(effectiveCash) })}
         onClose={() => setShowPersonalCareSheet(false)}
         testId="personal-care-desk"
       >
@@ -83,7 +84,7 @@ export function PersonalCareSheet({
                     {item.title}
                   </div>
                   <div className="text-[12px] text-[var(--t-g500)]">
-                    {allowedInLeague ? item.effect : '프로 리그 진출 시 해금'}
+                    {allowedInLeague ? item.effect : t('dashboard.season.PersonalCareSheet.9')}
                   </div>
                 </div>
                 <button
@@ -100,9 +101,9 @@ export function PersonalCareSheet({
                   }`}
                 >
                   {isPurchased
-                    ? '적용됨'
+                    ? t('dashboard.season.PersonalCareSheet.10')
                     : !allowedInLeague
-                    ? '잠김'
+                    ? t('dashboard.season.PersonalCareSheet.11')
                     : formatCurrencyDetailed(cost)}
                 </button>
               </div>

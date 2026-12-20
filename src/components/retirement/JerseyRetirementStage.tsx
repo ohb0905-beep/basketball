@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUp, RotateCcw } from 'lucide-react';
 import { JerseyCeremonySummary } from '../../types/game';
 import { TeamEmblem } from '../common/TeamEmblem';
+import { t } from '../../i18n';
 
 interface JerseyRetirementStageProps {
   playerName: string;
@@ -126,8 +127,8 @@ export function JerseyRetirementStage({
           <div className="w-full max-w-[360px] text-center space-y-3 pt-2">
             <p className="text-[13px] font-semibold text-[#fbbf24]">
               {isRaised
-                ? `${team.name} 아레나 천장에 #${jerseyNumber} 영구결번 헌액 완료`
-                : `${team.name} 영구결번 공식 게양식 대기 중`}
+                ? t('retirement.JerseyRetirementStage.1', { name: team.name, jerseyNumber })
+                : t('retirement.JerseyRetirementStage.2', { name: team.name })}
             </p>
 
             {!isRaised ? (
@@ -138,7 +139,7 @@ export function JerseyRetirementStage({
                 className="w-full min-h-[48px] px-5 rounded-xl bg-[#fbbf24] hover:bg-[#f59e0b] text-[#111318] text-[15px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors t-tap"
               >
                 <ArrowUp className="w-4 h-4 stroke-[2.5]" />
-                <span>영구결번 배너 천장 게양하기</span>
+                <span>{t('retirement.JerseyRetirementStage.3')}</span>
               </button>
             ) : (
               <button
@@ -148,7 +149,7 @@ export function JerseyRetirementStage({
                 className="min-h-[40px] px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white/85 text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors t-tap"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span>다시 게양 보기</span>
+                <span>{t('retirement.JerseyRetirementStage.4')}</span>
               </button>
             )}
           </div>
@@ -160,27 +161,25 @@ export function JerseyRetirementStage({
         <div className="grid grid-cols-4 gap-1 py-3 border-y border-[var(--t-g100)] text-center tabular-nums">
           <div>
             <span className="block text-[17px] font-bold text-[var(--t-g900)]">
-              {ceremony.honoredTeamSeasons}시즌
-            </span>
-            <span className="text-[11px] text-[var(--t-g500)]">구단 재적</span>
+              {t('retirement.JerseyRetirementStage.5', { honoredTeamSeasons: ceremony.honoredTeamSeasons })}</span>
+            <span className="text-[11px] text-[var(--t-g500)]">{t('retirement.JerseyRetirementStage.6')}</span>
           </div>
           <div>
             <span className="block text-[17px] font-bold text-[var(--t-g900)]">
               {ceremony.honoredTeamPoints.toLocaleString()}
             </span>
-            <span className="text-[11px] text-[var(--t-g500)]">구단 득점</span>
+            <span className="text-[11px] text-[var(--t-g500)]">{t('retirement.JerseyRetirementStage.7')}</span>
           </div>
           <div>
             <span className="block text-[17px] font-bold text-[var(--t-gold)]">
-              {ceremony.honoredTeamChamps}회
-            </span>
-            <span className="text-[11px] text-[var(--t-g500)]">우승</span>
+              {t('retirement.JerseyRetirementStage.8', { honoredTeamChamps: ceremony.honoredTeamChamps })}</span>
+            <span className="text-[11px] text-[var(--t-g500)]">{t('retirement.JerseyRetirementStage.9')}</span>
           </div>
           <div>
             <span className="block text-[17px] font-bold text-[var(--t-accent)]">
               {ceremony.honoredTeamMvps}/{ceremony.honoredTeamAllStars}
             </span>
-            <span className="text-[11px] text-[var(--t-g500)]">MVP/올스타</span>
+            <span className="text-[11px] text-[var(--t-g500)]">{t('retirement.JerseyRetirementStage.10')}</span>
           </div>
         </div>
 

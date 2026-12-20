@@ -7,6 +7,7 @@ import {
   CAREER_CARD_WIDTH,
   type CareerCardData,
 } from '../../lib/careerCard';
+import { t } from '../../i18n';
 
 /**
  * 1.3.0 은퇴 커리어 공유 카드 (1080×1350 고정)
@@ -81,8 +82,7 @@ export const CareerShareCard = forwardRef<HTMLDivElement, CareerShareCardProps>(
           <span style={{ fontSize: 36, fontWeight: 700, color: CARD_COLORS.gold, ...ellipsis }}>
             {data.legacyTitle}
           </span>
-          <span style={{ marginLeft: 'auto', fontSize: 30, fontWeight: 700, color: CARD_COLORS.sub }}>
-            레거시 {data.legacyScore}
+          <span style={{ marginLeft: 'auto', fontSize: 30, fontWeight: 700, color: CARD_COLORS.sub }}>{t('retirement.CareerShareCard.1', { legacyScore: data.legacyScore })}
           </span>
         </div>
 
@@ -96,9 +96,7 @@ export const CareerShareCard = forwardRef<HTMLDivElement, CareerShareCardProps>(
           </span>
         </div>
         <div style={{ marginTop: 16, fontSize: 32, fontWeight: 600, color: CARD_COLORS.sub }}>
-          {data.positionLabel} · {data.heightCm}cm · {data.yearSpan} · {data.seasonsPlayed}시즌 ·{' '}
-          {data.finalAge}세 은퇴
-        </div>
+          {t('retirement.CareerShareCard.2', { positionLabel: data.positionLabel, heightCm: data.heightCm, yearSpan: data.yearSpan, seasonsPlayed: data.seasonsPlayed, finalAge: data.finalAge })}</div>
 
         {/* 통산 평균 */}
         <div
@@ -110,10 +108,10 @@ export const CareerShareCard = forwardRef<HTMLDivElement, CareerShareCardProps>(
             display: 'flex',
           }}
         >
-          <StatBlock value={data.averages.ppg.toFixed(1)} label="득점" />
-          <StatBlock value={data.averages.rpg.toFixed(1)} label="리바운드" />
-          <StatBlock value={data.averages.apg.toFixed(1)} label="어시스트" />
-          <StatBlock value={String(data.peakOvr)} label="최고 OVR" />
+          <StatBlock value={data.averages.ppg.toFixed(1)} label={t('retirement.CareerShareCard.3')} />
+          <StatBlock value={data.averages.rpg.toFixed(1)} label={t('retirement.CareerShareCard.4')} />
+          <StatBlock value={data.averages.apg.toFixed(1)} label={t('retirement.CareerShareCard.5')} />
+          <StatBlock value={String(data.peakOvr)} label={t('retirement.CareerShareCard.6')} />
         </div>
 
         {/* 수상 */}
@@ -208,8 +206,7 @@ export const CareerShareCard = forwardRef<HTMLDivElement, CareerShareCardProps>(
                       ...ellipsis,
                     }}
                   >
-                    {stint.leagueShortName} · {stint.seasons}시즌
-                  </div>
+                    {t('retirement.CareerShareCard.7', { leagueShortName: stint.leagueShortName, seasons: stint.seasons })}</div>
                 </div>
               </React.Fragment>
             );
@@ -218,9 +215,7 @@ export const CareerShareCard = forwardRef<HTMLDivElement, CareerShareCardProps>(
 
         {/* 커리어 하이·전성기 */}
         {data.careerHighPts !== null && (
-          <div style={{ marginTop: 32, fontSize: 30, fontWeight: 600, color: CARD_COLORS.sub }}>
-            커리어 하이 {data.careerHighPts}점
-          </div>
+          <div style={{ marginTop: 32, fontSize: 30, fontWeight: 600, color: CARD_COLORS.sub }}>{t('retirement.CareerShareCard.8', { careerHighPts: data.careerHighPts })}</div>
         )}
         {data.peakSeasonLabel && (
           <div
@@ -231,8 +226,7 @@ export const CareerShareCard = forwardRef<HTMLDivElement, CareerShareCardProps>(
               color: CARD_COLORS.sub,
               ...ellipsis,
             }}
-          >
-            전성기 {data.peakSeasonLabel}
+          >{t('retirement.CareerShareCard.9', { peakSeasonLabel: data.peakSeasonLabel })}
           </div>
         )}
 

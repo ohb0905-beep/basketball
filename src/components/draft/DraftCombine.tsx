@@ -4,6 +4,7 @@ import React from 'react';
 import { ArrowLeft, Check } from 'lucide-react';
 import { useCareerStore } from '../../store/useCareerStore';
 import { PlayerStats } from '../../types/game';
+import { t } from '../../i18n';
 
 const COMBINE_DRILLS: {
   id: string;
@@ -13,20 +14,20 @@ const COMBINE_DRILLS: {
 }[] = [
   {
     id: 'DRILL_SHOOTING',
-    title: '3점 · 무빙 슈팅 쇼케이스',
-    effect: 'OUT +1 · 드래프트 평가 상승',
+    title: t('draft.DraftCombine.1'),
+    effect: t('draft.DraftCombine.2'),
     statKey: 'out',
   },
   {
     id: 'DRILL_ATHLETIC',
-    title: '버티컬 · 레인 어질리티',
-    effect: 'PHY +1 · 드래프트 평가 상승',
+    title: t('draft.DraftCombine.3'),
+    effect: t('draft.DraftCombine.4'),
     statKey: 'phy',
   },
   {
     id: 'DRILL_SCRIMMAGE',
-    title: '5대5 실전 스크리미지',
-    effect: 'PLY +1 · 드래프트 평가 상승',
+    title: t('draft.DraftCombine.5'),
+    effect: t('draft.DraftCombine.6'),
     statKey: 'ply',
   },
 ];
@@ -43,10 +44,10 @@ export function DraftCombine() {
   const cs = career.combineState;
   const projectedRound =
     cs.projectedPick <= 30
-      ? '1라운드'
+      ? t('draft.DraftCombine.7')
       : cs.projectedPick <= 58
-      ? '2라운드'
-      : '미지명 위험';
+      ? t('draft.DraftCombine.8')
+      : t('draft.DraftCombine.9');
 
   return (
     <div className="max-w-[560px] mx-auto px-4 pt-2 pb-28 space-y-3">
@@ -57,23 +58,18 @@ export function DraftCombine() {
           className="min-h-[40px] -ml-2 px-2 inline-flex items-center gap-1 text-[14px] font-semibold text-[var(--t-g600)] hover:text-[var(--t-g900)] cursor-pointer t-tap"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>드래프트 철회</span>
+          <span>{t('draft.DraftCombine.10')}</span>
         </button>
         <span className="text-[12px] font-semibold text-[var(--t-g500)] tabular-nums">
-          {career.seasonYear} 시카고 컴바인
-        </span>
+          {t('draft.DraftCombine.11', { seasonYear: career.seasonYear })}</span>
       </div>
 
       {/* 예상 지명 순위 카드 */}
       <section className="t-card space-y-3">
         <div className="flex items-baseline justify-between gap-3">
           <div>
-            <span className="text-[12px] font-bold text-[var(--t-accent-ink)]">
-              NBA 드래프트 컴바인
-            </span>
-            <h1 className="text-[22px] font-bold tracking-[-0.03em] text-[var(--t-g900)] mt-0.5">
-              예상 #{cs.projectedPick}순위
-            </h1>
+            <span className="text-[12px] font-bold text-[var(--t-accent-ink)]">{t('draft.DraftCombine.12')}</span>
+            <h1 className="text-[22px] font-bold tracking-[-0.03em] text-[var(--t-g900)] mt-0.5">{t('draft.DraftCombine.13', { projectedPick: cs.projectedPick })}</h1>
           </div>
           <span className="text-[14px] font-bold text-[var(--t-g600)] shrink-0">
             {projectedRound}
@@ -87,9 +83,7 @@ export function DraftCombine() {
       {/* 1. 드릴 측정 */}
       <section className="t-card space-y-3">
         <div className="flex items-baseline justify-between">
-          <h2 className="text-[16px] font-bold text-[var(--t-g900)]">
-            스킬 · 피지컬 측정
-          </h2>
+          <h2 className="text-[16px] font-bold text-[var(--t-g900)]">{t('draft.DraftCombine.14')}</h2>
           <span className="text-[12px] font-semibold text-[var(--t-g500)] tabular-nums">
             {cs.completedDrills.length} / 2
           </span>
@@ -123,12 +117,9 @@ export function DraftCombine() {
                 </div>
                 {done ? (
                   <span className="inline-flex items-center gap-1 text-[12px] font-bold text-[var(--t-ok)] shrink-0">
-                    <Check className="w-4 h-4" /> 완료
-                  </span>
+                    <Check className="w-4 h-4" />{' '}{t('draft.DraftCombine.15')}</span>
                 ) : (
-                  <span className="text-[13px] font-bold text-[var(--t-accent-ink)] shrink-0">
-                    측정
-                  </span>
+                  <span className="text-[13px] font-bold text-[var(--t-accent-ink)] shrink-0">{t('draft.DraftCombine.16')}</span>
                 )}
               </button>
             );
@@ -139,11 +130,9 @@ export function DraftCombine() {
       {/* 2. 구단 단장 인터뷰 */}
       <section className="t-card space-y-3">
         <div className="flex items-baseline justify-between">
-          <h2 className="text-[16px] font-bold text-[var(--t-g900)]">
-            구단 단장 인터뷰
-          </h2>
+          <h2 className="text-[16px] font-bold text-[var(--t-g900)]">{t('draft.DraftCombine.17')}</h2>
           {cs.interviewCompleted && (
-            <span className="text-[12px] font-bold text-[var(--t-ok)]">완료</span>
+            <span className="text-[12px] font-bold text-[var(--t-ok)]">{t('draft.DraftCombine.15')}</span>
           )}
         </div>
 
@@ -151,18 +140,18 @@ export function DraftCombine() {
           {[
             {
               id: 'CONFIDENT' as const,
-              label: '에이스 포부 어필',
-              quote: '“이번 드래프트 최고의 스틸 픽이 되겠습니다.”',
+              label: t('draft.DraftCombine.18'),
+              quote: t('draft.DraftCombine.19'),
             },
             {
               id: 'TEAM_FIRST' as const,
-              label: '팀 퍼스트 강조',
-              quote: '“수비와 궂은일부터 팀에 필요한 역할을 해내겠습니다.”',
+              label: t('draft.DraftCombine.20'),
+              quote: t('draft.DraftCombine.21'),
             },
             {
               id: 'ANALYTICAL' as const,
-              label: '전술 이해도 어필',
-              quote: '“스페이싱과 스위치 수비 시스템을 완벽히 이해합니다.”',
+              label: t('draft.DraftCombine.22'),
+              quote: t('draft.DraftCombine.23'),
             },
           ].map((ans) => (
             <button
@@ -194,9 +183,7 @@ export function DraftCombine() {
             type="button"
             onClick={proceedToDraftLive}
             className="t-cta"
-          >
-            NBA 드래프트 본무대 입장
-          </button>
+          >{t('draft.DraftCombine.24')}</button>
         </div>
       </div>
     </div>

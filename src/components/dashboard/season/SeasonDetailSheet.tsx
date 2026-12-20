@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { LEAGUE_CONFIG } from '../../../data/leagues';
 import { Modal } from '../../common/Modal';
 import { CareerState } from '../../../types/game';
+import { t } from '../../../i18n';
 
 export function SeasonDetailSheet({
   career,
@@ -43,10 +44,10 @@ export function SeasonDetailSheet({
     <>
       <Modal
         open={showDetailSheet && Boolean(lastSeason)}
-        title={lastSeason ? `${lastSeason.year}시즌 상세 기록` : ''}
+        title={lastSeason ? t('dashboard.season.SeasonDetailSheet.1', { year: lastSeason.year }) : ''}
         subtitle={
           lastSeason
-            ? `${leagueInfo.name} · ${lastSeason.wins}승 ${lastSeason.losses}패`
+            ? t('dashboard.season.SeasonDetailSheet.2', { name: leagueInfo.name, wins: lastSeason.wins, losses: lastSeason.losses })
             : undefined
         }
         onClose={() => setShowDetailSheet(false)}
@@ -56,42 +57,42 @@ export function SeasonDetailSheet({
             <div className="divide-y divide-[var(--t-g100)] text-[14px]">
               {[
                 {
-                  label: '출전 경기',
+                  label: t('dashboard.season.SeasonDetailSheet.3'),
                   val:
                     lastSeason.injuredGamesMissed > 0
-                      ? `${lastSeason.gp}G (${
-                          lastSeason.injurySeverity === 'MAJOR'
-                            ? '장기 중상'
-                            : lastSeason.injurySeverity === 'MODERATE'
-                            ? '중등도 부상'
-                            : '경미한 부상'
-                        }${lastSeason.injuryLabel ? ` · ${lastSeason.injuryLabel}` : ''} ${
-                          lastSeason.injuredGamesMissed
-                        }G 결장)`
+                      ? t('dashboard.season.SeasonDetailSheet.injuredGamesLine', {
+                          gp: lastSeason.gp,
+                          severity:
+                            lastSeason.injurySeverity === 'MAJOR'
+                              ? t('dashboard.season.SeasonDetailSheet.4')
+                              : lastSeason.injurySeverity === 'MODERATE'
+                              ? t('dashboard.season.SeasonDetailSheet.5')
+                              : t('dashboard.season.SeasonDetailSheet.6'),
+                          label: lastSeason.injuryLabel ? ` · ${lastSeason.injuryLabel}` : '',
+                          missed: lastSeason.injuredGamesMissed,
+                        })
                       : `${lastSeason.gp}G`,
                 },
                 ...(lastSeason.injuryPermanentPhyPenalty &&
                 lastSeason.injuryPermanentPhyPenalty > 0
                   ? [
                       {
-                        label: '중상 후유증',
-                        val: `PHY -${lastSeason.injuryPermanentPhyPenalty}${
-                          lastSeason.age >= 34 ? ', DEF -1' : ''
-                        } 영구 저하`,
+                        label: t('dashboard.season.SeasonDetailSheet.7'),
+                        val: t('dashboard.season.SeasonDetailSheet.8', { injuryPermanentPhyPenalty: lastSeason.injuryPermanentPhyPenalty, v: lastSeason.age >= 34 ? ', DEF -1' : '' }),
                       },
                     ]
                   : []),
-                { label: '평균 출전', val: `${lastSeason.mpg.toFixed(1)}분` },
+                { label: t('dashboard.season.SeasonDetailSheet.9'), val: t('dashboard.season.SeasonDetailSheet.10', { mpg: lastSeason.mpg.toFixed(1) }) },
                 {
-                  label: '스틸 / 블록',
+                  label: t('dashboard.season.SeasonDetailSheet.11'),
                   val: `${lastSeason.spg.toFixed(1)} / ${lastSeason.bpg.toFixed(1)}`,
                 },
-                { label: '3점 성공률', val: `${lastSeason.tpPct.toFixed(1)}%` },
+                { label: t('dashboard.season.SeasonDetailSheet.12'), val: `${lastSeason.tpPct.toFixed(1)}%` },
                 {
-                  label: '시즌 최다 득점',
-                  val: `${lastSeason.singleGameHighPts}점`,
+                  label: t('dashboard.season.SeasonDetailSheet.13'),
+                  val: t('dashboard.season.SeasonDetailSheet.14', { singleGameHighPts: lastSeason.singleGameHighPts }),
                 },
-                { label: '시즌 OVR / 역할', val: `${lastSeason.ovr} · ${lastSeason.role}` },
+                { label: t('dashboard.season.SeasonDetailSheet.15'), val: `${lastSeason.ovr} · ${lastSeason.role}` },
               ].map((row) => (
                 <div
                   key={row.label}
@@ -107,9 +108,7 @@ export function SeasonDetailSheet({
 
             {lastSeason.narrativeLog.length > 0 && (
               <div className="space-y-2">
-                <h4 className="text-[13px] font-bold text-[var(--t-g600)]">
-                  시즌 노트
-                </h4>
+                <h4 className="text-[13px] font-bold text-[var(--t-g600)]">{t('dashboard.season.SeasonDetailSheet.16')}</h4>
                 <ul className="space-y-1.5 text-[13px] text-[var(--t-g700)]">
                   {lastSeason.narrativeLog.map((line, idx) => (
                     <li
@@ -126,16 +125,14 @@ export function SeasonDetailSheet({
             {standings.length > 0 && (
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <h4 className="text-[14px] font-bold text-[var(--t-g900)]">
-                    리그 순위표
-                  </h4>
+                  <h4 className="text-[14px] font-bold text-[var(--t-g900)]">{t('dashboard.season.SeasonDetailSheet.17')}</h4>
                   {hasConferenceStandings && (
                     <div className="inline-flex rounded-xl bg-[var(--t-g100)] p-0.5 text-[12px] font-semibold">
                       {(
                         [
-                          { id: 'ALL', label: '전체' },
-                          { id: 'EAST', label: '동부' },
-                          { id: 'WEST', label: '서부' },
+                          { id: 'ALL', label: t('dashboard.season.SeasonDetailSheet.18') },
+                          { id: 'EAST', label: t('dashboard.season.SeasonDetailSheet.19') },
+                          { id: 'WEST', label: t('dashboard.season.SeasonDetailSheet.20') },
                         ] as const
                       ).map((tab) => (
                         <button

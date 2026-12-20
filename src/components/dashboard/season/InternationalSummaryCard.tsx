@@ -8,16 +8,17 @@ import {
   InternationalTournamentRecord,
   CareerState,
 } from '../../../types/game';
+import { t } from '../../../i18n';
 
 function getInternationalResultLabel(
   result: InternationalTournamentRecord['result']
 ): string {
-  if (result === 'GOLD') return '금메달';
-  if (result === 'SILVER') return '은메달';
-  if (result === 'BRONZE') return '동메달';
-  if (result === 'FOURTH') return '4위';
-  if (result === 'QUARTERFINAL') return '8강 마감';
-  return '조별리그 마감';
+  if (result === 'GOLD') return t('dashboard.season.InternationalSummaryCard.1');
+  if (result === 'SILVER') return t('dashboard.season.InternationalSummaryCard.2');
+  if (result === 'BRONZE') return t('dashboard.season.InternationalSummaryCard.3');
+  if (result === 'FOURTH') return t('dashboard.season.InternationalSummaryCard.4');
+  if (result === 'QUARTERFINAL') return t('dashboard.season.InternationalSummaryCard.5');
+  return t('dashboard.season.InternationalSummaryCard.6');
 }
 
 export function InternationalSummaryCard({
@@ -39,8 +40,7 @@ export function InternationalSummaryCard({
           >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <span className="text-[12px] font-bold text-[var(--t-accent-ink)]">
-                  국가대표 국제대회 결산 · {career.lastInternationalSummary.year}
+                <span className="text-[12px] font-bold text-[var(--t-accent-ink)]">{t('dashboard.season.InternationalSummaryCard.7', { year: career.lastInternationalSummary.year })}
                 </span>
                 <h2 className="text-[17px] font-bold tracking-[-0.02em] text-[var(--t-g900)] mt-0.5 truncate">
                   {career.lastInternationalSummary.tournamentName} ·{' '}
@@ -51,7 +51,7 @@ export function InternationalSummaryCard({
                 type="button"
                 onClick={dismissInternationalSummary}
                 className="min-h-[40px] min-w-[40px] -mr-2 -mt-1 flex items-center justify-center rounded-xl text-[var(--t-g400)] hover:text-[var(--t-g800)] cursor-pointer t-tap shrink-0"
-                aria-label="국제대회 요약 닫기"
+                aria-label={t('dashboard.season.InternationalSummaryCard.8')}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -62,16 +62,12 @@ export function InternationalSummaryCard({
             </p>
 
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-bold tabular-nums">
-              <span className="text-[var(--t-g900)]">
-                대회 평균 {career.lastInternationalSummary.avgPts.toFixed(1)}점 ·{' '}
-                {career.lastInternationalSummary.avgReb.toFixed(1)}리바 ·{' '}
-                {career.lastInternationalSummary.avgAst.toFixed(1)}도움
-              </span>
+              <span className="text-[var(--t-g900)]">{t('dashboard.season.InternationalSummaryCard.9', { avgPts: career.lastInternationalSummary.avgPts.toFixed(1), avgReb: career.lastInternationalSummary.avgReb.toFixed(1), avgAst: career.lastInternationalSummary.avgAst.toFixed(1) })}</span>
               {career.lastInternationalSummary.wonMvp && (
-                <span className="text-[var(--t-gold)]">· 대회 MVP</span>
+                <span className="text-[var(--t-gold)]">{t('dashboard.season.InternationalSummaryCard.10')}</span>
               )}
               {career.lastInternationalSummary.grantedMilitaryExemption && (
-                <span className="text-[var(--t-ok)]">· 병역 특례 확정</span>
+                <span className="text-[var(--t-ok)]">{t('dashboard.season.InternationalSummaryCard.11')}</span>
               )}
               {!career.lastInternationalSummary.grantedMilitaryExemption &&
                 !career.militaryExempt &&
@@ -79,9 +75,7 @@ export function InternationalSummaryCard({
                 (career.lastInternationalSummary.tournamentType === 'ASIA_CUP' ||
                   career.lastInternationalSummary.tournamentType ===
                     'FIBA_WORLD_CUP') && (
-                  <span className="text-[var(--t-g500)] font-medium">
-                    · 병역특례 비대상 대회
-                  </span>
+                  <span className="text-[var(--t-g500)] font-medium">{t('dashboard.season.InternationalSummaryCard.12')}</span>
                 )}
             </div>
 
@@ -100,8 +94,7 @@ export function InternationalSummaryCard({
                         m.won ? 'text-[var(--t-ok)]' : 'text-[var(--t-up)]'
                       }`}
                     >
-                      {m.korScore}:{m.oppScore} ({m.won ? '승' : '패'}) · {m.playerPts}점
-                    </span>
+                      {m.korScore}:{m.oppScore} ({m.won ? t('dashboard.season.InternationalSummaryCard.14') : t('dashboard.season.InternationalSummaryCard.15')}{t('dashboard.season.InternationalSummaryCard.13', { playerPts: m.playerPts })}</span>
                   </div>
                 ))}
               </div>

@@ -34,6 +34,7 @@ import { CareerShareModal } from './CareerShareModal';
 import { CareerTrajectoryChart } from './CareerTrajectoryChart';
 import { JerseyRetirementStage } from './JerseyRetirementStage';
 import { TrophyCabinetSection } from './TrophyCabinetSection';
+import { t } from '../../i18n';
 
 type ChapterKey =
   | 'PROLOGUE'
@@ -59,9 +60,7 @@ function TeamStintsTimeline({ stints }: { stints: TeamStintSummary[] }) {
   if (stints.length === 0) {
     return (
       <div className="py-6 text-center rounded-2xl bg-[var(--t-g50)] border border-[var(--t-g100)]">
-        <p className="text-[13px] text-[var(--t-g600)]">
-          소속 구단 이력이 기록되지 않았습니다.
-        </p>
+        <p className="text-[13px] text-[var(--t-g600)]">{t('retirement.RetirementCeremony.1')}</p>
       </div>
     );
   }
@@ -75,10 +74,10 @@ function TeamStintsTimeline({ stints }: { stints: TeamStintSummary[] }) {
             ? `${stint.startYear}`
             : `${stint.startYear} – ${stint.endYear}`;
         const honors: string[] = [];
-        if (stint.championships > 0) honors.push(`우승 ${stint.championships}`);
-        if (stint.finalsMvps > 0) honors.push(`파이널 MVP ${stint.finalsMvps}`);
+        if (stint.championships > 0) honors.push(t('retirement.RetirementCeremony.2', { championships: stint.championships }));
+        if (stint.finalsMvps > 0) honors.push(t('retirement.RetirementCeremony.3', { finalsMvps: stint.finalsMvps }));
         if (stint.mvps > 0) honors.push(`MVP ${stint.mvps}`);
-        if (stint.allStars > 0) honors.push(`올스타 ${stint.allStars}`);
+        if (stint.allStars > 0) honors.push(t('retirement.RetirementCeremony.4', { allStars: stint.allStars }));
 
         return (
           <div key={stint.id} className="relative flex gap-3.5 pb-5 last:pb-0">
@@ -122,8 +121,7 @@ function TeamStintsTimeline({ stints }: { stints: TeamStintSummary[] }) {
                     </span>
                   </div>
                   <p className="text-[12px] text-[var(--t-g500)] tabular-nums mt-0.5">
-                    {stint.leagueShortName} · {stint.seasons}시즌 ({stint.gp}경기) · 최고 OVR{' '}
-                    {stint.peakOvr}
+                    {t('retirement.RetirementCeremony.5', { leagueShortName: stint.leagueShortName, seasons: stint.seasons, gp: stint.gp, peakOvr: stint.peakOvr })}
                   </p>
                   <p className="text-[13px] font-semibold text-[var(--t-g800)] tabular-nums mt-1.5">
                     {stint.avgPpg.toFixed(1)} PPG · {stint.avgRpg.toFixed(1)} RPG ·{' '}
@@ -149,7 +147,7 @@ function SeasonStatsTable({ retro }: { retro: CareerRetrospective }) {
 
   const availableFilters = useMemo(() => {
     const list: { id: SeasonLeagueFilter; label: string }[] = [
-      { id: 'ALL', label: '전체' },
+      { id: 'ALL', label: t('retirement.RetirementCeremony.6') },
     ];
     if (retro.seasons.some((s) => s.league === 'NBA')) {
       list.push({ id: 'NBA', label: 'NBA' });
@@ -158,10 +156,10 @@ function SeasonStatsTable({ retro }: { retro: CareerRetrospective }) {
       list.push({ id: 'KBL', label: 'KBL' });
     }
     if (retro.seasons.some((s) => OVERSEAS_LEAGUES.includes(s.league))) {
-      list.push({ id: 'OVERSEAS', label: '해외 · G리그' });
+      list.push({ id: 'OVERSEAS', label: t('retirement.RetirementCeremony.7') });
     }
     if (retro.seasons.some((s) => AMATEUR_LEAGUES.includes(s.league))) {
-      list.push({ id: 'AMATEUR', label: '고교 · 대학' });
+      list.push({ id: 'AMATEUR', label: t('retirement.RetirementCeremony.8') });
     }
     return list;
   }, [retro.seasons]);
@@ -194,12 +192,8 @@ function SeasonStatsTable({ retro }: { retro: CareerRetrospective }) {
   if (retro.seasons.length === 0) {
     return (
       <div className="py-8 text-center rounded-2xl bg-[var(--t-g50)] border border-[var(--t-g100)]">
-        <p className="text-[14px] font-semibold text-[var(--t-g600)]">
-          시즌별 상세 박스스코어가 보관되지 않은 이전 기록입니다
-        </p>
-        <p className="text-[12px] text-[var(--t-g400)] mt-1">
-          종합 요약 탭에서 통산 평균과 주요 업적을 확인할 수 있습니다
-        </p>
+        <p className="text-[14px] font-semibold text-[var(--t-g600)]">{t('retirement.RetirementCeremony.9')}</p>
+        <p className="text-[12px] text-[var(--t-g400)] mt-1">{t('retirement.RetirementCeremony.10')}</p>
       </div>
     );
   }
@@ -231,27 +225,26 @@ function SeasonStatsTable({ retro }: { retro: CareerRetrospective }) {
       <div className="grid grid-cols-4 gap-2 py-3 px-3 rounded-2xl bg-[var(--t-g50)] border border-[var(--t-g100)] text-center tabular-nums">
         <div>
           <span className="block text-[15px] font-bold text-[var(--t-g900)]">
-            {filteredSummary.seasons}시즌 · {filteredSummary.gp}G
-          </span>
-          <span className="text-[11px] text-[var(--t-g500)]">출전</span>
+            {t('retirement.RetirementCeremony.11', { seasons: filteredSummary.seasons, gp: filteredSummary.gp })}</span>
+          <span className="text-[11px] text-[var(--t-g500)]">{t('retirement.RetirementCeremony.12')}</span>
         </div>
         <div>
           <span className="block text-[15px] font-bold text-[var(--t-accent)]">
             {filteredSummary.ppg}
           </span>
-          <span className="text-[11px] text-[var(--t-g500)]">평균 득점</span>
+          <span className="text-[11px] text-[var(--t-g500)]">{t('retirement.RetirementCeremony.13')}</span>
         </div>
         <div>
           <span className="block text-[15px] font-bold text-[var(--t-g900)]">
             {filteredSummary.rpg}
           </span>
-          <span className="text-[11px] text-[var(--t-g500)]">리바운드</span>
+          <span className="text-[11px] text-[var(--t-g500)]">{t('retirement.RetirementCeremony.14')}</span>
         </div>
         <div>
           <span className="block text-[15px] font-bold text-[var(--t-g900)]">
             {filteredSummary.apg}
           </span>
-          <span className="text-[11px] text-[var(--t-g500)]">어시스트</span>
+          <span className="text-[11px] text-[var(--t-g500)]">{t('retirement.RetirementCeremony.15')}</span>
         </div>
       </div>
 
@@ -260,22 +253,22 @@ function SeasonStatsTable({ retro }: { retro: CareerRetrospective }) {
         <table className="w-full min-w-[540px] text-left border-collapse tabular-nums">
           <thead>
             <tr className="border-b border-[var(--t-g200)] text-[11px] font-semibold text-[var(--t-g500)]">
-              <th className="py-2 pr-2">연도</th>
-              <th className="py-2 px-2">소속</th>
-              <th className="py-2 px-1.5 text-right">나이</th>
+              <th className="py-2 pr-2">{t('retirement.RetirementCeremony.16')}</th>
+              <th className="py-2 px-2">{t('retirement.RetirementCeremony.17')}</th>
+              <th className="py-2 px-1.5 text-right">{t('retirement.RetirementCeremony.18')}</th>
               <th className="py-2 px-1.5 text-right">OVR</th>
               <th className="py-2 px-1.5 text-right">G</th>
               <th className="py-2 px-1.5 text-right">PPG</th>
               <th className="py-2 px-1.5 text-right">RPG</th>
               <th className="py-2 px-1.5 text-right">APG</th>
               <th className="py-2 px-1.5 text-right">FG%</th>
-              <th className="py-2 pl-2">결과 · 수상</th>
+              <th className="py-2 pl-2">{t('retirement.RetirementCeremony.19')}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--t-g100)] text-[12px]">
             {filteredSeasons.map((s) => {
               const tags: string[] = [];
-              if (s.wonChampionship) tags.push('우승');
+              if (s.wonChampionship) tags.push(t('retirement.RetirementCeremony.20'));
               if (s.wonFinalsMvp) tags.push('FMVP');
               if (s.wonMvp) tags.push('MVP');
               if (s.wonDpoy) tags.push('DPOY');
@@ -372,15 +365,15 @@ export function RetirementCeremony({
   const chapters = useMemo(() => {
     if (!retro) return [] as { key: ChapterKey; title: string }[];
     const base: { key: ChapterKey; title: string }[] = [
-      { key: 'PROLOGUE', title: '커리어의 서막' },
-      { key: 'JOURNEY', title: '코트 위의 여정' },
-      { key: 'TRAJECTORY', title: '성장 궤적과 전성기' },
-      { key: 'TROPHIES', title: '우승 연대기와 트로피 진열장' },
+      { key: 'PROLOGUE', title: t('retirement.RetirementCeremony.21') },
+      { key: 'JOURNEY', title: t('retirement.RetirementCeremony.22') },
+      { key: 'TRAJECTORY', title: t('retirement.RetirementCeremony.23') },
+      { key: 'TROPHIES', title: t('retirement.RetirementCeremony.24') },
     ];
     if (retro.jerseyCeremony.jerseyRetired) {
-      base.push({ key: 'JERSEY', title: '영구결번 게양식' });
+      base.push({ key: 'JERSEY', title: t('retirement.RetirementCeremony.25') });
     }
-    base.push({ key: 'VERDICT', title: '레거시 판정과 마침표' });
+    base.push({ key: 'VERDICT', title: t('retirement.RetirementCeremony.26') });
     return base;
   }, [retro]);
 
@@ -434,16 +427,12 @@ export function RetirementCeremony({
   if (!retro) {
     return (
       <div className="max-w-[560px] mx-auto px-4 py-12 text-center space-y-4">
-        <p className="text-[18px] font-bold text-[var(--t-g900)]">
-          은퇴 리포트를 불러올 수 없습니다.
-        </p>
+        <p className="text-[18px] font-bold text-[var(--t-g900)]">{t('retirement.RetirementCeremony.27')}</p>
         <button
           type="button"
           onClick={() => (onCloseReplay ? onCloseReplay() : setView('HOME'))}
           className="t-cta max-w-[260px] mx-auto"
-        >
-          홈으로 이동
-        </button>
+        >{t('retirement.RetirementCeremony.28')}</button>
       </div>
     );
   }
@@ -461,8 +450,8 @@ export function RetirementCeremony({
 
   const careerSpanText =
     retro.startYear === retro.endYear
-      ? `${retro.startYear} · ${retro.seasonsPlayed}시즌`
-      : `${retro.startYear} – ${retro.endYear} · ${retro.seasonsPlayed}시즌`;
+      ? t('retirement.RetirementCeremony.29', { startYear: retro.startYear, seasonsPlayed: retro.seasonsPlayed })
+      : t('retirement.RetirementCeremony.30', { startYear: retro.startYear, endYear: retro.endYear, seasonsPlayed: retro.seasonsPlayed });
 
   const chapterIndexLabel = `${String(safeChapterIdx + 1).padStart(2, '0')} / ${String(
     chapters.length
@@ -505,11 +494,9 @@ export function RetirementCeremony({
             className="min-h-[40px] px-2 -ml-2 rounded-xl text-[13px] font-semibold text-[var(--t-g600)] hover:text-[var(--t-g900)] inline-flex items-center gap-1 cursor-pointer transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>명예의 전당으로 돌아가기</span>
+            <span>{t('retirement.RetirementCeremony.31')}</span>
           </button>
-          <span className="text-[12px] font-semibold text-[var(--t-g500)]">
-            명예의 전당 영구 아카이브
-          </span>
+          <span className="text-[12px] font-semibold text-[var(--t-g500)]">{t('retirement.RetirementCeremony.32')}</span>
         </div>
       )}
 
@@ -535,7 +522,7 @@ export function RetirementCeremony({
                 onClick={enterArchive}
                 className="min-h-[36px] px-2.5 rounded-xl text-[12px] font-semibold text-[var(--t-g500)] hover:text-[var(--t-g900)] hover:bg-[var(--t-g100)] inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
               >
-                <span>전체 리포트</span>
+                <span>{t('retirement.RetirementCeremony.33')}</span>
                 <SkipForward className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -553,7 +540,7 @@ export function RetirementCeremony({
                   <button
                     key={ch.key}
                     type="button"
-                    aria-label={`${idx + 1}장 ${ch.title}`}
+                    aria-label={t('retirement.RetirementCeremony.34', { v: idx + 1, title: ch.title })}
                     onClick={() => {
                       setSlideDirection(idx >= safeChapterIdx ? 1 : -1);
                       setChapterIdx(idx);
@@ -598,15 +585,13 @@ export function RetirementCeremony({
               {currentChapter.key === 'PROLOGUE' && (
                 <div className="space-y-6">
                   <div className="space-y-2">
-                    <p className="text-[12px] font-bold text-[var(--t-gold)] tabular-nums">
-                      01 · 커리어 다큐멘터리 · {retro.retirementReasonLabel}
+                    <p className="text-[12px] font-bold text-[var(--t-gold)] tabular-nums">{t('retirement.RetirementCeremony.35', { retirementReasonLabel: retro.retirementReasonLabel })}
                     </p>
                     <h1 className="text-[28px] sm:text-[34px] font-bold tracking-[-0.03em] text-[var(--t-g900)] leading-[1.2] text-balance">
                       #{retro.jerseyNumber} {retro.playerName}
                     </h1>
                     <p className="text-[13px] font-medium text-[var(--t-g500)] tabular-nums">
-                      {careerSpanText} · 만 {retro.finalAge}세 은퇴
-                    </p>
+                      {t('retirement.RetirementCeremony.36', { careerSpanText, finalAge: retro.finalAge })}</p>
                     <p className="text-[13px] text-[var(--t-g600)]">
                       {positionLine}
                     </p>
@@ -623,33 +608,24 @@ export function RetirementCeremony({
                       <span className="block text-[22px] font-bold text-[var(--t-g900)]">
                         {retro.totals.gp.toLocaleString()}
                       </span>
-                      <span className="text-[12px] text-[var(--t-g500)]">
-                        통산 출전 경기
-                      </span>
+                      <span className="text-[12px] text-[var(--t-g500)]">{t('retirement.RetirementCeremony.37')}</span>
                     </div>
                     <div>
                       <span className="block text-[22px] font-bold text-[var(--t-accent)]">
                         {retro.totals.points.toLocaleString()}
                       </span>
-                      <span className="text-[12px] text-[var(--t-g500)]">
-                        통산 누적 득점
-                      </span>
+                      <span className="text-[12px] text-[var(--t-g500)]">{t('retirement.RetirementCeremony.38')}</span>
                     </div>
                     <div>
                       <span className="block text-[22px] font-bold text-[var(--t-g900)]">
                         {retro.peakOvr}
                       </span>
-                      <span className="text-[12px] text-[var(--t-g500)]">
-                        커리어 최고 OVR
-                      </span>
+                      <span className="text-[12px] text-[var(--t-g500)]">{t('retirement.RetirementCeremony.39')}</span>
                     </div>
                     <div>
                       <span className="block text-[22px] font-bold text-[var(--t-gold)]">
-                        {retro.careerHighs.points}점
-                      </span>
-                      <span className="text-[12px] text-[var(--t-g500)]">
-                        단일 경기 최고
-                      </span>
+                        {t('retirement.RetirementCeremony.40', { points: retro.careerHighs.points })}</span>
+                      <span className="text-[12px] text-[var(--t-g500)]">{t('retirement.RetirementCeremony.41')}</span>
                     </div>
                   </div>
                 </div>
@@ -659,15 +635,10 @@ export function RetirementCeremony({
               {currentChapter.key === 'JOURNEY' && (
                 <div className="space-y-5">
                   <div className="space-y-1">
-                    <p className="text-[12px] font-bold text-[var(--t-accent-ink)]">
-                      02 · 코트 위의 여정
-                    </p>
+                    <p className="text-[12px] font-bold text-[var(--t-accent-ink)]">{t('retirement.RetirementCeremony.42')}</p>
                     <h2 className="text-[22px] sm:text-[26px] font-bold tracking-[-0.03em] text-[var(--t-g900)] text-balance">
-                      {retro.stints.length}개의 유니폼을 거쳐 완성한 발자취
-                    </h2>
-                    <p className="text-[13px] text-[var(--t-g500)]">
-                      고교 첫 무대부터 은퇴 시즌까지 소속팀별 활약 기록입니다
-                    </p>
+                      {t('retirement.RetirementCeremony.43', { length: retro.stints.length })}</h2>
+                    <p className="text-[13px] text-[var(--t-g500)]">{t('retirement.RetirementCeremony.44')}</p>
                   </div>
 
                   <TeamStintsTimeline stints={retro.stints} />
@@ -678,12 +649,8 @@ export function RetirementCeremony({
               {currentChapter.key === 'TRAJECTORY' && (
                 <div className="space-y-6">
                   <div className="space-y-1">
-                    <p className="text-[12px] font-bold text-[var(--t-accent-ink)]">
-                      03 · 성장 궤적과 전성기
-                    </p>
-                    <h2 className="text-[22px] sm:text-[26px] font-bold tracking-[-0.03em] text-[var(--t-g900)] text-balance">
-                      정점을 향해 올라선 커리어 곡선
-                    </h2>
+                    <p className="text-[12px] font-bold text-[var(--t-accent-ink)]">{t('retirement.RetirementCeremony.45')}</p>
+                    <h2 className="text-[22px] sm:text-[26px] font-bold tracking-[-0.03em] text-[var(--t-g900)] text-balance">{t('retirement.RetirementCeremony.46')}</h2>
                   </div>
 
                   <CareerTrajectoryChart
@@ -697,30 +664,20 @@ export function RetirementCeremony({
                       className="pt-5 border-t border-[var(--t-g100)] space-y-3"
                     >
                       <div className="flex items-baseline justify-between gap-2">
-                        <span className="text-[13px] font-bold text-[var(--t-gold)]">
-                          인생 최고의 시즌 스포트라이트
-                        </span>
+                        <span className="text-[13px] font-bold text-[var(--t-gold)]">{t('retirement.RetirementCeremony.47')}</span>
                         <span className="text-[12px] font-semibold text-[var(--t-g500)] tabular-nums">
-                          {retro.peakSeason.year} · 만 {retro.peakSeason.age}세
-                        </span>
+                          {t('retirement.RetirementCeremony.48', { year: retro.peakSeason.year, age: retro.peakSeason.age })}</span>
                       </div>
                       <p className="text-[17px] font-bold text-[var(--t-g900)]">
                         {retro.peakSeason.teamName} ({retro.peakSeason.leagueShortName}) · OVR{' '}
                         {retro.peakSeason.ovr}
                       </p>
                       <p className="text-[13px] text-[var(--t-g600)] tabular-nums">
-                        {retro.peakSeason.ppg.toFixed(1)} PPG ·{' '}
-                        {retro.peakSeason.rpg.toFixed(1)} RPG ·{' '}
-                        {retro.peakSeason.apg.toFixed(1)} APG · 야투{' '}
-                        {retro.peakSeason.fgPct.toFixed(1)}% · 3점{' '}
-                        {retro.peakSeason.tpPct.toFixed(1)}%
-                      </p>
+                        {t('retirement.RetirementCeremony.49', { ppg: retro.peakSeason.ppg.toFixed(1), rpg: retro.peakSeason.rpg.toFixed(1), apg: retro.peakSeason.apg.toFixed(1), fgPct: retro.peakSeason.fgPct.toFixed(1), tpPct: retro.peakSeason.tpPct.toFixed(1) })}</p>
                       <p className="text-[12px] text-[var(--t-g500)]">
-                        {retro.peakSeason.wins}승 {retro.peakSeason.losses}패 ·{' '}
-                        {retro.peakSeason.playoffResult}
-                        {retro.peakSeason.headline
+                        {t('retirement.RetirementCeremony.50', { wins: retro.peakSeason.wins, losses: retro.peakSeason.losses, playoffResult: retro.peakSeason.playoffResult, v: retro.peakSeason.headline
                           ? ` — ${retro.peakSeason.headline}`
-                          : ''}
+                          : '' })}
                       </p>
                     </div>
                   )}
@@ -731,12 +688,8 @@ export function RetirementCeremony({
               {currentChapter.key === 'TROPHIES' && (
                 <div className="space-y-5">
                   <div className="space-y-1">
-                    <p className="text-[12px] font-bold text-[var(--t-gold)]">
-                      04 · 우승 연대기와 트로피 진열장
-                    </p>
-                    <h2 className="text-[22px] sm:text-[26px] font-bold tracking-[-0.03em] text-[var(--t-g900)] text-balance">
-                      코트 위에서 들어 올린 영광의 증거
-                    </h2>
+                    <p className="text-[12px] font-bold text-[var(--t-gold)]">{t('retirement.RetirementCeremony.51')}</p>
+                    <h2 className="text-[22px] sm:text-[26px] font-bold tracking-[-0.03em] text-[var(--t-g900)] text-balance">{t('retirement.RetirementCeremony.52')}</h2>
                   </div>
 
                   <TrophyCabinetSection
@@ -751,11 +704,9 @@ export function RetirementCeremony({
               {currentChapter.key === 'JERSEY' && (
                 <div className="space-y-5">
                   <div className="space-y-1">
-                    <p className="text-[12px] font-bold text-[var(--t-gold)]">
-                      05 · 영구결번 공식 게양식
-                    </p>
+                    <p className="text-[12px] font-bold text-[var(--t-gold)]">{t('retirement.RetirementCeremony.53')}</p>
                     <h2 className="text-[22px] sm:text-[26px] font-bold tracking-[-0.03em] text-[var(--t-g900)] text-balance">
-                      {retro.jerseyCeremony.honoredTeam.name}의 영구결번으로 남는 #{retro.jerseyNumber}
+                      {t('retirement.RetirementCeremony.54', { name: retro.jerseyCeremony.honoredTeam.name, jerseyNumber: retro.jerseyNumber })}
                     </h2>
                   </div>
 
@@ -774,8 +725,7 @@ export function RetirementCeremony({
                 <div className="space-y-6">
                   <div className="space-y-2 text-center">
                     <p className="text-[12px] font-bold text-[var(--t-gold)] tabular-nums">
-                      {String(chapters.length).padStart(2, '0')} · 최종 레거시 판정
-                    </p>
+                      {t('retirement.RetirementCeremony.55', { v: String(chapters.length).padStart(2, '0') })}</p>
                     <h2 className="text-[26px] sm:text-[30px] font-bold tracking-[-0.03em] text-[var(--t-g900)] text-balance">
                       {retro.legacyTitle}
                     </h2>
@@ -790,49 +740,41 @@ export function RetirementCeremony({
                       <span className="block whitespace-nowrap text-[clamp(15px,5vw,22px)] font-bold text-[var(--t-accent)]">
                         {retro.legacyScore.toLocaleString()}
                       </span>
-                      <span className="block whitespace-nowrap text-[11px] text-[var(--t-g500)]">
-                        레거시 점수
-                      </span>
+                      <span className="block whitespace-nowrap text-[11px] text-[var(--t-g500)]">{t('retirement.RetirementCeremony.56')}</span>
                     </div>
                     <div>
                       <span className="block whitespace-nowrap text-[clamp(15px,5vw,22px)] font-bold text-[var(--t-g900)]">
                         {retro.averages.ppg}/{retro.averages.rpg}/{retro.averages.apg}
                       </span>
-                      <span className="block whitespace-nowrap text-[11px] text-[var(--t-g500)]">
-                        통산 평균
-                      </span>
+                      <span className="block whitespace-nowrap text-[11px] text-[var(--t-g500)]">{t('retirement.RetirementCeremony.57')}</span>
                     </div>
                     <div>
                       <span className="block whitespace-nowrap text-[clamp(15px,5vw,22px)] font-bold text-[var(--t-gold)]">
                         {retro.totals.championships}/{retro.totals.mvps}
                       </span>
-                      <span className="block whitespace-nowrap text-[11px] text-[var(--t-g500)]">
-                        우승 / MVP
-                      </span>
+                      <span className="block whitespace-nowrap text-[11px] text-[var(--t-g500)]">{t('retirement.RetirementCeremony.58')}</span>
                     </div>
                   </div>
 
                   <div className="divide-y divide-[var(--t-g100)] text-[14px]">
                     <div className="py-2.5 flex items-center justify-between gap-3">
-                      <span className="text-[var(--t-g500)]">대표 구단</span>
+                      <span className="text-[var(--t-g500)]">{t('retirement.RetirementCeremony.59')}</span>
                       <span className="font-bold text-[var(--t-g900)]">
                         {retro.jerseyCeremony.honoredTeam.name}
                         {retro.jerseyCeremony.jerseyRetired
-                          ? ` · 영구결번 #${retro.jerseyNumber}`
+                          ? t('retirement.RetirementCeremony.60', { jerseyNumber: retro.jerseyNumber })
                           : ''}
                       </span>
                     </div>
                     <div className="py-2.5 flex items-center justify-between gap-3">
-                      <span className="text-[var(--t-g500)]">통산 프로 연봉</span>
+                      <span className="text-[var(--t-g500)]">{t('retirement.RetirementCeremony.61')}</span>
                       <span className="font-bold text-[var(--t-g900)] tabular-nums">
                         {formatCurrencyDetailed(retro.careerEarnings)}
                       </span>
                     </div>
                     {retro.traits.length > 0 && (
                       <div className="py-2.5 flex items-center justify-between gap-3">
-                        <span className="text-[var(--t-g500)] shrink-0">
-                          커리어 특성
-                        </span>
+                        <span className="text-[var(--t-g500)] shrink-0">{t('retirement.RetirementCeremony.62')}</span>
                         <span className="font-semibold text-[var(--t-g800)] text-right">
                           {retro.traits.map((t) => getTraitInfo(t).name).join(' · ')}
                         </span>
@@ -854,7 +796,7 @@ export function RetirementCeremony({
               className="min-h-[50px] px-4 rounded-2xl bg-[var(--t-card)] border border-[var(--t-g200)] text-[14px] font-semibold text-[var(--t-g700)] hover:bg-[var(--t-g50)] disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-1 cursor-pointer t-tap shrink-0"
             >
               <ChevronLeft className="w-4 h-4" />
-              <span>이전</span>
+              <span>{t('retirement.RetirementCeremony.63')}</span>
             </button>
             <button
               type="button"
@@ -864,8 +806,8 @@ export function RetirementCeremony({
             >
               <span>
                 {safeChapterIdx === chapters.length - 1
-                  ? '종합 커리어 아카이브 보기'
-                  : `다음 · ${chapters[safeChapterIdx + 1]?.title}`}
+                  ? t('retirement.RetirementCeremony.64')
+                  : t('retirement.RetirementCeremony.65', { title: chapters[safeChapterIdx + 1]?.title })}
               </span>
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -884,7 +826,7 @@ export function RetirementCeremony({
                     #{retro.jerseyNumber} {retro.playerName}
                   </h1>
                   <p className="text-[13px] font-semibold text-[var(--t-accent-ink)] truncate">
-                    {retro.legacyTitle} · 레거시 {retro.legacyScore.toLocaleString()}
+                    {t('retirement.RetirementCeremony.66', { legacyTitle: retro.legacyTitle, legacyScore: retro.legacyScore.toLocaleString() })}
                   </p>
                   <p className="text-[12px] text-[var(--t-g500)] tabular-nums mt-0.5">
                     {careerSpanText} · {retro.retirementReasonLabel}
@@ -902,22 +844,22 @@ export function RetirementCeremony({
                 className="min-h-[40px] px-3 rounded-xl bg-[var(--t-g100)] hover:bg-[var(--t-g200)] text-[12px] font-bold text-[var(--t-g800)] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer t-tap"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
-                <span>회고 재생</span>
+                <span>{t('retirement.RetirementCeremony.67')}</span>
               </button>
             </div>
 
             {/* 4탭 세그먼트 내비게이션 */}
             <div
               role="tablist"
-              aria-label="커리어 아카이브 탭"
+              aria-label={t('retirement.RetirementCeremony.68')}
               className="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-[var(--t-g100)] text-[12px] sm:text-[13px] font-bold"
             >
               {(
                 [
-                  { id: 'SUMMARY', label: '종합 요약' },
-                  { id: 'JOURNEY', label: '팀 · 그래프' },
-                  { id: 'TROPHIES', label: '우승 · 트로피' },
-                  { id: 'SEASONS', label: '시즌별 스탯' },
+                  { id: 'SUMMARY', label: t('retirement.RetirementCeremony.69') },
+                  { id: 'JOURNEY', label: t('retirement.RetirementCeremony.70') },
+                  { id: 'TROPHIES', label: t('retirement.RetirementCeremony.71') },
+                  { id: 'SEASONS', label: t('retirement.RetirementCeremony.72') },
                 ] as const
               ).map((tab) => {
                 const active = archiveTab === tab.id;
@@ -973,49 +915,44 @@ export function RetirementCeremony({
                     <span className="block text-[20px] font-bold text-[var(--t-accent)]">
                       {retro.peakOvr}
                     </span>
-                    <span className="text-[11px] text-[var(--t-g500)]">최고 OVR</span>
+                    <span className="text-[11px] text-[var(--t-g500)]">{t('retirement.RetirementCeremony.73')}</span>
                   </div>
                 </div>
 
                 <div className="divide-y divide-[var(--t-g100)] text-[14px]">
                   <div className="py-2.5 flex items-center justify-between gap-3">
-                    <span className="text-[var(--t-g500)]">통산 누적 기록</span>
+                    <span className="text-[var(--t-g500)]">{t('retirement.RetirementCeremony.74')}</span>
                     <span className="font-bold text-[var(--t-g900)] tabular-nums text-right">
-                      {retro.totals.points.toLocaleString()}득점 ·{' '}
-                      {retro.totals.rebounds.toLocaleString()}리바 ·{' '}
-                      {retro.totals.assists.toLocaleString()}어시 ({retro.totals.gp}G)
-                    </span>
+                      {t('retirement.RetirementCeremony.75', { points: retro.totals.points.toLocaleString(), rebounds: retro.totals.rebounds.toLocaleString(), assists: retro.totals.assists.toLocaleString(), gp: retro.totals.gp })}</span>
                   </div>
                   {retro.totals.nbaGp > 0 && (
                     <div className="py-2.5 flex items-center justify-between gap-3">
-                      <span className="text-[var(--t-g500)]">NBA 통산 기록</span>
+                      <span className="text-[var(--t-g500)]">{t('retirement.RetirementCeremony.76')}</span>
                       <span className="font-bold text-[var(--t-g900)] tabular-nums text-right">
-                        {retro.totals.nbaPoints.toLocaleString()}득점 ({retro.totals.nbaGp}G) · 우승{' '}
-                        {retro.totals.nbaChampionships} · MVP {retro.totals.nbaMvps}
+                        {t('retirement.RetirementCeremony.77', { nbaPoints: retro.totals.nbaPoints.toLocaleString(), nbaGp: retro.totals.nbaGp, nbaChampionships: retro.totals.nbaChampionships, nbaMvps: retro.totals.nbaMvps })}
                       </span>
                     </div>
                   )}
                   <div className="py-2.5 flex items-center justify-between gap-3">
-                    <span className="text-[var(--t-g500)]">단일 경기 커리어 하이</span>
+                    <span className="text-[var(--t-g500)]">{t('retirement.RetirementCeremony.78')}</span>
                     <span className="font-bold text-[var(--t-accent-ink)] tabular-nums text-right">
-                      {retro.careerHighs.points}득점
-                      {retro.careerHighs.rebounds > 0
-                        ? ` · ${retro.careerHighs.rebounds}리바`
+                      {t('retirement.RetirementCeremony.79', { points: retro.careerHighs.points })}{retro.careerHighs.rebounds > 0
+                        ? t('retirement.RetirementCeremony.80', { rebounds: retro.careerHighs.rebounds })
                         : ''}
                       {retro.careerHighs.assists > 0
-                        ? ` · ${retro.careerHighs.assists}어시`
+                        ? t('retirement.RetirementCeremony.81', { assists: retro.careerHighs.assists })
                         : ''}
                     </span>
                   </div>
                   <div className="py-2.5 flex items-center justify-between gap-3">
-                    <span className="text-[var(--t-g500)]">통산 프로 연봉</span>
+                    <span className="text-[var(--t-g500)]">{t('retirement.RetirementCeremony.61')}</span>
                     <span className="font-bold text-[var(--t-g900)] tabular-nums">
                       {formatCurrencyDetailed(retro.careerEarnings)}
                     </span>
                   </div>
                   {retro.traits.length > 0 && (
                     <div className="py-2.5 flex items-center justify-between gap-3">
-                      <span className="text-[var(--t-g500)] shrink-0">보유 특성</span>
+                      <span className="text-[var(--t-g500)] shrink-0">{t('retirement.RetirementCeremony.82')}</span>
                       <span className="font-semibold text-[var(--t-g800)] text-right">
                         {retro.traits.map((t) => getTraitInfo(t).name).join(' · ')}
                       </span>
@@ -1026,9 +963,7 @@ export function RetirementCeremony({
 
               {/* 대표 구단 및 영구결번 섹션 */}
               <section className="t-card space-y-4">
-                <span className="text-[13px] font-bold text-[var(--t-g500)]">
-                  대표 구단 · 영구결번
-                </span>
+                <span className="text-[13px] font-bold text-[var(--t-g500)]">{t('retirement.RetirementCeremony.83')}</span>
                 {retro.jerseyCeremony.jerseyRetired ? (
                   <JerseyRetirementStage
                     playerName={retro.playerName}
@@ -1046,14 +981,9 @@ export function RetirementCeremony({
                         {retro.jerseyCeremony.honoredTeam.name}
                       </h3>
                       <p className="text-[12px] text-[var(--t-g600)] tabular-nums">
-                        {retro.jerseyCeremony.honoredTeamSeasons}시즌 ·{' '}
-                        {retro.jerseyCeremony.honoredTeamPoints.toLocaleString()}득점 · 우승{' '}
-                        {retro.jerseyCeremony.honoredTeamChamps} · MVP{' '}
-                        {retro.jerseyCeremony.honoredTeamMvps}
+                        {t('retirement.RetirementCeremony.84', { honoredTeamSeasons: retro.jerseyCeremony.honoredTeamSeasons, honoredTeamPoints: retro.jerseyCeremony.honoredTeamPoints.toLocaleString(), honoredTeamChamps: retro.jerseyCeremony.honoredTeamChamps, honoredTeamMvps: retro.jerseyCeremony.honoredTeamMvps })}
                       </p>
-                      <p className="text-[12px] text-[var(--t-g500)] pt-1">
-                        영구결번 기준 미달
-                      </p>
+                      <p className="text-[12px] text-[var(--t-g500)] pt-1">{t('retirement.RetirementCeremony.85')}</p>
                     </div>
                   </div>
                 )}
@@ -1072,12 +1002,9 @@ export function RetirementCeremony({
               </section>
               <section className="t-card space-y-4">
                 <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="text-[15px] font-bold text-[var(--t-g900)]">
-                    소속팀 이적 여정
-                  </h3>
+                  <h3 className="text-[15px] font-bold text-[var(--t-g900)]">{t('retirement.RetirementCeremony.86')}</h3>
                   <span className="text-[12px] font-semibold text-[var(--t-g500)] tabular-nums">
-                    {retro.stints.length}개 구간
-                  </span>
+                    {t('retirement.RetirementCeremony.87', { length: retro.stints.length })}</span>
                 </div>
                 <TeamStintsTimeline stints={retro.stints} />
               </section>
@@ -1095,9 +1022,7 @@ export function RetirementCeremony({
 
               {retro.brokenRecords.length > 0 && (
                 <div className="pt-5 border-t border-[var(--t-g100)] space-y-3">
-                  <h3 className="text-[15px] font-bold text-[var(--t-g900)]">
-                    경신한 역대 리그 신기록
-                  </h3>
+                  <h3 className="text-[15px] font-bold text-[var(--t-g900)]">{t('retirement.RetirementCeremony.88')}</h3>
                   <div className="divide-y divide-[var(--t-g100)]">
                     {retro.brokenRecords.map((rec, idx) => (
                       <div
@@ -1137,17 +1062,13 @@ export function RetirementCeremony({
               data-testid="open-career-card"
               onClick={() => setShareCardOpen(true)}
               className="t-cta-sub t-cta-sub--accent"
-            >
-              커리어 카드
-            </button>
+            >{t('retirement.RetirementCeremony.89')}</button>
             {isReplayMode && onCloseReplay ? (
               <button
                 type="button"
                 onClick={onCloseReplay}
                 className="t-cta"
-              >
-                명예의 전당으로 돌아가기
-              </button>
+              >{t('retirement.RetirementCeremony.31')}</button>
             ) : (
               <>
                 <button
@@ -1155,9 +1076,7 @@ export function RetirementCeremony({
                   data-testid="complete-retirement-home-btn"
                   onClick={completeRetirementAndReturnHome}
                   className="t-cta"
-                >
-                  명예의 전당 헌액 후 홈으로
-                </button>
+                >{t('retirement.RetirementCeremony.90')}</button>
                 <button
                   type="button"
                   onClick={() => {
@@ -1165,9 +1084,7 @@ export function RetirementCeremony({
                     resetActiveCareer();
                   }}
                   className="t-cta-sub t-cta-sub--card"
-                >
-                  새 유망주 바로 시작
-                </button>
+                >{t('retirement.RetirementCeremony.91')}</button>
               </>
             )}
           </div>

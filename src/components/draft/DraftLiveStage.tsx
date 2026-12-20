@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useCareerStore } from '../../store/useCareerStore';
 import { TeamEmblem } from '../common/TeamEmblem';
+import { t } from '../../i18n';
 
 export function DraftLiveStage() {
   const career = useCareerStore((s) => s.career);
@@ -54,7 +55,7 @@ export function DraftLiveStage() {
       <section className="t-card text-center space-y-6">
         <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--t-g100)]">
           <span className="text-[12px] font-bold text-[var(--t-accent-ink)]">
-            {isKbl ? 'KBL 신인드래프트 LIVE' : 'NBA DRAFT LIVE'}
+            {isKbl ? t('draft.DraftLiveStage.1') : 'NBA DRAFT LIVE'}
           </span>
 
           {stage < 3 && (
@@ -62,9 +63,7 @@ export function DraftLiveStage() {
               type="button"
               onClick={() => setStage(3)}
               className="text-[12px] font-semibold text-[var(--t-g500)] hover:text-[var(--t-g900)] cursor-pointer"
-            >
-              건너뛰기
-            </button>
+            >{t('draft.DraftLiveStage.2')}</button>
           )}
         </div>
 
@@ -83,9 +82,7 @@ export function DraftLiveStage() {
               <div className="text-[52px] font-bold text-[var(--t-accent)] tabular-nums leading-none">
                 #{tickerPick}
               </div>
-              <p className="text-[14px] text-[var(--t-g600)]">
-                지명 순위가 차례로 발표되고 있습니다
-              </p>
+              <p className="text-[14px] text-[var(--t-g600)]">{t('draft.DraftLiveStage.3')}</p>
             </motion.div>
           )}
 
@@ -97,12 +94,8 @@ export function DraftLiveStage() {
               exit={{ opacity: 0 }}
               className="py-14 space-y-2"
             >
-              <h2 className="text-[22px] font-bold tracking-[-0.03em] text-[var(--t-g900)]">
-                커미셔너가 단상에 올랐습니다
-              </h2>
-              <p className="text-[14px] text-[var(--t-g500)]">
-                지명 봉투를 개봉합니다
-              </p>
+              <h2 className="text-[22px] font-bold tracking-[-0.03em] text-[var(--t-g900)]">{t('draft.DraftLiveStage.4')}</h2>
+              <p className="text-[14px] text-[var(--t-g500)]">{t('draft.DraftLiveStage.5')}</p>
             </motion.div>
           )}
 
@@ -119,9 +112,9 @@ export function DraftLiveStage() {
               </span>
               <h2 className="text-[22px] sm:text-[26px] font-bold tracking-[-0.03em] text-[var(--t-g900)] leading-snug">
                 {isUndrafted
-                  ? '60순위까지 지명이 모두 종료되었습니다'
+                  ? t('draft.DraftLiveStage.6')
                   : isKbl
-                  ? `“전체 ${dr.pickNumber}순위 ${dr.draftedTeam?.name}, ${career.name}!”`
+                  ? t('draft.DraftLiveStage.7', { pickNumber: (dr.pickNumber) ?? '', name: (dr.draftedTeam?.name) ?? '', name2: career.name })
                   : `“With the #${dr.pickNumber} pick, the ${dr.draftedTeam?.name} select ${career.name}!”`}
               </h2>
             </motion.div>
@@ -138,12 +131,12 @@ export function DraftLiveStage() {
                 <span className="text-[12px] font-bold text-[var(--t-accent-ink)] tabular-nums">
                   {isUndrafted
                     ? 'UNDRAFTED'
-                    : `${dr.draftType} · ${dr.round}라운드 · 전체 ${dr.pickNumber}순위`}
+                    : t('draft.DraftLiveStage.8', { draftType: dr.draftType, round: (dr.round) ?? '', pickNumber: (dr.pickNumber) ?? '' })}
                 </span>
                 <h1 className="text-[26px] font-bold tracking-[-0.03em] text-[var(--t-g900)]">
                   {isUndrafted
-                    ? '드래프트 미지명'
-                    : `${dr.draftedTeam?.name} 지명`}
+                    ? t('draft.DraftLiveStage.9')
+                    : t('draft.DraftLiveStage.10', { name: (dr.draftedTeam?.name) ?? '' })}
                 </h1>
               </div>
 
@@ -152,9 +145,9 @@ export function DraftLiveStage() {
                   <TeamEmblem team={dr.draftedTeam} size="xl" />
                   <div className="space-y-1">
                     <p className="text-[13px] font-semibold text-[var(--t-g600)] tabular-nums">
-                      {dr.draftedTeam.city} · 전력 {dr.draftedTeam.rating}
+                      {t('draft.DraftLiveStage.11', { city: dr.draftedTeam.city, rating: dr.draftedTeam.rating })}
                       {dr.draftedTeam.conference
-                        ? ` · ${dr.draftedTeam.conference === 'EAST' ? '동부' : '서부'}`
+                        ? ` · ${dr.draftedTeam.conference === 'EAST' ? t('draft.DraftLiveStage.12') : t('draft.DraftLiveStage.13')}`
                         : ''}
                     </p>
                     <p className="text-[13px] text-[var(--t-g600)] leading-relaxed">
@@ -166,20 +159,13 @@ export function DraftLiveStage() {
                 <div className="p-5 rounded-2xl bg-[var(--t-g100)] flex flex-col items-center space-y-2.5">
                   <TeamEmblem team={dr.twoWayOfferTeam} size="lg" />
                   <p className="text-[15px] font-bold text-[var(--t-g900)]">
-                    {dr.twoWayOfferTeam.name} 투웨이 오퍼 도착
-                  </p>
-                  <p className="text-[13px] text-[var(--t-g600)] leading-relaxed">
-                    지명에는 실패했지만 서머리그 및 투웨이 계약을 제안받았습니다.
-                  </p>
+                    {t('draft.DraftLiveStage.14', { name: dr.twoWayOfferTeam.name })}</p>
+                  <p className="text-[13px] text-[var(--t-g600)] leading-relaxed">{t('draft.DraftLiveStage.15')}</p>
                 </div>
               ) : (
                 <div className="p-5 rounded-2xl bg-[var(--t-g100)] space-y-1.5">
-                  <p className="text-[15px] font-bold text-[var(--t-g900)]">
-                    투웨이 오퍼 부재
-                  </p>
-                  <p className="text-[13px] text-[var(--t-g600)] leading-relaxed">
-                    G리그 트라이아웃 또는 KBL 복귀로 다시 도전할 수 있습니다.
-                  </p>
+                  <p className="text-[15px] font-bold text-[var(--t-g900)]">{t('draft.DraftLiveStage.16')}</p>
+                  <p className="text-[13px] text-[var(--t-g600)] leading-relaxed">{t('draft.DraftLiveStage.17')}</p>
                 </div>
               )}
 
@@ -190,8 +176,7 @@ export function DraftLiveStage() {
                     onClick={() => finalizeDraftSigning('KBL')}
                     className="t-cta"
                   >
-                    {dr.draftedTeam?.shortName} 신인 계약 서명
-                  </button>
+                    {t('draft.DraftLiveStage.18', { shortName: (dr.draftedTeam?.shortName) ?? '' })}</button>
                 )}
 
                 {!isKbl && isFirstRound && (
@@ -199,9 +184,7 @@ export function DraftLiveStage() {
                     type="button"
                     onClick={() => finalizeDraftSigning('NBA_STANDARD')}
                     className="t-cta"
-                  >
-                    1라운드 루키 보장 계약 체결
-                  </button>
+                  >{t('draft.DraftLiveStage.19')}</button>
                 )}
 
                 {!isKbl && (isSecondRound || isUndrafted) && (
@@ -212,8 +195,7 @@ export function DraftLiveStage() {
                         onClick={() => finalizeDraftSigning('TWO_WAY')}
                         className="t-cta"
                       >
-                        {twoWayTargetTeam.shortName} 투웨이 계약 수락
-                      </button>
+                        {t('draft.DraftLiveStage.20', { shortName: twoWayTargetTeam.shortName })}</button>
                     )}
 
                     <div className="grid grid-cols-2 gap-2.5">
@@ -221,16 +203,12 @@ export function DraftLiveStage() {
                         type="button"
                         onClick={() => finalizeDraftSigning('GLEAGUE')}
                         className="t-cta-sub"
-                      >
-                        G리그 트라이아웃
-                      </button>
+                      >{t('draft.DraftLiveStage.21')}</button>
                       <button
                         type="button"
                         onClick={() => finalizeDraftSigning('KBL')}
                         className="t-cta-sub"
-                      >
-                        KBL 복귀
-                      </button>
+                      >{t('draft.DraftLiveStage.22')}</button>
                     </div>
                   </>
                 )}

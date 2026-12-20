@@ -19,6 +19,7 @@ import {
   getNationalityInfo,
   isKoreanNational,
 } from '../../data/nationalities';
+import { t } from '../../i18n';
 
 export function PlayerHeader({ career }: { career: CareerState }) {
   const leagueInfo = LEAGUE_CONFIG[career.league];
@@ -60,9 +61,7 @@ export function PlayerHeader({ career }: { career: CareerState }) {
               {isAtGrowthCap && (
                 <>
                   <span aria-hidden="true">·</span>
-                  <span className="font-semibold text-[var(--t-gold)] shrink-0">
-                    성장 한계
-                  </span>
+                  <span className="font-semibold text-[var(--t-gold)] shrink-0">{t('dashboard.PlayerHeader.1')}</span>
                 </>
               )}
             </div>
@@ -87,14 +86,11 @@ export function PlayerHeader({ career }: { career: CareerState }) {
               <span
                 data-testid="header-nationality"
                 role="img"
-                aria-label={`국적 ${nationalityInfo.name}`}
+                aria-label={t('dashboard.PlayerHeader.3', { name: nationalityInfo.name })}
                 title={nationalityInfo.name}
               >
                 {nationalityInfo.flag}
-              </span>{' '}
-              {career.primaryPos}
-              {career.secondaryPos ? `/${career.secondaryPos}` : ''} · {career.heightCm}cm · {career.age}세
-            </p>
+              </span>{' '}{t('dashboard.PlayerHeader.2', { primaryPos: career.primaryPos, v: career.secondaryPos ? `/${career.secondaryPos}` : '', heightCm: career.heightCm, age: career.age })}</p>
 
             <p className="text-[12px] text-[var(--t-g500)] truncate mt-0.5">
               {/* 병역 상태는 잘리지 않도록 줄 맨 앞에 둡니다 (대한민국 국적만) */}
@@ -128,21 +124,21 @@ export function PlayerHeader({ career }: { career: CareerState }) {
       {/* 오픈 4열 핵심 지표 스트립 (무테두리 + 상단 헤어라인) */}
       <div className="grid grid-cols-4 pt-3.5 border-t border-[var(--t-g100)] text-center gap-1">
         <div className="min-w-0">
-          <span className="block text-[11px] text-[var(--t-g500)]">입지</span>
+          <span className="block text-[11px] text-[var(--t-g500)]">{t('dashboard.PlayerHeader.4')}</span>
           <span className="block text-[13px] font-bold text-[var(--t-g900)] truncate mt-0.5">
             {career.role}
           </span>
         </div>
 
         <div className="min-w-0">
-          <span className="block text-[11px] text-[var(--t-g500)]">신뢰도</span>
+          <span className="block text-[11px] text-[var(--t-g500)]">{t('dashboard.PlayerHeader.5')}</span>
           <span className="block text-[13px] font-bold text-[var(--t-g900)] tabular-nums mt-0.5">
             {career.coachTrust}%
           </span>
         </div>
 
         <div className="min-w-0">
-          <span className="block text-[11px] text-[var(--t-g500)]">계약</span>
+          <span className="block text-[11px] text-[var(--t-g500)]">{t('dashboard.PlayerHeader.6')}</span>
           <span
             data-testid="header-contract-summary"
             className="block text-[13px] font-bold text-[var(--t-g900)] tabular-nums truncate mt-0.5"
@@ -152,7 +148,7 @@ export function PlayerHeader({ career }: { career: CareerState }) {
         </div>
 
         <div className="min-w-0">
-          <span className="block text-[11px] text-[var(--t-g500)]">자산</span>
+          <span className="block text-[11px] text-[var(--t-g500)]">{t('dashboard.PlayerHeader.7')}</span>
           <span className="block text-[13px] font-bold text-[var(--t-ok)] tabular-nums mt-0.5">
             {formatCurrencyCompact(cash)}
           </span>

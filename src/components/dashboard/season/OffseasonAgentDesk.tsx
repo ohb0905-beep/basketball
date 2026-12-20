@@ -21,14 +21,15 @@ import {
   formatSalaryOffer,
 } from '../../../utils/formatters';
 import { TeamEmblem } from '../../common/TeamEmblem';
+import { t } from '../../../i18n';
 
 function getTeamDirectionLabel(
   direction?: TeamDirection,
   rating?: number
 ): string {
-  if (direction === 'CONTENDER' || (rating && rating >= 84)) return '우승 도전';
-  if (direction === 'PLAYOFF_HUNT' || (rating && rating >= 74)) return 'PO 경쟁';
-  return '리빌딩';
+  if (direction === 'CONTENDER' || (rating && rating >= 84)) return t('dashboard.season.OffseasonAgentDesk.1');
+  if (direction === 'PLAYOFF_HUNT' || (rating && rating >= 74)) return t('dashboard.season.OffseasonAgentDesk.2');
+  return t('dashboard.season.OffseasonAgentDesk.3');
 }
 
 export function OffseasonAgentDesk({
@@ -90,28 +91,28 @@ export function OffseasonAgentDesk({
             <div>
               <span className="text-[12px] font-bold text-[var(--t-accent-ink)]">
                 {isUnderActiveProContract
-                  ? `오프시즌 · 기존 계약 잔여 ${career.contractYearsLeft}년`
+                  ? t('dashboard.season.OffseasonAgentDesk.4', { contractYearsLeft: career.contractYearsLeft })
                   : isProLeague &&
                     career.contractYearsLeft === 0 &&
                     career.militaryServiceSeasonsLeft === 0
-                  ? '오프시즌 · FA 계약 만료'
-                  : '오프시즌'}
+                  ? t('dashboard.season.OffseasonAgentDesk.5')
+                  : t('dashboard.season.OffseasonAgentDesk.6')}
                 {isHighSchoolLeague(career.league) && career.prospectStars
-                  ? ` · 유망주 ${career.prospectStars}성`
+                  ? t('dashboard.season.OffseasonAgentDesk.7', { prospectStars: career.prospectStars })
                   : ''}
               </span>
               <h2 className="text-[19px] font-bold tracking-[-0.03em] text-[var(--t-g900)] mt-0.5">
                 {career.isOutOfLeagueWarning
-                  ? '도착한 계약 오퍼가 없습니다'
+                  ? t('dashboard.season.OffseasonAgentDesk.8')
                   : isUnderActiveProContract
                   ? activeContractTab === 'STAY'
-                    ? '현 소속팀 잔류 · 시즌 준비'
-                    : '계약 중 트레이드 요청'
+                    ? t('dashboard.season.OffseasonAgentDesk.9')
+                    : t('dashboard.season.OffseasonAgentDesk.10')
                   : isProLeague &&
                     career.contractYearsLeft === 0 &&
                     career.militaryServiceSeasonsLeft === 0
-                  ? 'FA 시장 · 계약 협상'
-                  : '다음 시즌 진로 선택'}
+                  ? t('dashboard.season.OffseasonAgentDesk.11')
+                  : t('dashboard.season.OffseasonAgentDesk.12')}
               </h2>
             </div>
             <span className="text-[13px] font-bold text-[var(--t-ok)] tabular-nums shrink-0">
@@ -127,13 +128,11 @@ export function OffseasonAgentDesk({
               className="w-full min-h-[54px] px-4 rounded-2xl bg-[var(--t-g100)] hover:bg-[var(--t-g200)]/70 flex items-center justify-between gap-3 text-left cursor-pointer t-tap"
             >
               <div className="min-w-0">
-                <span className="block text-[14px] font-bold text-[var(--t-g900)]">
-                  퍼스널 케어 · 에이전시 투자
-                </span>
+                <span className="block text-[14px] font-bold text-[var(--t-g900)]">{t('dashboard.season.OffseasonAgentDesk.13')}</span>
                 <span className="block text-[12px] text-[var(--t-g500)]">
                   {activeCareCount > 0
-                    ? `${activeCareCount}개 적용 중`
-                    : '성장 효율 · 부상 방지 · 브랜드 투자'}
+                    ? t('dashboard.season.OffseasonAgentDesk.14', { activeCareCount })
+                    : t('dashboard.season.OffseasonAgentDesk.15')}
                 </span>
               </div>
               <ChevronRight className="w-4 h-4 text-[var(--t-g400)] shrink-0" />
@@ -147,9 +146,7 @@ export function OffseasonAgentDesk({
                 className="w-full min-h-[44px] px-3.5 rounded-2xl bg-[var(--t-accent-soft)] text-[var(--t-accent-ink)] text-[13px] font-bold flex items-center justify-center gap-1.5 cursor-pointer t-tap"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span>
-                  이전 시즌 퍼스널 케어 {pendingReapplyCareIds.length}건 원탭 재적용
-                </span>
+                <span>{t('dashboard.season.OffseasonAgentDesk.16', { length: pendingReapplyCareIds.length })}</span>
               </button>
             )}
           </div>
@@ -161,14 +158,9 @@ export function OffseasonAgentDesk({
               className="p-4 rounded-2xl bg-[var(--t-accent-soft)] space-y-3"
             >
               <div className="space-y-1">
-                <span className="block text-[12px] font-bold text-[var(--t-accent-ink)]">
-                  우승 도전팀 이적 요청
-                </span>
+                <span className="block text-[12px] font-bold text-[var(--t-accent-ink)]">{t('dashboard.season.OffseasonAgentDesk.17')}</span>
                 <p className="text-[13px] text-[var(--t-g700)] leading-relaxed">
-                  {career.team.shortName}에서 플레이오프에 연속으로 실패했습니다. 우승 도전팀으로 옮기면
-                  2옵션 주전으로 뛰게 되어 출전 시간과 MVP 기회는 줄지만 반지에 가까워집니다.
-                  요청은 오프시즌에 한 번만 할 수 있습니다.
-                </p>
+                  {t('dashboard.season.OffseasonAgentDesk.18', { shortName: career.team.shortName })}</p>
               </div>
               <div className="divide-y divide-[var(--t-g200)]/60 -mx-1.5">
                 {contenderPathOptions.map((option) => (
@@ -191,11 +183,11 @@ export function OffseasonAgentDesk({
                         {option.locked
                           ? option.lockReason
                           : option.isExistingContract
-                          ? `수락 예상 ${option.tradeAcceptChancePct ?? 0}% · 2옵션 주전 · 잔여 계약 승계`
-                          : `수락 예상 ${option.tradeAcceptChancePct ?? 0}% · 2옵션 주전 · ${formatSalaryOffer(
+                          ? t('dashboard.season.OffseasonAgentDesk.19', { v: option.tradeAcceptChancePct ?? 0 })
+                          : t('dashboard.season.OffseasonAgentDesk.20', { v: option.tradeAcceptChancePct ?? 0, formatSalaryOffer: formatSalaryOffer(
                               option.annualSalary,
                               option.contractYears
-                            )}`}
+                            ) })}
                       </span>
                     </div>
                     {option.locked ? (
@@ -226,9 +218,7 @@ export function OffseasonAgentDesk({
                         ? 'bg-[var(--t-card)] text-[var(--t-g900)] shadow-xs'
                         : 'text-[var(--t-g500)] hover:text-[var(--t-g800)]'
                     }`}
-                  >
-                    현 소속팀 잔류
-                  </button>
+                  >{t('dashboard.season.OffseasonAgentDesk.21')}</button>
                   <button
                     type="button"
                     data-testid="offseason-tab-trade"
@@ -238,10 +228,8 @@ export function OffseasonAgentDesk({
                         ? 'bg-[var(--t-card)] text-[var(--t-g900)] shadow-xs'
                         : 'text-[var(--t-g500)] hover:text-[var(--t-g800)]'
                     }`}
-                  >
-                    트레이드 요청
-                    {career.tradeRequestedThisYear
-                      ? ' (반려)'
+                  >{t('dashboard.season.OffseasonAgentDesk.22')}{career.tradeRequestedThisYear
+                      ? t('dashboard.season.OffseasonAgentDesk.23')
                       : ` (${tradeOptions.length})`}
                   </button>
                 </div>
@@ -257,23 +245,17 @@ export function OffseasonAgentDesk({
                       <TeamEmblem team={career.team} size="md" />
                       <div className="min-w-0 flex-1">
                         <span className="block text-[11px] font-bold text-[var(--t-accent-ink)]">
-                          {LEAGUE_CONFIG[career.league].shortName} · 기존 계약 유지 · 재계약 없음
-                        </span>
+                          {t('dashboard.season.OffseasonAgentDesk.24', { shortName: LEAGUE_CONFIG[career.league].shortName })}</span>
                         <span className="block text-[16px] font-bold text-[var(--t-g900)] truncate">
                           {career.team.name}
                         </span>
-                        <span className="block text-[12px] text-[var(--t-g600)] tabular-nums mt-0.5">
-                          연 {formatCurrencyDetailed(career.annualSalary)} · 잔여{' '}
-                          {career.contractYearsLeft}년 ·{' '}
-                          {stayOption.promisedRoleLabel || '로테이션'}
+                        <span className="block text-[12px] text-[var(--t-g600)] tabular-nums mt-0.5">{t('dashboard.season.OffseasonAgentDesk.25', { formatCurrencyDetailed: formatCurrencyDetailed(career.annualSalary), contractYearsLeft: career.contractYearsLeft })}{' '}
+                          {stayOption.promisedRoleLabel || t('dashboard.season.OffseasonAgentDesk.26')}
                         </span>
                       </div>
                     </div>
 
-                    <p className="text-[12px] text-[var(--t-g600)] leading-relaxed">
-                      남은 계약 기간 동안 타 구단 FA 협상 없이 기존 조건으로 다음
-                      시즌을 이어갑니다.
-                    </p>
+                    <p className="text-[12px] text-[var(--t-g600)] leading-relaxed">{t('dashboard.season.OffseasonAgentDesk.27')}</p>
 
                     <button
                       type="button"
@@ -283,9 +265,7 @@ export function OffseasonAgentDesk({
                         selectOffseasonOption(stayOption);
                       }}
                       className="t-cta w-full"
-                    >
-                      잔여 계약으로 다음 시즌 시작 (잔여 {career.contractYearsLeft}년)
-                    </button>
+                    >{t('dashboard.season.OffseasonAgentDesk.28', { contractYearsLeft: career.contractYearsLeft })}</button>
                   </div>
 
                   {auxiliaryContractOptions.length > 0 && (
@@ -318,8 +298,8 @@ export function OffseasonAgentDesk({
                 >
                   <p className="text-[12px] text-[var(--t-g600)] bg-[var(--t-g100)] rounded-2xl px-3.5 py-2.5 leading-relaxed">
                     {career.tradeRequestedThisYear
-                      ? '이번 오프시즌 트레이드 요청이 구단에 의해 반려되었습니다. 현 소속팀 잔류 탭에서 기존 계약으로 시즌을 시작해 주세요.'
-                      : '원하는 행선지 구단을 선택해 프런트에 트레이드를 요청합니다. 구단 심사 결과에 따라 성사되거나 반려될 수 있습니다 (오프시즌 1회).'}
+                      ? t('dashboard.season.OffseasonAgentDesk.29')
+                      : t('dashboard.season.OffseasonAgentDesk.30')}
                   </p>
 
                   <div className="divide-y divide-[var(--t-g100)] -mx-2">
@@ -330,11 +310,11 @@ export function OffseasonAgentDesk({
                             option.targetTeam.rating
                           )
                         : option.badgeText;
-                      const roleText = option.promisedRoleLabel || '로테이션';
+                      const roleText = option.promisedRoleLabel || t('dashboard.season.OffseasonAgentDesk.26');
                       const chanceText =
                         option.tradeAcceptChancePct !== undefined
-                          ? `승인 예상 ${option.tradeAcceptChancePct}%`
-                          : '구단 심사';
+                          ? t('dashboard.season.OffseasonAgentDesk.31', { tradeAcceptChancePct: option.tradeAcceptChancePct })
+                          : t('dashboard.season.OffseasonAgentDesk.32');
 
                       return (
                         <button
@@ -389,7 +369,7 @@ export function OffseasonAgentDesk({
                       option.targetTeam.rating
                     )
                   : option.badgeText;
-                const roleText = option.promisedRoleLabel || '로테이션';
+                const roleText = option.promisedRoleLabel || t('dashboard.season.OffseasonAgentDesk.26');
                 const salaryText = formatSalaryOffer(
                   option.annualSalary,
                   option.contractYears,

@@ -7,6 +7,7 @@ import {
   StandingEntry,
 } from '../../../types/game';
 import { TeamEmblem } from '../../common/TeamEmblem';
+import { t } from '../../../i18n';
 
 export type WingFocus = 'ALL' | 'LEFT' | 'CENTER' | 'RIGHT';
 
@@ -50,11 +51,9 @@ export function SeriesSlotCard({
           {placeholderTitle}
         </span>
         {byeSeed ? (
-          <span className="text-[10px] font-bold text-[var(--t-g600)] truncate max-w-full">
-            #{byeSeed.conferenceRank || byeSeed.rank} {byeSeed.team.shortName} 대기
-          </span>
+          <span className="text-[10px] font-bold text-[var(--t-g600)] truncate max-w-full">{t('dashboard.bracket.bracketParts.1', { v: byeSeed.conferenceRank || byeSeed.rank, shortName: byeSeed.team.shortName })}</span>
         ) : (
-          <span className="text-[10px] text-[var(--t-g400)]">대기</span>
+          <span className="text-[10px] text-[var(--t-g400)]">{t('dashboard.bracket.bracketParts.2')}</span>
         )}
       </div>
     );
@@ -86,19 +85,19 @@ export function SeriesSlotCard({
           }
         >
           {match.involvesPlayer
-            ? '내 팀'
+            ? t('dashboard.bracket.bracketParts.3')
             : match.bestOf === 1
-            ? '단판'
-            : `${match.bestOf}전`}
+            ? t('dashboard.bracket.bracketParts.4')
+            : t('dashboard.bracket.bracketParts.5', { bestOf: match.bestOf })}
         </span>
         <span className="text-[var(--t-g400)]">
           {isFinished
-            ? '확정'
+            ? t('dashboard.bracket.bracketParts.6')
             : match.bestOf === 7 &&
               match.higherSeedWins === 3 &&
               match.lowerSeedWins === 3
-            ? '7차전'
-            : '진행'}
+            ? t('dashboard.bracket.bracketParts.7')
+            : t('dashboard.bracket.bracketParts.8')}
         </span>
       </div>
 

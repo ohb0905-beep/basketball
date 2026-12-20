@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { RetrospectiveSeasonPoint } from '../../types/game';
+import { t } from '../../i18n';
 
 interface CareerTrajectoryChartProps {
   seasons: RetrospectiveSeasonPoint[];
@@ -33,12 +34,8 @@ export function CareerTrajectoryChart({
   if (seasons.length === 0) {
     return (
       <div className="py-8 text-center rounded-2xl bg-[var(--t-g50)] border border-[var(--t-g100)]">
-        <p className="text-[14px] font-semibold text-[var(--t-g600)]">
-          시즌별 상세 궤적 데이터가 기록되지 않은 이전 명예의 전당 선수입니다
-        </p>
-        <p className="text-[12px] text-[var(--t-g400)] mt-1">
-          통산 요약과 대표 구단 기록은 그대로 열람할 수 있습니다
-        </p>
+        <p className="text-[14px] font-semibold text-[var(--t-g600)]">{t('retirement.CareerTrajectoryChart.1')}</p>
+        <p className="text-[12px] text-[var(--t-g400)] mt-1">{t('retirement.CareerTrajectoryChart.2')}</p>
       </div>
     );
   }
@@ -91,31 +88,27 @@ export function CareerTrajectoryChart({
   const strokeColor = metric === 'ovr' ? 'var(--t-accent)' : 'var(--t-gold)';
 
   const awards: string[] = [];
-  if (selected.wonChampionship) awards.push('우승');
-  if (selected.wonFinalsMvp) awards.push('파이널 MVP');
-  if (selected.wonMvp) awards.push('정규시즌 MVP');
-  if (selected.wonDpoy) awards.push('수비왕');
-  if (selected.wonSixthMan) awards.push('식스맨상');
-  if (selected.wonMip) awards.push('기량발전상');
-  if (selected.wonRookieOfYear) awards.push('신인왕');
-  if (selected.allLeagueTeam) awards.push(`올-리그 ${selected.allLeagueTeam}팀`);
-  if (selected.allStarSelected) awards.push('올스타');
+  if (selected.wonChampionship) awards.push(t('retirement.CareerTrajectoryChart.3'));
+  if (selected.wonFinalsMvp) awards.push(t('retirement.CareerTrajectoryChart.4'));
+  if (selected.wonMvp) awards.push(t('retirement.CareerTrajectoryChart.5'));
+  if (selected.wonDpoy) awards.push(t('retirement.CareerTrajectoryChart.6'));
+  if (selected.wonSixthMan) awards.push(t('retirement.CareerTrajectoryChart.7'));
+  if (selected.wonMip) awards.push(t('retirement.CareerTrajectoryChart.8'));
+  if (selected.wonRookieOfYear) awards.push(t('retirement.CareerTrajectoryChart.9'));
+  if (selected.allLeagueTeam) awards.push(t('retirement.CareerTrajectoryChart.10', { allLeagueTeam: selected.allLeagueTeam }));
+  if (selected.allStarSelected) awards.push(t('retirement.CareerTrajectoryChart.11'));
 
   return (
     <div className="space-y-4">
       {/* 지표 토글 헤더 */}
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
-          <p className="text-[13px] font-bold text-[var(--t-g800)]">
-            커리어 시즌별 추이
-          </p>
-          <p className="text-[12px] text-[var(--t-g500)]">
-            각 시즌 지점을 선택하면 상세 성적을 확인할 수 있습니다
-          </p>
+          <p className="text-[13px] font-bold text-[var(--t-g800)]">{t('retirement.CareerTrajectoryChart.12')}</p>
+          <p className="text-[12px] text-[var(--t-g500)]">{t('retirement.CareerTrajectoryChart.13')}</p>
         </div>
         <div
           role="tablist"
-          aria-label="성장 그래프 지표 선택"
+          aria-label={t('retirement.CareerTrajectoryChart.14')}
           className="inline-flex p-1 rounded-xl bg-[var(--t-g100)] shrink-0"
         >
           <button
@@ -143,9 +136,7 @@ export function CareerTrajectoryChart({
                 ? 'bg-[var(--t-card)] text-[var(--t-g900)] shadow-xs'
                 : 'text-[var(--t-g500)] hover:text-[var(--t-g800)]'
             }`}
-          >
-            평균 득점
-          </button>
+          >{t('retirement.CareerTrajectoryChart.15')}</button>
         </div>
       </div>
 
@@ -155,7 +146,9 @@ export function CareerTrajectoryChart({
           viewBox={`0 0 ${width} ${height}`}
           className="w-full h-auto block select-none"
           role="img"
-          aria-label={`시즌별 ${metric === 'ovr' ? 'OVR' : '평균 득점'} 추이 그래프`}
+          aria-label={t('retirement.CareerTrajectoryChart.ariaLabel', {
+            metric: metric === 'ovr' ? 'OVR' : t('retirement.CareerTrajectoryChart.15'),
+          })}
         >
           <defs>
             <linearGradient id={`traj-grad-${metric}`} x1="0" y1="0" x2="0" y2="1">
@@ -284,12 +277,10 @@ export function CareerTrajectoryChart({
         <div className="flex items-baseline justify-between gap-2">
           <div className="min-w-0">
             <span className="text-[14px] font-bold text-[var(--t-g900)] tabular-nums">
-              {selected.year} 시즌 · {selected.teamName}
+              {t('retirement.CareerTrajectoryChart.16', { year: selected.year, teamName: selected.teamName })}
             </span>
             <p className="text-[12px] text-[var(--t-g500)] tabular-nums">
-              {selected.leagueShortName} · 만 {selected.age}세 · OVR {selected.ovr} ·{' '}
-              {selected.wins}승 {selected.losses}패 ({selected.playoffResult})
-            </p>
+              {t('retirement.CareerTrajectoryChart.17', { leagueShortName: selected.leagueShortName, age: selected.age, ovr: selected.ovr, wins: selected.wins, losses: selected.losses, playoffResult: selected.playoffResult })}</p>
           </div>
           <span className="text-[13px] font-bold text-[var(--t-accent-ink)] tabular-nums shrink-0">
             {metric === 'ovr'
@@ -326,8 +317,7 @@ export function CareerTrajectoryChart({
         </div>
 
         {awards.length > 0 && (
-          <p className="text-[12px] font-semibold text-[var(--t-gold)] pt-1">
-            주요 수상 · {awards.join(' · ')}
+          <p className="text-[12px] font-semibold text-[var(--t-gold)] pt-1">{t('retirement.CareerTrajectoryChart.18', { awards: awards.join(' · ') })}
           </p>
         )}
       </div>

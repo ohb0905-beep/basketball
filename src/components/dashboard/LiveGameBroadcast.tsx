@@ -10,16 +10,17 @@ import {
   LiveTacticId,
 } from '../../types/game';
 import { TeamEmblem } from '../common/TeamEmblem';
+import { t } from '../../i18n';
 
 const TACTIC_OPTIONS: {
   id: LiveTacticId;
   label: string;
   effect: string;
 }[] = [
-  { id: 'ACE_HERO', label: '에이스 모드', effect: '득점 ↑ · 체력 소모 ↑' },
-  { id: 'UNSELFISH_PASS', label: '이타적 패스', effect: '어시스트 · 팀 야투 ↑' },
-  { id: 'LOCKDOWN_DEFENSE', label: '락다운 수비', effect: '실점 억제 · 스틸 ↑ · 파울 위험 ↑' },
-  { id: 'PACE_CONSERVE', label: '페이스 조절', effect: '4쿼터 체력 비축' },
+  { id: 'ACE_HERO', label: t('dashboard.LiveGameBroadcast.1'), effect: t('dashboard.LiveGameBroadcast.2') },
+  { id: 'UNSELFISH_PASS', label: t('dashboard.LiveGameBroadcast.3'), effect: t('dashboard.LiveGameBroadcast.4') },
+  { id: 'LOCKDOWN_DEFENSE', label: t('dashboard.LiveGameBroadcast.5'), effect: t('dashboard.LiveGameBroadcast.6') },
+  { id: 'PACE_CONSERVE', label: t('dashboard.LiveGameBroadcast.7'), effect: t('dashboard.LiveGameBroadcast.8') },
 ];
 
 const COURT_W = 320;
@@ -150,7 +151,7 @@ function MiniHalfCourt({
       <div className="flex items-center justify-between text-[11px] font-semibold text-[var(--t-g600)] px-1">
         <span>HALF-COURT · {quarterLabel}</span>
         <span className="tabular-nums font-bold text-[var(--t-accent-ink)]">
-          {currentTurn ? currentTurn.clock : '대기'}
+          {currentTurn ? currentTurn.clock : t('dashboard.LiveGameBroadcast.9')}
         </span>
       </div>
 
@@ -158,7 +159,7 @@ function MiniHalfCourt({
         viewBox={`0 0 ${COURT_W} ${COURT_H}`}
         className="w-full h-auto block rounded-xl bg-[var(--t-court-bg)]"
         role="img"
-        aria-label="실시간 농구 하프코트"
+        aria-label={t('dashboard.LiveGameBroadcast.10')}
       >
         <rect
           x="10"
@@ -585,8 +586,8 @@ export function LiveGameBroadcast() {
       : liveGame.quarter === 0
       ? 'TIP-OFF'
       : liveGame.quarter > 4
-      ? `OT${liveGame.quarter - 4} 종료`
-      : `${liveGame.quarter}Q 종료`;
+      ? t('dashboard.LiveGameBroadcast.11', { v: liveGame.quarter - 4 })
+      : t('dashboard.LiveGameBroadcast.12', { quarter: liveGame.quarter });
 
   // FLYING 단계에는 현재 턴 문구를 숨겨 슛 결과가 먼저 보이지 않도록 차단
   const revealedCount = isReplaying
@@ -629,9 +630,7 @@ export function LiveGameBroadcast() {
                 type="button"
                 onClick={handleFinishQuarterReplay}
                 className="min-h-[34px] px-2.5 rounded-xl bg-[var(--t-accent-soft)] text-[12px] font-bold text-[var(--t-accent-ink)] cursor-pointer t-tap"
-              >
-                턴 스킵
-              </button>
+              >{t('dashboard.LiveGameBroadcast.13')}</button>
             )}
 
             {(!liveGame.isFinished || isReplaying) && (
@@ -639,9 +638,7 @@ export function LiveGameBroadcast() {
                 type="button"
                 onClick={handleSkipEntireGame}
                 className="min-h-[34px] px-2.5 rounded-xl bg-[var(--t-g100)] text-[12px] font-semibold text-[var(--t-g600)] cursor-pointer t-tap"
-              >
-                경기 스킵
-              </button>
+              >{t('dashboard.LiveGameBroadcast.14')}</button>
             )}
           </div>
         </div>
@@ -651,13 +648,11 @@ export function LiveGameBroadcast() {
           liveGame.internationalPreMatches &&
           liveGame.internationalPreMatches.length > 0 && (
             <div className="px-3 py-2 rounded-xl bg-[var(--t-g100)] text-[12px] text-[var(--t-g600)] flex flex-wrap items-center gap-x-2.5 gap-y-1 tabular-nums">
-              <span className="font-bold text-[var(--t-accent-ink)]">
-                이전 경기
-              </span>
+              <span className="font-bold text-[var(--t-accent-ink)]">{t('dashboard.LiveGameBroadcast.15')}</span>
               {liveGame.internationalPreMatches.map((m, idx) => (
                 <span key={`${m.stageLabel}-${idx}`}>
                   {m.stageLabel} {m.korScore}:{m.oppScore} {m.opponentName} (
-                  {m.won ? '승' : '패'})
+                  {m.won ? t('dashboard.LiveGameBroadcast.16') : t('dashboard.LiveGameBroadcast.17')})
                 </span>
               ))}
             </div>
@@ -682,13 +677,11 @@ export function LiveGameBroadcast() {
             <span className="block text-[12px] font-bold text-[var(--t-g700)] tabular-nums">
               {scoreboardClock}
             </span>
-            <span className="block text-[11px] text-[var(--t-g500)] tabular-nums">
-              체력 {displayedPlayerStats.stamina}% · 반칙{' '}
-              {displayedPlayerStats.fouls}/{foulLimit}
+            <span className="block text-[11px] text-[var(--t-g500)] tabular-nums">{t('dashboard.LiveGameBroadcast.18', { stamina: displayedPlayerStats.stamina, fouls: displayedPlayerStats.fouls, foulLimit })}
             </span>
             <span className="block text-[11px] font-bold text-[var(--t-g600)]">
               {isDisplayedFouledOut
-                ? `${foulLimit}반칙 퇴장`
+                ? t('dashboard.LiveGameBroadcast.19', { foulLimit })
                 : isReplaying
                 ? 'IN PLAY'
                 : liveGame.momentum === 'HOT'
@@ -722,13 +715,13 @@ export function LiveGameBroadcast() {
             <table className="w-full text-[11px] tabular-nums text-center">
               <thead>
                 <tr className="text-[var(--t-g500)] font-semibold">
-                  <th className="text-left font-semibold py-1 pr-2">구단</th>
+                  <th className="text-left font-semibold py-1 pr-2">{t('dashboard.LiveGameBroadcast.20')}</th>
                   {liveGame.quarterLogs.map((ql) => (
                     <th key={ql.label} className="font-semibold py-1 px-1.5">
                       {ql.label}
                     </th>
                   ))}
-                  <th className="font-bold py-1 pl-2 text-[var(--t-g800)]">합계</th>
+                  <th className="font-bold py-1 pl-2 text-[var(--t-g800)]">{t('dashboard.LiveGameBroadcast.21')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -819,7 +812,7 @@ export function LiveGameBroadcast() {
 
         <div className="rounded-2xl bg-[var(--t-g100)] p-3 flex flex-col max-h-[250px]">
           <div className="flex items-center justify-between text-[11px] font-bold text-[var(--t-g600)] pb-2 border-b border-[var(--t-g200)]">
-            <span>문자 중계</span>
+            <span>{t('dashboard.LiveGameBroadcast.22')}</span>
             {latestPlays.length > 0 && (
               <span className="tabular-nums text-[var(--t-g400)]">
                 {Math.min(revealedCount, latestPlays.length)}/{latestPlays.length}
@@ -831,8 +824,8 @@ export function LiveGameBroadcast() {
             {revealedTurns.length === 0 ? (
               <p className="text-[13px] text-[var(--t-g500)] text-center py-8">
                 {isReplaying
-                  ? `${latestQuarterLog?.label || `${liveGame.quarter}Q`} 포제션 전개 중...`
-                  : '전술을 선택하고 경기를 시작하세요'}
+                  ? t('dashboard.LiveGameBroadcast.23', { v: latestQuarterLog?.label || `${liveGame.quarter}Q` })
+                  : t('dashboard.LiveGameBroadcast.24')}
               </p>
             ) : (
               <AnimatePresence initial={false}>
@@ -875,10 +868,10 @@ export function LiveGameBroadcast() {
           <div className="space-y-1">
             <span className="text-[12px] font-bold text-[var(--t-up)]">
               {isLeadingClutch
-                ? `클러치 수비 · ${scoreDiff}점 리드`
+                ? t('dashboard.LiveGameBroadcast.25', { scoreDiff })
                 : scoreDiff === 0
-                ? '클러치 공격 · 동점'
-                : `클러치 공격 · ${Math.abs(scoreDiff)}점 차`}
+                ? t('dashboard.LiveGameBroadcast.26')
+                : t('dashboard.LiveGameBroadcast.27', { Math: Math.abs(scoreDiff) })}
             </span>
             <p className="text-[15px] font-bold text-[var(--t-g900)] leading-snug">
               {liveGame.clutchSituationText}
@@ -893,12 +886,8 @@ export function LiveGameBroadcast() {
                 onClick={() => resolveLiveClutchChoice('LOCKDOWN_STOP')}
                 className="p-4 rounded-2xl bg-[var(--t-g100)] hover:bg-[var(--t-accent-soft)] text-left cursor-pointer t-tap space-y-1"
               >
-                <div className="text-[15px] font-bold text-[var(--t-g900)]">
-                  에이스 락다운 수비
-                </div>
-                <p className="text-[12px] text-[var(--t-g600)] tabular-nums">
-                  DEF {career.stats.def} · 체력 {displayedPlayerStats.stamina}%
-                </p>
+                <div className="text-[15px] font-bold text-[var(--t-g900)]">{t('dashboard.LiveGameBroadcast.28')}</div>
+                <p className="text-[12px] text-[var(--t-g600)] tabular-nums">{t('dashboard.LiveGameBroadcast.29', { def: career.stats.def, stamina: displayedPlayerStats.stamina })}</p>
               </button>
 
               <button
@@ -907,9 +896,7 @@ export function LiveGameBroadcast() {
                 onClick={() => resolveLiveClutchChoice('CLUTCH_FREE_THROWS')}
                 className="p-4 rounded-2xl bg-[var(--t-g100)] hover:bg-[var(--t-accent-soft)] text-left cursor-pointer t-tap space-y-1"
               >
-                <div className="text-[15px] font-bold text-[var(--t-g900)]">
-                  파울 유도 · 쐐기 자유투
-                </div>
+                <div className="text-[15px] font-bold text-[var(--t-g900)]">{t('dashboard.LiveGameBroadcast.30')}</div>
                 <p className="text-[12px] text-[var(--t-g600)] tabular-nums">
                   OUT {career.stats.out} · PLY {career.stats.ply}
                 </p>
@@ -923,9 +910,7 @@ export function LiveGameBroadcast() {
                 onClick={() => resolveLiveClutchChoice('ISO_WINNER')}
                 className="p-4 rounded-2xl bg-[var(--t-g100)] hover:bg-[var(--t-accent-soft)] text-left cursor-pointer t-tap space-y-1"
               >
-                <div className="text-[15px] font-bold text-[var(--t-g900)]">
-                  아이솔레이션 {Math.abs(scoreDiff) >= 3 ? '3점 ' : ''}클러치 슛
-                </div>
+                <div className="text-[15px] font-bold text-[var(--t-g900)]">{t('dashboard.LiveGameBroadcast.31')}{' '}{Math.abs(scoreDiff) >= 3 ? t('dashboard.LiveGameBroadcast.33') : ''}{t('dashboard.LiveGameBroadcast.32')}</div>
                 <p className="text-[12px] text-[var(--t-g600)] tabular-nums">
                   INS {career.stats.ins} · OUT {career.stats.out}
                 </p>
@@ -937,11 +922,8 @@ export function LiveGameBroadcast() {
                 onClick={() => resolveLiveClutchChoice('KICKOUT_ASSIST')}
                 className="p-4 rounded-2xl bg-[var(--t-g100)] hover:bg-[var(--t-accent-soft)] text-left cursor-pointer t-tap space-y-1"
               >
-                <div className="text-[15px] font-bold text-[var(--t-g900)]">
-                  코너 오픈 킥아웃 패스
-                </div>
-                <p className="text-[12px] text-[var(--t-g600)] tabular-nums">
-                  PLY {career.stats.ply} · 팀 전력 {liveGame.playerTeam.rating}
+                <div className="text-[15px] font-bold text-[var(--t-g900)]">{t('dashboard.LiveGameBroadcast.34')}</div>
+                <p className="text-[12px] text-[var(--t-g600)] tabular-nums">{t('dashboard.LiveGameBroadcast.35', { ply: career.stats.ply, rating: liveGame.playerTeam.rating })}
                 </p>
               </button>
             </div>
@@ -953,15 +935,13 @@ export function LiveGameBroadcast() {
       {showTacticsCard && (
         <section className="t-card space-y-3">
           <div className="flex items-baseline justify-between">
-            <span className="text-[15px] font-bold text-[var(--t-g900)]">
-              전술 선택
-            </span>
+            <span className="text-[15px] font-bold text-[var(--t-g900)]">{t('dashboard.LiveGameBroadcast.36')}</span>
             <span className="text-[12px] font-semibold text-[var(--t-g500)]">
               {isReplaying
-                ? `${latestQuarterLog?.label || `${liveGame.quarter}Q`} 진행 중`
+                ? t('dashboard.LiveGameBroadcast.37', { v: latestQuarterLog?.label || `${liveGame.quarter}Q` })
                 : liveGame.quarter >= 4
                 ? `OT${liveGame.quarter - 3}`
-                : `${liveGame.quarter + 1}쿼터`}
+                : t('dashboard.LiveGameBroadcast.38', { v: liveGame.quarter + 1 })}
             </span>
           </div>
 
@@ -1006,27 +986,25 @@ export function LiveGameBroadcast() {
             <div className="flex flex-wrap items-center gap-2 text-[12px] font-bold">
               <span className="text-[var(--t-gold)]">
                 {liveGame.finalOutcome.medal === 'GOLD'
-                  ? '금메달 확정'
+                  ? t('dashboard.LiveGameBroadcast.39')
                   : liveGame.finalOutcome.medal === 'SILVER'
-                  ? '은메달 확정'
+                  ? t('dashboard.LiveGameBroadcast.40')
                   : liveGame.finalOutcome.medal === 'BRONZE'
-                  ? '동메달 확정'
-                  : '4위 마감'}
+                  ? t('dashboard.LiveGameBroadcast.41')
+                  : t('dashboard.LiveGameBroadcast.42')}
               </span>
               {liveGame.finalOutcome.wonTournamentMvp && (
-                <span className="text-[var(--t-accent-ink)]">· 대회 MVP</span>
+                <span className="text-[var(--t-accent-ink)]">{t('dashboard.LiveGameBroadcast.43')}</span>
               )}
               {liveGame.finalOutcome.grantedMilitaryExemption && (
-                <span className="text-[var(--t-ok)]">· 병역 특례 확정</span>
+                <span className="text-[var(--t-ok)]">{t('dashboard.LiveGameBroadcast.44')}</span>
               )}
               {!liveGame.finalOutcome.grantedMilitaryExemption &&
                 !career.militaryExempt &&
                 career.militaryServiceSeasonsLeft === 0 &&
                 (liveGame.internationalTournamentType === 'ASIA_CUP' ||
                   liveGame.internationalTournamentType === 'FIBA_WORLD_CUP') && (
-                  <span className="text-[var(--t-g500)] font-medium">
-                    · 병역특례 비대상 대회
-                  </span>
+                  <span className="text-[var(--t-g500)] font-medium">{t('dashboard.LiveGameBroadcast.45')}</span>
                 )}
             </div>
           )}
@@ -1047,20 +1025,19 @@ export function LiveGameBroadcast() {
         >
           <div className="max-w-[728px] mx-auto">
             {isReplaying ? (
-              <button type="button" disabled className="t-cta">
-                중계 진행 중...
-              </button>
+              <button type="button" disabled className="t-cta">{t('dashboard.LiveGameBroadcast.46')}</button>
             ) : !liveGame.isFinished ? (
               <button
                 type="button"
                 onClick={playNextLiveQuarter}
                 className="t-cta"
               >
-                {`${
-                  liveGame.quarter >= 4
-                    ? `OT${liveGame.quarter - 3}`
-                    : `${liveGame.quarter + 1}쿼터`
-                } 진행`}
+                {t('dashboard.LiveGameBroadcast.playNextPeriod', {
+                  period:
+                    liveGame.quarter >= 4
+                      ? `OT${liveGame.quarter - 3}`
+                      : t('dashboard.LiveGameBroadcast.38', { v: liveGame.quarter + 1 }),
+                })}
               </button>
             ) : (
               <button
@@ -1069,18 +1046,18 @@ export function LiveGameBroadcast() {
                 className="t-cta"
               >
                 {liveGame.gameType === 'CONF_FINALS_GAME7' && userWon
-                  ? 'NBA 파이널로 이동'
+                  ? t('dashboard.LiveGameBroadcast.47')
                   : liveGame.gameType === 'CONF_FINALS_GAME7' && !userWon
-                  ? '대진표 결과 확인'
+                  ? t('dashboard.LiveGameBroadcast.48')
                   : isInternationalLiveGame(liveGame.gameType)
-                  ? '오프시즌 복귀'
+                  ? t('dashboard.LiveGameBroadcast.49')
                   : liveGame.gameType === 'LEAGUE_FINALS' &&
                     career.playoffBracket &&
                     !career.playoffBracket.championTeamId
-                  ? '대진표로 돌아가기'
+                  ? t('dashboard.LiveGameBroadcast.50')
                   : userWon
-                  ? '우승 확정 · 오프시즌으로'
-                  : '경기 종료 · 오프시즌으로'}
+                  ? t('dashboard.LiveGameBroadcast.51')
+                  : t('dashboard.LiveGameBroadcast.52')}
               </button>
             )}
           </div>

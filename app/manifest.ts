@@ -1,13 +1,13 @@
 import type { MetadataRoute } from 'next';
+import { getLocale, t } from '../src/i18n';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/',
-    name: '로드 투 MVP',
-    short_name: '로드투MVP',
-    description:
-      '고교 신입생으로 시작해 드래프트와 파이널 우승, 영구결번에 도전하는 농구 커리어 시뮬레이션',
-    lang: 'ko',
+    name: t('app.manifest.1'),
+    short_name: t('app.manifest.2'),
+    description: t('app.manifest.3'),
+    lang: getLocale(),
     start_url: '/',
     scope: '/',
     display: 'standalone',
