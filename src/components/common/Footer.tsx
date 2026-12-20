@@ -7,6 +7,7 @@ import {
   markPatchNotesSeen,
   subscribePatchNotesSeen,
 } from '../../lib/patchNotesSeen';
+import { t } from '../../i18n';
 
 export interface FooterProps {
   onRequestFeedbackModal?: () => void;
@@ -62,9 +63,7 @@ export function Footer({
                 data-testid="footer-patch-notes-link"
                 onClick={() => markPatchNotesSeen()}
                 className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors gap-1"
-              >
-                패치노트
-                {showPatchBadge && (
+              >{t('common.Footer.1')}{showPatchBadge && (
                   <span
                     data-testid="footer-patch-notes-badge"
                     className="rounded-full bg-[var(--t-accent-soft)] px-1.5 py-px text-[10px] font-bold leading-[14px] text-[var(--t-accent-ink)] no-underline"
@@ -76,104 +75,85 @@ export function Footer({
             </span>
           </div>
 
-          <nav aria-label="바로가기" className="flex flex-col items-center sm:items-start">
-            <span className="min-h-[32px] inline-flex items-center font-bold text-[var(--t-g500)]">바로가기</span>
+          <nav aria-label={t('common.Footer.2')} className="flex flex-col items-center sm:items-start">
+            <span className="min-h-[32px] inline-flex items-center font-bold text-[var(--t-g500)]">{t('common.Footer.2')}</span>
               <a
                 href="https://home.roadtomvp.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="footer-home-link"
                 className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
-              >
-                홈페이지
-              </a>
+              >{t('common.Footer.3')}</a>
               <a
                 href="https://manager.roadtomvp.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="footer-manager-link"
                 className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
-              >
-                감독모드(BETA)
-              </a>
+              >{t('common.Footer.4')}</a>
           </nav>
 
-          <nav aria-label="공략과 가이드" className="flex flex-col items-center sm:items-start">
-            <span className="min-h-[32px] inline-flex items-center font-bold text-[var(--t-g500)]">공략·가이드</span>
+          <nav aria-label={t('common.Footer.5')} className="flex flex-col items-center sm:items-start">
+            <span className="min-h-[32px] inline-flex items-center font-bold text-[var(--t-g500)]">{t('common.Footer.6')}</span>
               <a
                 href="https://home.roadtomvp.com/guide#mvp"
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="footer-guide-link"
                 className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
-              >
-                이용 가이드
-              </a>
+              >{t('common.Footer.7')}</a>
               <a
                 href="https://home.roadtomvp.com/mvp-guide"
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="footer-mvp-guide-link"
                 className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
-              >
-                로드투MVP 공략
-              </a>
+              >{t('common.Footer.8')}</a>
               <a
                 href="https://home.roadtomvp.com/manager-guide"
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="footer-manager-guide-link"
                 className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
-              >
-                감독모드 공략
-              </a>
+              >{t('common.Footer.9')}</a>
           </nav>
 
-          <nav aria-label="정책 및 문의" className="flex flex-col items-center sm:items-start">
-            <span className="min-h-[32px] inline-flex items-center font-bold text-[var(--t-g500)]">정책·문의</span>
+          <nav aria-label={t('common.Footer.10')} className="flex flex-col items-center sm:items-start">
+            <span className="min-h-[32px] inline-flex items-center font-bold text-[var(--t-g500)]">{t('common.Footer.11')}</span>
               <a
                 href="https://home.roadtomvp.com/about"
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="footer-about-link"
                 className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
-              >
-                서비스 소개
-              </a>
+              >{t('common.Footer.12')}</a>
               <a
                 href="/privacy"
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="footer-privacy-link"
                 className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
-              >
-                개인정보처리방침
-              </a>
+              >{t('common.Footer.13')}</a>
               <a
                 href="/terms"
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="footer-terms-link"
                 className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
-              >
-                이용약관
-              </a>
+              >{t('common.Footer.14')}</a>
             {onRequestFeedbackModal && (
               <button
                 type="button"
                 data-testid="footer-feedback-btn"
                 onClick={onRequestFeedbackModal}
                 className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors cursor-pointer"
-              >
-                문의 / 피드백
-              </button>
+              >{t('common.Footer.15')}</button>
             )}
           </nav>
         </div>
 
         {/* 2행: 문의 메일 */}
-        <p className="text-[11px] text-[var(--t-g500)] text-center sm:text-left">
-          문의 메일{' '}
+        <p className="text-[11px] text-[var(--t-g500)] text-center sm:text-left">{t('common.Footer.16')}{' '}
           <a
             href={`mailto:${CONTACT_EMAIL}`}
             data-testid="footer-contact-email"
@@ -184,11 +164,7 @@ export function Footer({
         </p>
 
         {/* 3행: 상표권·저작권 면책 문구 */}
-        <p className="text-[11px] text-[var(--t-g500)] leading-relaxed text-center sm:text-left">
-          본 게임은 비공식 농구 커리어 시뮬레이션 게임이며, 게임 내 언급되는
-          리그·구단·대회 명칭 등 관련 상표 및 지식재산권은 각 권리자에게
-          있습니다.
-        </p>
+        <p className="text-[11px] text-[var(--t-g500)] leading-relaxed text-center sm:text-left">{t('common.Footer.17')}</p>
 
         {/* 4행: 서비스 저작권 표시 */}
         <p

@@ -32,14 +32,15 @@ import {
   ResetScope,
 } from '../../types/game';
 import { formatCashDelta, stripLeadingEmoji } from '../../utils/formatters';
+import { t } from '../../i18n';
 
 const STAT_LABEL_KO: Record<keyof PlayerStats, string> = {
-  ins: '골밑',
-  out: '외곽',
-  ply: '패스',
-  def: '수비',
-  reb: '리바운드',
-  phy: '피지컬',
+  ins: t('common.Modal.1'),
+  out: t('common.Modal.2'),
+  ply: t('common.Modal.3'),
+  def: t('common.Modal.4'),
+  reb: t('common.Modal.5'),
+  phy: t('common.Modal.6'),
 };
 
 export interface ModalProps {
@@ -107,7 +108,7 @@ export function Modal({
               type="button"
               onClick={onClose}
               className="min-h-[44px] min-w-[44px] -mr-2 -mt-1 flex items-center justify-center rounded-full text-[var(--t-g500)] hover:bg-[var(--t-g100)] cursor-pointer shrink-0 t-tap"
-              aria-label="닫기"
+              aria-label={t('common.Modal.7')}
             >
               <X className="w-5 h-5" />
             </button>
@@ -199,11 +200,10 @@ export function CareerEventModal({
                 <span className="text-[var(--t-accent-ink)] truncate">
                   {event.arcTitle
                     ? `${event.arcTitle} · ${event.subtitle}`
-                    : event.subtitle || '분기점'}
+                    : event.subtitle || t('common.Modal.8')}
                 </span>
                 {career && (
-                  <span className="text-[var(--t-g500)] tabular-nums shrink-0">
-                    자산 {formatCashDelta(currentCash).replace('+', '')}
+                  <span className="text-[var(--t-g500)] tabular-nums shrink-0">{t('common.Modal.9', { v: formatCashDelta(currentCash).replace('+', '') })}
                   </span>
                 )}
               </div>
@@ -233,9 +233,7 @@ export function CareerEventModal({
                   type="button"
                   onClick={handleSkipRoll}
                   className="text-[13px] font-semibold text-[var(--t-accent-ink)] cursor-pointer"
-                >
-                  결과 바로 보기
-                </button>
+                >{t('common.Modal.10')}</button>
               </div>
             ) : (
               <div className="space-y-2.5">
@@ -259,16 +257,16 @@ export function CareerEventModal({
                   const isDisabled = cannotAfford || isLockedByReq;
 
                   const metaLabel = isLockedByReq
-                    ? '잠금'
+                    ? t('common.Modal.11')
                     : isExclusive
-                    ? '전용 분기'
+                    ? t('common.Modal.12')
                     : choice.riskTier === 'HIGH_RISK' || choice.successCheck
                     ? successChancePct !== null
-                      ? `성공률 ${successChancePct}%`
-                      : '도전'
+                      ? t('common.Modal.13', { successChancePct })
+                      : t('common.Modal.14')
                     : costUsd > 0
-                    ? '자금 투자'
-                    : '확정';
+                    ? t('common.Modal.15')
+                    : t('common.Modal.16');
 
                   const metaColor = isLockedByReq
                     ? 'text-[var(--t-g400)]'
@@ -322,11 +320,11 @@ export function CareerEventModal({
                           }`}
                         >
                           {isLockedByReq
-                            ? `조건 미충족 · ${unlockStatus.missingSummary}`
-                            : `${unlockStatus.requirementLabel.replace(
+                            ? t('common.Modal.17', { missingSummary: (unlockStatus.missingSummary) ?? '' })
+                            : t('common.Modal.18', { requirementLabel: unlockStatus.requirementLabel.replace(
                                 /^전용 분기\s*·\s*/,
                                 ''
-                              )} 충족`}
+                              ) })}
                         </p>
                       )}
 
@@ -352,9 +350,7 @@ export function CareerEventModal({
                       )}
 
                       {cannotAfford && (
-                        <p className="text-[12px] font-semibold text-[var(--t-up)] pt-0.5 tabular-nums">
-                          자산 부족 (필요 {formatCashDelta(-costUsd).replace('-', '')})
-                        </p>
+                        <p className="text-[12px] font-semibold text-[var(--t-up)] pt-0.5 tabular-nums">{t('common.Modal.19', { v: formatCashDelta(-costUsd).replace('-', '') })}</p>
                       )}
                     </button>
                   );
@@ -371,12 +367,12 @@ export function CareerEventModal({
   if (lastOutcome) {
     const tierMeta =
       lastOutcome.outcomeTier === 'CRITICAL_SUCCESS'
-        ? { label: '대성공', color: 'text-[var(--t-gold)]' }
+        ? { label: t('common.Modal.20'), color: 'text-[var(--t-gold)]' }
         : lastOutcome.outcomeTier === 'SUCCESS'
-        ? { label: '성공', color: 'text-[var(--t-ok)]' }
+        ? { label: t('common.Modal.21'), color: 'text-[var(--t-ok)]' }
         : lastOutcome.outcomeTier === 'FAILURE'
-        ? { label: '실패', color: 'text-[var(--t-up)]' }
-        : { label: '확정', color: 'text-[var(--t-accent-ink)]' };
+        ? { label: t('common.Modal.22'), color: 'text-[var(--t-up)]' }
+        : { label: t('common.Modal.16'), color: 'text-[var(--t-accent-ink)]' };
 
     const statEntries = (
       Object.entries(lastOutcome.statChanges || {}) as [
@@ -406,7 +402,7 @@ export function CareerEventModal({
       ...(combinedCoachDelta !== 0
         ? [
             {
-              label: '감독 신뢰',
+              label: t('common.Modal.23'),
               value:
                 combinedCoachDelta > 0
                   ? `+${combinedCoachDelta}`
@@ -423,7 +419,7 @@ export function CareerEventModal({
       ...(lastOutcome.draftStockDelta !== 0
         ? [
             {
-              label: '스카우트 평가',
+              label: t('common.Modal.24'),
               value:
                 lastOutcome.draftStockDelta > 0
                   ? `+${lastOutcome.draftStockDelta}`
@@ -435,8 +431,8 @@ export function CareerEventModal({
       ...(lastOutcome.potentialDelta !== 0
         ? [
             {
-              label: '성장 한계',
-              value: lastOutcome.potentialDelta > 0 ? '확장' : '하향',
+              label: t('common.Modal.25'),
+              value: lastOutcome.potentialDelta > 0 ? t('common.Modal.26') : t('common.Modal.27'),
               positive: lastOutcome.potentialDelta > 0,
             },
           ]
@@ -444,7 +440,7 @@ export function CareerEventModal({
       ...(lastOutcome.cashDelta !== 0
         ? [
             {
-              label: '자산',
+              label: t('common.Modal.28'),
               value: formatCashDelta(lastOutcome.cashDelta),
               positive: lastOutcome.cashDelta > 0,
             },
@@ -472,9 +468,7 @@ export function CareerEventModal({
               <div className="flex items-center justify-between text-[13px] font-bold">
                 <span className={tierMeta.color}>{tierMeta.label}</span>
                 {lastOutcome.wasProbabilistic && (
-                  <span className="text-[var(--t-g500)] font-medium tabular-nums">
-                    성공률 {lastOutcome.successChancePct}%
-                  </span>
+                  <span className="text-[var(--t-g500)] font-medium tabular-nums">{t('common.Modal.13', { successChancePct: lastOutcome.successChancePct })}</span>
                 )}
               </div>
               <h3 className="text-[20px] font-bold tracking-[-0.03em] text-[var(--t-g900)] leading-snug">
@@ -513,9 +507,7 @@ export function CareerEventModal({
 
             {lastOutcome.arcProgressNote && (
               <div className="p-3.5 rounded-2xl bg-[var(--t-g100)] space-y-1">
-                <p className="text-[11px] font-bold text-[var(--t-accent-ink)]">
-                  스토리 아크
-                </p>
+                <p className="text-[11px] font-bold text-[var(--t-accent-ink)]">{t('common.Modal.29')}</p>
                 <p className="text-[13px] text-[var(--t-g800)] leading-relaxed">
                   {lastOutcome.arcProgressNote}
                 </p>
@@ -524,10 +516,8 @@ export function CareerEventModal({
 
             {lastOutcome.chainedNextSeasonTitle && (
               <div className="p-3.5 rounded-2xl bg-[var(--t-accent-soft)] text-[13px] text-[var(--t-g800)]">
-                <span className="font-bold text-[var(--t-accent-ink)] mr-1.5">
-                  연쇄 이벤트 예고
-                </span>
-                다음 시즌 &ldquo;{lastOutcome.chainedNextSeasonTitle}&rdquo;
+                <span className="font-bold text-[var(--t-accent-ink)] mr-1.5">{t('common.Modal.30')}</span>
+                {t('common.Modal.chainedNextSeason', { title: lastOutcome.chainedNextSeasonTitle })}
               </div>
             )}
 
@@ -536,9 +526,7 @@ export function CareerEventModal({
               data-testid="dismiss-outcome-btn"
               onClick={onDismissOutcome}
               className="t-cta"
-            >
-              확인
-            </button>
+            >{t('common.Modal.31')}</button>
           </div>
         </motion.div>
       </div>
@@ -564,27 +552,21 @@ export function ResetConfirmModal({
   return (
     <Modal
       open={open}
-      title="새 커리어 시작"
+      title={t('common.Modal.32')}
       subtitle={`#${career.jerseyNumber} ${career.name} · OVR ${career.ovr}`}
       onClose={onCancel}
     >
       <div className="space-y-5">
-        <p className="text-[14px] text-[var(--t-g600)] leading-relaxed">
-          현재 진행 중인 선수는 초기화되며, 명예의 전당 기록은 유지됩니다.
-        </p>
+        <p className="text-[14px] text-[var(--t-g600)] leading-relaxed">{t('common.Modal.33')}</p>
 
         <div className="grid grid-cols-2 gap-2.5">
-          <button type="button" onClick={onCancel} className="t-cta-sub">
-            취소
-          </button>
+          <button type="button" onClick={onCancel} className="t-cta-sub">{t('common.Modal.34')}</button>
           <button
             type="button"
             data-testid="confirm-reset-career-btn"
             onClick={onConfirmReset}
             className="w-full min-h-[50px] rounded-2xl bg-[var(--t-up)] text-white text-[15px] font-bold cursor-pointer t-tap"
-          >
-            초기화
-          </button>
+          >{t('common.Modal.35')}</button>
         </div>
       </div>
     </Modal>
@@ -615,23 +597,23 @@ function SelectiveResetPanel({
   }[] = [
     {
       id: 'RECORD_BOOK',
-      title: '역대 기록실만 초기화',
-      detail: '사용자가 경신한 리그 신기록만 역대 기본값으로 복원합니다. 명예의 전당과 진행 중 커리어는 유지됩니다.',
-      countLabel: `신기록 ${compendium.userBrokenRecordsCount}건`,
+      title: t('common.Modal.36'),
+      detail: t('common.Modal.37'),
+      countLabel: t('common.Modal.38', { userBrokenRecordsCount: compendium.userBrokenRecordsCount }),
     },
     {
       id: 'HALL_OF_FAME',
-      title: '명예의 전당만 초기화',
-      detail: '헌액된 은퇴 선수와 올타임 베스트 5를 비웁니다. 역대 기록실과 진행 중 커리어는 유지됩니다.',
-      countLabel: `헌액 ${hofList.length}명`,
+      title: t('common.Modal.39'),
+      detail: t('common.Modal.40'),
+      countLabel: t('common.Modal.41', { length: hofList.length }),
     },
     {
       id: 'ALL',
-      title: '전체 기록 초기화',
-      detail: '진행 중인 커리어, 명예의 전당, 역대 기록실 신기록을 모두 초기화합니다.',
+      title: t('common.Modal.42'),
+      detail: t('common.Modal.43'),
       countLabel: career
-        ? `커리어 1 · 헌액 ${hofList.length} · 신기록 ${compendium.userBrokenRecordsCount}`
-        : `헌액 ${hofList.length} · 신기록 ${compendium.userBrokenRecordsCount}`,
+        ? t('common.Modal.44', { length: hofList.length, userBrokenRecordsCount: compendium.userBrokenRecordsCount })
+        : t('common.Modal.45', { length: hofList.length, userBrokenRecordsCount: compendium.userBrokenRecordsCount }),
     },
   ];
 
@@ -698,29 +680,21 @@ function SelectiveResetPanel({
       ) : (
         <div className="p-4 rounded-2xl bg-[var(--t-g100)] space-y-3">
           <div className="space-y-1">
-            <p className="text-[14px] font-bold text-[var(--t-up)]">
-              정말 초기화하시겠습니까?
-            </p>
-            <p className="text-[12px] text-[var(--t-g600)] leading-relaxed">
-              대상: {selectedMeta.title} ({selectedMeta.countLabel}). 삭제된 데이터는 JSON 백업이 없으면 복구할 수 없습니다.
-            </p>
+            <p className="text-[14px] font-bold text-[var(--t-up)]">{t('common.Modal.46')}</p>
+            <p className="text-[12px] text-[var(--t-g600)] leading-relaxed">{t('common.Modal.47', { title: selectedMeta.title, countLabel: selectedMeta.countLabel })}</p>
           </div>
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={() => setConfirming(false)}
               className="t-cta-sub"
-            >
-              취소
-            </button>
+            >{t('common.Modal.34')}</button>
             <button
               type="button"
               data-testid="confirm-selective-reset-btn"
               onClick={handleConfirm}
               className="w-full min-h-[48px] rounded-2xl bg-[var(--t-up)] text-white text-[14px] font-bold cursor-pointer t-tap"
-            >
-              초기화 확정
-            </button>
+            >{t('common.Modal.48')}</button>
           </div>
         </div>
       )}
@@ -740,8 +714,8 @@ export function SelectiveResetModal({
   return (
     <Modal
       open={open}
-      title="기록 선택 초기화"
-      subtitle="원하는 범위만 안전하게 초기화할 수 있습니다"
+      title={t('common.Modal.49')}
+      subtitle={t('common.Modal.50')}
       onClose={onClose}
       testId="selective-reset-modal"
     >
@@ -780,15 +754,15 @@ export function SaveAndGuideModal({
     a.download = `road-to-mvp-save-${dateStamp}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast('백업 저장 완료', 'JSON 파일로 저장되었습니다.', 'emerald');
+    showToast(t('common.Modal.51'), t('common.Modal.52'), 'emerald');
   };
 
   const handleCopyJson = async () => {
     try {
       await navigator.clipboard.writeText(exportSaveJson());
-      setFeedback({ ok: true, msg: '클립보드에 복사되었습니다.' });
+      setFeedback({ ok: true, msg: t('common.Modal.53') });
     } catch {
-      setFeedback({ ok: false, msg: '복사에 실패했습니다. 파일 다운로드를 이용해 주세요.' });
+      setFeedback({ ok: false, msg: t('common.Modal.54') });
     }
   };
 
@@ -807,7 +781,7 @@ export function SaveAndGuideModal({
 
   const handlePasteImport = () => {
     if (!importText.trim()) {
-      setFeedback({ ok: false, msg: 'JSON 텍스트를 입력해 주세요.' });
+      setFeedback({ ok: false, msg: t('common.Modal.55') });
       return;
     }
     const res = importSaveJson(importText);
@@ -819,7 +793,7 @@ export function SaveAndGuideModal({
   };
 
   return (
-    <Modal open={open} title="저장 · 가이드" onClose={onClose}>
+    <Modal open={open} title={t('common.Modal.56')} onClose={onClose}>
       <div className="space-y-5">
         <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-[var(--t-g100)] text-[13px] font-semibold">
           <button
@@ -830,9 +804,7 @@ export function SaveAndGuideModal({
                 ? 'bg-[var(--t-card)] text-[var(--t-g900)]'
                 : 'text-[var(--t-g500)]'
             }`}
-          >
-            백업 · 복원
-          </button>
+          >{t('common.Modal.57')}</button>
           <button
             type="button"
             data-testid="save-modal-reset-tab"
@@ -842,9 +814,7 @@ export function SaveAndGuideModal({
                 ? 'bg-[var(--t-card)] text-[var(--t-g900)]'
                 : 'text-[var(--t-g500)]'
             }`}
-          >
-            기록 초기화
-          </button>
+          >{t('common.Modal.58')}</button>
           <button
             type="button"
             onClick={() => setTab('GUIDE')}
@@ -853,50 +823,38 @@ export function SaveAndGuideModal({
                 ? 'bg-[var(--t-card)] text-[var(--t-g900)]'
                 : 'text-[var(--t-g500)]'
             }`}
-          >
-            가이드
-          </button>
+          >{t('common.Modal.59')}</button>
         </div>
 
         {tab === 'SAVE' ? (
           <div className="space-y-5">
             <div className="space-y-2.5">
-              <p className="text-[14px] font-bold text-[var(--t-g900)]">
-                데이터 내보내기
-              </p>
+              <p className="text-[14px] font-bold text-[var(--t-g900)]">{t('common.Modal.60')}</p>
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={handleDownloadJson}
                   className="min-h-[46px] rounded-2xl bg-[var(--t-g900)] text-[var(--t-card)] text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer t-tap"
                 >
-                  <Download className="w-4 h-4" />
-                  JSON 저장
-                </button>
+                  <Download className="w-4 h-4" />{t('common.Modal.61')}</button>
                 <button
                   type="button"
                   onClick={handleCopyJson}
                   className="min-h-[46px] rounded-2xl bg-[var(--t-g100)] text-[var(--t-g800)] text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer t-tap"
                 >
-                  <Copy className="w-4 h-4" />
-                  텍스트 복사
-                </button>
+                  <Copy className="w-4 h-4" />{t('common.Modal.62')}</button>
               </div>
             </div>
 
             <div className="pt-4 border-t border-[var(--t-g100)] space-y-2.5">
               <div className="flex items-center justify-between">
-                <p className="text-[14px] font-bold text-[var(--t-g900)]">
-                  데이터 복원
-                </p>
+                <p className="text-[14px] font-bold text-[var(--t-g900)]">{t('common.Modal.63')}</p>
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   className="inline-flex items-center gap-1 text-[13px] font-semibold text-[var(--t-accent-ink)] cursor-pointer"
                 >
-                  <Upload className="w-3.5 h-3.5" />
-                  파일 불러오기
-                </button>
+                  <Upload className="w-3.5 h-3.5" />{t('common.Modal.64')}</button>
                 <input
                   ref={fileInputRef}
                   type="file"
@@ -910,7 +868,7 @@ export function SaveAndGuideModal({
                 value={importText}
                 onChange={(e) => setImportText(e.target.value)}
                 rows={3}
-                placeholder="JSON 데이터 붙여넣기"
+                placeholder={t('common.Modal.65')}
                 className="w-full rounded-2xl bg-[var(--t-g100)] p-3.5 text-[12px] font-mono text-[var(--t-g900)] placeholder:text-[var(--t-g400)] focus:outline-none focus:ring-2 focus:ring-[var(--t-accent)]"
               />
 
@@ -918,9 +876,7 @@ export function SaveAndGuideModal({
                 type="button"
                 onClick={handlePasteImport}
                 className="t-cta"
-              >
-                복원하기
-              </button>
+              >{t('common.Modal.66')}</button>
 
               {feedback && (
                 <p
@@ -939,28 +895,28 @@ export function SaveAndGuideModal({
           <div className="divide-y divide-[var(--t-g100)] text-[13px]">
             {[
               {
-                title: '체격과 성장 효율',
-                body: '신장과 포지션에 따라 6대 핵심 능력치 상한과 성장 속도가 달라집니다.',
+                title: t('common.Modal.67'),
+                body: t('common.Modal.68'),
               },
               {
-                title: '해외 3대 프로리그 분리 운영',
-                body: '일본 B.리그(12팀·60경기), 호주 NBL(10팀·29경기·플레이인), 유로리그(20팀·38경기·파이널 포)가 각 리그의 실제 규정과 포스트시즌 포맷으로 운영됩니다.',
+                title: t('common.Modal.69'),
+                body: t('common.Modal.70'),
               },
               {
-                title: '관계도 · 스토리 아크 · 전용 분기',
-                body: '감독 신뢰·라커룸·프런트·언론 관계도와 6대 능력치·특성이 기준을 넘으면 인카운터에서 전용 분기가 해금됩니다.',
+                title: t('common.Modal.71'),
+                body: t('common.Modal.72'),
               },
               {
-                title: '포스트시즌 & 생중계',
-                body: '파이널 및 7차전은 실시간 중계로 진행되며, 4쿼터 ±4점 접전 시 클러치 선택이 발생합니다.',
+                title: t('common.Modal.73'),
+                body: t('common.Modal.74'),
               },
               {
-                title: '4년 주기 국제대회',
-                body: '아시아컵·아시안게임·FIBA 월드컵·올림픽이 4년 주기로 열립니다. 조별리그~4강은 요약으로 진행되며 결승·메달전은 실시간 중계로 펼쳐집니다. 아시안게임 금메달 또는 올림픽 메달 시 병역 특례가 부여됩니다.',
+                title: t('common.Modal.75'),
+                body: t('common.Modal.76'),
               },
               {
-                title: '자산과 통산 연봉',
-                body: '캠프·퍼스널 케어 지출은 보유 자산에서만 차감되며 통산 연봉 기록은 보존됩니다.',
+                title: t('common.Modal.77'),
+                body: t('common.Modal.78'),
               },
             ].map((item) => (
               <div key={item.title} className="py-3.5 space-y-1">
@@ -1022,7 +978,7 @@ export function ToastBanner() {
         type="button"
         onClick={clearToast}
         className="min-h-[40px] min-w-[40px] flex items-center justify-center opacity-70 hover:opacity-100 cursor-pointer shrink-0 rounded-xl"
-        aria-label="알림 닫기"
+        aria-label={t('common.Modal.79')}
       >
         <X className="w-4 h-4" />
       </button>

@@ -19,6 +19,7 @@ import {
 import { trackCareerCardShared } from '../../lib/careerCardAnalytics';
 import { useCareerStore } from '../../store/useCareerStore';
 import type { CareerRetrospective } from '../../types/game';
+import { t } from '../../i18n';
 
 export interface CareerShareModalProps {
   open: boolean;
@@ -128,7 +129,7 @@ export function CareerShareModal({ open, retro, legacyEmoji, isReplay, onClose }
       setPrepared({ token: retryToken, blob, failed: false });
       return blob;
     } catch {
-      showToast('이미지를 만들지 못했어요', '잠시 후 다시 시도해 주세요', 'rose');
+      showToast(t('retirement.CareerShareModal.1'), t('retirement.CareerShareModal.2'), 'rose');
       return null;
     }
   };
@@ -160,7 +161,7 @@ export function CareerShareModal({ open, retro, legacyEmoji, isReplay, onClose }
       const result = downloadBlob(blob, fileName);
       trackCareerCardShared(retro, 'save', isReplay);
       if (result === 'opened') {
-        showToast('이미지를 길게 눌러 저장해 주세요', undefined, 'slate');
+        showToast(t('retirement.CareerShareModal.3'), undefined, 'slate');
       }
     });
 
@@ -174,13 +175,13 @@ export function CareerShareModal({ open, retro, legacyEmoji, isReplay, onClose }
           trackCareerCardShared(retro, 'share', isReplay);
         } else if (result === 'unsupported') {
           showToast(
-            '이 브라우저는 바로 공유를 지원하지 않아요',
-            '이미지 저장하기 후 올려 주세요',
+            t('retirement.CareerShareModal.4'),
+            t('retirement.CareerShareModal.5'),
             'slate'
           );
         }
       } catch {
-        showToast('공유하지 못했어요', '잠시 후 다시 시도해 주세요', 'rose');
+        showToast(t('retirement.CareerShareModal.6'), t('retirement.CareerShareModal.2'), 'rose');
       }
     });
 
@@ -189,8 +190,8 @@ export function CareerShareModal({ open, retro, legacyEmoji, isReplay, onClose }
   return (
     <Modal
       open={open}
-      title="커리어 카드"
-      subtitle="이미지로 저장하거나 친구에게 공유해 보세요"
+      title={t('retirement.CareerShareModal.7')}
+      subtitle={t('retirement.CareerShareModal.8')}
       onClose={capturing ? undefined : onClose}
       testId="career-share-modal"
     >
@@ -223,17 +224,13 @@ export function CareerShareModal({ open, retro, legacyEmoji, isReplay, onClose }
             data-testid="career-card-logo-failed"
             className="flex items-center justify-between gap-3 rounded-2xl bg-[var(--t-g50)] border border-[var(--t-g100)] px-4 py-3"
           >
-            <p className="text-[13px] font-semibold text-[var(--t-g700)]">
-              일부 팀 로고를 불러오지 못했어요.
-            </p>
+            <p className="text-[13px] font-semibold text-[var(--t-g700)]">{t('retirement.CareerShareModal.9')}</p>
             <button
               type="button"
               onClick={handleRetry}
               className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[var(--t-accent)] shrink-0"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
-              다시 시도
-            </button>
+              <RotateCcw className="w-3.5 h-3.5" />{t('retirement.CareerShareModal.10')}</button>
           </div>
         )}
 
@@ -249,9 +246,7 @@ export function CareerShareModal({ open, retro, legacyEmoji, isReplay, onClose }
               <Loader2 className="w-4 h-4 animate-spin" />
             ) : (
               <Download className="w-4 h-4" />
-            )}
-            이미지 저장하기
-          </button>
+            )}{t('retirement.CareerShareModal.11')}</button>
           <button
             type="button"
             data-testid="career-card-share"
@@ -259,9 +254,7 @@ export function CareerShareModal({ open, retro, legacyEmoji, isReplay, onClose }
             disabled={locked}
             className="t-cta inline-flex items-center justify-center gap-2 disabled:opacity-50"
           >
-            <Share2 className="w-4 h-4" />
-            공유하기
-          </button>
+            <Share2 className="w-4 h-4" />{t('retirement.CareerShareModal.12')}</button>
         </div>
       </div>
     </Modal>

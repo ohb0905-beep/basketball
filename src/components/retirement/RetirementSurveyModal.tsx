@@ -17,6 +17,7 @@ import {
 } from '../../lib/survey';
 import { useCareerStore } from '../../store/useCareerStore';
 import type { CareerState } from '../../types/game';
+import { t } from '../../i18n';
 
 export interface RetirementSurveyModalProps {
   open: boolean;
@@ -83,15 +84,15 @@ export function RetirementSurveyModal({ open, career, onClose }: RetirementSurve
       }
     }
 
-    showToast('설문에 참여해 주셔서 감사합니다', '다음 밸런스 조정에 꼭 반영하겠습니다.', 'emerald');
+    showToast(t('retirement.RetirementSurveyModal.1'), t('retirement.RetirementSurveyModal.2'), 'emerald');
     onClose();
   };
 
   return (
     <Modal
       open={open}
-      title="난이도 설문"
-      subtitle="커리어를 마친 소감을 알려주세요 · 한 번만 묻습니다"
+      title={t('retirement.RetirementSurveyModal.3')}
+      subtitle={t('retirement.RetirementSurveyModal.4')}
       onClose={submitting ? undefined : handleSkip}
       testId="retirement-survey-modal"
     >
@@ -139,8 +140,8 @@ export function RetirementSurveyModal({ open, career, onClose }: RetirementSurve
               htmlFor="survey-comment-input"
               className="text-[13px] font-bold text-[var(--t-g800)]"
             >
-              {SURVEY_QUESTIONS.length + 1}. 하고 싶은 말{' '}
-              <span className="font-medium text-[var(--t-g500)]">(선택)</span>
+              {t('retirement.RetirementSurveyModal.5', { v: SURVEY_QUESTIONS.length + 1 })}{' '}
+              <span className="font-medium text-[var(--t-g500)]">{t('retirement.RetirementSurveyModal.6')}</span>
             </label>
             <span className="text-[12px] font-medium text-[var(--t-g500)] tabular-nums">
               {comment.length} / {SURVEY_COMMENT_MAX}
@@ -154,7 +155,7 @@ export function RetirementSurveyModal({ open, career, onClose }: RetirementSurve
             maxLength={SURVEY_COMMENT_MAX}
             disabled={submitting}
             onChange={(e) => setComment(e.target.value)}
-            placeholder="좋았던 점, 아쉬웠던 점을 자유롭게 남겨주세요"
+            placeholder={t('retirement.RetirementSurveyModal.7')}
             className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--t-g100)] text-[14px] text-[var(--t-g900)] placeholder:text-[var(--t-g400)] focus:outline-none focus:ring-2 focus:ring-[var(--t-accent)] disabled:opacity-60"
           />
         </div>
@@ -168,8 +169,8 @@ export function RetirementSurveyModal({ open, career, onClose }: RetirementSurve
           >
             {submitting && <Loader2 className="w-4 h-4 animate-spin" aria-hidden />}
             {complete
-              ? '설문 보내기'
-              : `${SURVEY_QUESTIONS.length}개 중 ${answeredCount}개 응답`}
+              ? t('retirement.RetirementSurveyModal.8')
+              : t('retirement.RetirementSurveyModal.9', { length: SURVEY_QUESTIONS.length, answeredCount })}
           </button>
           <button
             type="button"
@@ -177,9 +178,7 @@ export function RetirementSurveyModal({ open, career, onClose }: RetirementSurve
             onClick={handleSkip}
             disabled={submitting}
             className="t-cta-sub"
-          >
-            건너뛰기
-          </button>
+          >{t('retirement.RetirementSurveyModal.10')}</button>
         </div>
       </form>
     </Modal>

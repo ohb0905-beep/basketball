@@ -14,6 +14,7 @@
  * 브라우저 API는 인자로 받는 순수 함수 위주로 작성해 테스트할 수 있게 했습니다.
  */
 
+import { LOCALE_STORAGE_KEY } from '../i18n';
 import { PATCH_NOTES_SEEN_STORAGE_KEY } from '../data/patchNotes';
 import { SURVEY_SEEN_STORAGE_KEY } from './survey';
 
@@ -34,6 +35,7 @@ export const CAREER_SAVE_KEY = 'bench-to-mvp-career-storage-v1';
 export const CARRIED_STORAGE_KEYS: readonly string[] = [
   CAREER_SAVE_KEY,
   'bench_to_mvp_theme',
+  LOCALE_STORAGE_KEY,
   PATCH_NOTES_SEEN_STORAGE_KEY,
   'road_to_mvp_analytics_anon_id_v1',
   'road_to_mvp_analytics_career_runs_v1',

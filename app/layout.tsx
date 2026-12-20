@@ -3,28 +3,29 @@ import './globals.css';
 import { PwaRegistrar } from '../src/components/pwa/PwaRegistrar';
 import { LegacyDomainMove } from '../src/components/domain/LegacyDomainMove';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import { t } from '../src/i18n';
 
 export const metadata: Metadata = {
-  title: '로드 투 MVP',
+  title: t('app.layout.1'),
   description:
-    '고교 신입생으로 시작해 대학, KBL, 해외 리그, G리그, NCAA를 거쳐 NBA MVP와 영구결번 레전드에 도전하는 농구 커리어 시뮬레이션',
+    t('app.layout.2'),
   openGraph: {
-    title: '로드 투 MVP',
+    title: t('app.layout.1'),
     description:
-      '고교 신입생으로 시작해 대학, KBL, 해외 리그, G리그, NCAA를 거쳐 NBA MVP와 영구결번 레전드에 도전하는 농구 커리어 시뮬레이션',
+      t('app.layout.2'),
     type: 'website',
   },
-  applicationName: '로드 투 MVP',
+  applicationName: t('app.layout.1'),
   appleWebApp: {
     capable: true,
-    title: '로드투MVP',
+    title: t('app.layout.3'),
     statusBarStyle: 'black-translucent',
   },
   twitter: {
     card: 'summary_large_image',
-    title: '로드 투 MVP',
+    title: t('app.layout.1'),
     description:
-      '고교 신입생으로 시작해 대학, KBL, 해외 리그, G리그, NCAA를 거쳐 NBA MVP와 영구결번 레전드에 도전하는 농구 커리어 시뮬레이션',
+      t('app.layout.2'),
   },
 };
 

@@ -26,8 +26,9 @@ import { OffseasonAgentDesk } from './season/OffseasonAgentDesk';
 import { LastSeasonSummary } from './season/LastSeasonSummary';
 import { PersonalCareSheet } from './season/PersonalCareSheet';
 import { SeasonDetailSheet } from './season/SeasonDetailSheet';
+import { t } from '../../i18n';
 
-const RHYTHM_LABELS = ['전반기', '올스타 브레이크', '후반기', '최종 집계'];
+const RHYTHM_LABELS = [t('dashboard.SeasonTab.1'), t('dashboard.SeasonTab.2'), t('dashboard.SeasonTab.3'), t('dashboard.SeasonTab.4')];
 
 export function SeasonTab() {
   const career = useCareerStore((s) => s.career);
@@ -223,8 +224,7 @@ export function SeasonTab() {
         <section className="t-card space-y-3">
           <div className="flex items-baseline justify-between">
             <span className="text-[15px] font-bold text-[var(--t-g900)]">
-              {career.seasonYear}시즌 진행 중
-            </span>
+              {t('dashboard.SeasonTab.5', { seasonYear: career.seasonYear })}</span>
             <span className="text-[13px] font-bold text-[var(--t-accent)] tabular-nums">
               {currentRhythmStep} · {progress}%
             </span>
@@ -248,12 +248,8 @@ export function SeasonTab() {
               }`}
             />
             <div className="min-w-0">
-              <span className="block text-[13px] font-bold text-[var(--t-g900)]">
-                빠른 시즌 진행
-              </span>
-              <span className="block text-[11px] text-[var(--t-g500)] truncate">
-                중간 분기점만 정지하고 대기 연출 생략
-              </span>
+              <span className="block text-[13px] font-bold text-[var(--t-g900)]">{t('dashboard.SeasonTab.6')}</span>
+              <span className="block text-[11px] text-[var(--t-g500)] truncate">{t('dashboard.SeasonTab.7')}</span>
             </div>
           </div>
           <button
@@ -263,7 +259,7 @@ export function SeasonTab() {
             data-testid="fast-sim-toggle"
             onClick={toggleFastSim}
             className={`min-h-[44px] px-1 flex items-center cursor-pointer shrink-0`}
-            aria-label="빠른 시즌 진행 전환"
+            aria-label={t('dashboard.SeasonTab.8')}
           >
             <span
               className={`w-11 h-6 rounded-full transition-colors p-0.5 flex items-center ${
@@ -284,8 +280,8 @@ export function SeasonTab() {
         >
           <div className="flex items-baseline justify-between gap-2">
             <span className="text-[12px] font-bold text-[var(--t-accent-ink)]">
-              {leagueInfo.shortName} 역대 기록{' '}
-              {featuredChase.isAlreadyHolder ? '보유 중' : '추격'}
+              {t('dashboard.SeasonTab.9', { shortName: leagueInfo.shortName })}{' '}
+              {featuredChase.isAlreadyHolder ? t('dashboard.SeasonTab.10') : t('dashboard.SeasonTab.11')}
             </span>
             <span className="text-[12px] font-bold text-[var(--t-g500)] tabular-nums">
               {featuredChase.progressPct}%
@@ -316,8 +312,8 @@ export function SeasonTab() {
 
           <p className="text-[12px] text-[var(--t-g500)] truncate">
             {featuredChase.isAlreadyHolder
-              ? `${featuredChase.entry.year}년 수립 · 리그 역대 1위 보유`
-              : `역대 1위 ${featuredChase.entry.holderName} (${featuredChase.entry.teamName}, ${featuredChase.entry.year})`}
+              ? t('dashboard.SeasonTab.12', { year: featuredChase.entry.year })
+              : t('dashboard.SeasonTab.13', { holderName: featuredChase.entry.holderName, teamName: featuredChase.entry.teamName, year: featuredChase.entry.year })}
           </p>
         </section>
       )}
@@ -328,11 +324,8 @@ export function SeasonTab() {
         seasonPhase === 'REGULAR_SEASON' && (
           <section data-testid="freshman-goal-card" className="t-card space-y-2.5">
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-[12px] font-bold text-[var(--t-accent-ink)]">
-                NCAA 신입 적응
-              </span>
-              <span className="text-[12px] font-semibold text-[var(--t-g500)]">
-                목표당 스카우트 주가 +{FRESHMAN_ADAPTATION_CONFIG.stockBonusPerGoal}
+              <span className="text-[12px] font-bold text-[var(--t-accent-ink)]">{t('dashboard.SeasonTab.14')}</span>
+              <span className="text-[12px] font-semibold text-[var(--t-g500)]">{t('dashboard.SeasonTab.15', { stockBonusPerGoal: FRESHMAN_ADAPTATION_CONFIG.stockBonusPerGoal })}
               </span>
             </div>
             <ul className="space-y-1.5">
@@ -346,22 +339,16 @@ export function SeasonTab() {
                 </li>
               ))}
             </ul>
-            <p className="text-[12px] text-[var(--t-g500)]">
-              시즌이 끝나면 신인왕 레이스 순위와 함께 결과가 공개됩니다.
-            </p>
+            <p className="text-[12px] text-[var(--t-g500)]">{t('dashboard.SeasonTab.16')}</p>
           </section>
         )}
       {lastSeason?.freshmanAdaptation && (
           <section data-testid="freshman-goal-result" className="t-card space-y-2.5">
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-[12px] font-bold text-[var(--t-accent-ink)]">
-                NCAA 신입 적응 결과
-              </span>
+              <span className="text-[12px] font-bold text-[var(--t-accent-ink)]">{t('dashboard.SeasonTab.17')}</span>
               <span className="text-[12px] font-bold text-[var(--t-g700)] tabular-nums">
-                {lastSeason.freshmanAdaptation.achievedCount}/
-                {lastSeason.freshmanAdaptation.goals.length} 달성
-                {lastSeason.freshmanAdaptation.draftStockBonus > 0
-                  ? ` · 주가 +${lastSeason.freshmanAdaptation.draftStockBonus}`
+                {t('dashboard.SeasonTab.18', { achievedCount: lastSeason.freshmanAdaptation.achievedCount, length: lastSeason.freshmanAdaptation.goals.length })}{lastSeason.freshmanAdaptation.draftStockBonus > 0
+                  ? t('dashboard.SeasonTab.19', { draftStockBonus: lastSeason.freshmanAdaptation.draftStockBonus })
                   : ''}
               </span>
             </div>
@@ -401,12 +388,8 @@ export function SeasonTab() {
         }) && (
         <section className="t-card flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <span className="block text-[14px] font-bold text-[var(--t-up)]">
-              출전 시간 보장 미이행
-            </span>
-            <span className="block text-[12px] text-[var(--t-g600)] mt-0.5">
-              타 구단으로 트레이드를 요청할 수 있습니다
-            </span>
+            <span className="block text-[14px] font-bold text-[var(--t-up)]">{t('dashboard.SeasonTab.20')}</span>
+            <span className="block text-[12px] text-[var(--t-g600)] mt-0.5">{t('dashboard.SeasonTab.21')}</span>
           </div>
           <button
             type="button"
@@ -418,7 +401,7 @@ export function SeasonTab() {
                 : 'bg-[var(--t-up)] text-white'
             }`}
           >
-            {career.tradeRequestedThisYear ? '요청 완료' : '트레이드'}
+            {career.tradeRequestedThisYear ? t('dashboard.SeasonTab.22') : t('dashboard.SeasonTab.23')}
           </button>
         </section>
       )}
@@ -450,8 +433,8 @@ export function SeasonTab() {
                 className="t-cta"
               >
                 {isSimulating
-                  ? `${career.seasonYear}시즌 진행 중 (${progress}%)`
-                  : `${career.seasonYear}시즌 시작`}
+                  ? t('dashboard.SeasonTab.24', { seasonYear: career.seasonYear, progress })
+                  : t('dashboard.SeasonTab.25', { seasonYear: career.seasonYear })}
               </button>
             ) : bracket?.championTeamId ? (
               <button
@@ -461,7 +444,7 @@ export function SeasonTab() {
                 onClick={enterOffseasonFromPlayoffs}
                 className="t-cta"
               >
-                {isBracketClimbing ? '우승팀 집계 중...' : '오프시즌으로 이동'}
+                {isBracketClimbing ? t('dashboard.SeasonTab.26') : t('dashboard.SeasonTab.27')}
               </button>
             ) : canStartFinalsSeries ? (
               <button
@@ -470,7 +453,7 @@ export function SeasonTab() {
                 onClick={isSingleGameFinals ? enterSingleGameFinals : advanceFinalsToDecisiveGame}
                 className="t-cta"
               >
-                {isSingleGameFinals ? '파이널 실시간 중계 입장' : '파이널 시리즈 시작'}
+                {isSingleGameFinals ? t('dashboard.SeasonTab.28') : t('dashboard.SeasonTab.29')}
               </button>
             ) : canEnterHighStakesLive ? (
               <button
@@ -480,8 +463,8 @@ export function SeasonTab() {
                 className="t-cta"
               >
                 {bracket?.playerReachedFinals
-                  ? `파이널 ${finalsGameNo}차전 실시간 중계 입장`
-                  : '컨퍼런스 파이널 7차전 입장'}
+                  ? t('dashboard.SeasonTab.30', { finalsGameNo })
+                  : t('dashboard.SeasonTab.31')}
               </button>
             ) : (
               <button
@@ -492,8 +475,8 @@ export function SeasonTab() {
               >
                 {bracket?.stageType === 'PLAY_IN_ROUND_1' ||
                 bracket?.stageType === 'PLAY_IN_DECIDER'
-                  ? '플레이인 토너먼트 진행'
-                  : '포스트시즌 라운드 진행'}
+                  ? t('dashboard.SeasonTab.32')
+                  : t('dashboard.SeasonTab.33')}
               </button>
             )}
           </div>

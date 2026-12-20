@@ -12,6 +12,7 @@ import {
 } from '../../data/teams';
 import { useTheme } from '../../hooks/useTheme';
 import { useCareerStore } from '../../store/useCareerStore';
+import { t } from '../../i18n';
 
 interface HeaderProps {
   onRequestResetModal?: () => void;
@@ -48,9 +49,9 @@ export function Header({
     baseLogos.KOR_NAT_TEAM = '/logos/NAT_KOR.svg';
     baseLogos.FALLBACK_KOR_NAT_TEAM = generateLeagueFallbackSvgDataUri({
       id: 'KOR_NAT_TEAM',
-      name: '대한민국 남자농구 국가대표팀',
-      shortName: '대한민국',
-      city: '서울',
+      name: t('common.Header.1'),
+      shortName: t('common.Header.2'),
+      city: t('common.Header.3'),
       league: 'KBL',
       rating: 78,
       primaryColor: '#0047A0',
@@ -153,9 +154,7 @@ export function Header({
           onClick={() => setView('HOME')}
           className="min-h-[44px] flex items-center text-left cursor-pointer min-w-0 t-tap"
         >
-          <span className="font-bold tracking-[-0.03em] text-[17px] text-[var(--t-g900)] whitespace-nowrap truncate">
-            로드 투 MVP
-          </span>
+          <span className="font-bold tracking-[-0.03em] text-[17px] text-[var(--t-g900)] whitespace-nowrap truncate">{t('common.Header.4')}</span>
         </button>
 
         <div className="flex items-center gap-0.5 shrink-0">
@@ -164,17 +163,15 @@ export function Header({
               type="button"
               onClick={() => setView('DASHBOARD')}
               className="min-h-[40px] px-3 rounded-xl bg-[var(--t-accent-soft)] text-[var(--t-accent-ink)] text-[13px] font-semibold whitespace-nowrap cursor-pointer t-tap"
-            >
-              이어하기
-            </button>
+            >{t('common.Header.5')}</button>
           )}
 
           <button
             type="button"
             onClick={toggleTheme}
             className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[var(--t-g600)] hover:bg-[var(--t-g200)]/60 cursor-pointer t-tap"
-            aria-label={theme === 'dark' ? '라이트 모드 전환' : '다크 모드 전환'}
-            title={theme === 'dark' ? '라이트 모드' : '다크 모드'}
+            aria-label={theme === 'dark' ? t('common.Header.6') : t('common.Header.7')}
+            title={theme === 'dark' ? t('common.Header.8') : t('common.Header.9')}
           >
             {mounted && theme === 'dark' ? (
               <Sun className="w-[18px] h-[18px]" />
@@ -189,8 +186,8 @@ export function Header({
               data-testid="open-save-guide-btn"
               onClick={onRequestSaveGuideModal}
               className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[var(--t-g600)] hover:bg-[var(--t-g200)]/60 cursor-pointer t-tap"
-              title="저장 및 가이드"
-              aria-label="저장 및 가이드"
+              title={t('common.Header.10')}
+              aria-label={t('common.Header.10')}
             >
               <BookOpen className="w-[18px] h-[18px]" />
             </button>
@@ -202,13 +199,11 @@ export function Header({
               data-testid="open-feedback-btn"
               onClick={onRequestFeedbackModal}
               className="min-h-[44px] min-w-[44px] sm:px-2.5 flex items-center justify-center gap-1.5 rounded-xl text-[var(--t-g600)] hover:bg-[var(--t-g200)]/60 cursor-pointer t-tap shrink-0"
-              title="피드백"
-              aria-label="피드백"
+              title={t('common.Header.11')}
+              aria-label={t('common.Header.11')}
             >
               <MessageSquare className="w-[18px] h-[18px] shrink-0" />
-              <span className="hidden sm:inline text-[13px] font-semibold whitespace-nowrap">
-                피드백
-              </span>
+              <span className="hidden sm:inline text-[13px] font-semibold whitespace-nowrap">{t('common.Header.11')}</span>
             </button>
           )}
 
@@ -224,8 +219,8 @@ export function Header({
                 }
               }}
               className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[var(--t-g600)] hover:text-[var(--t-up)] hover:bg-[var(--t-g200)]/60 cursor-pointer t-tap"
-              title="새 커리어"
-              aria-label="새 커리어"
+              title={t('common.Header.12')}
+              aria-label={t('common.Header.12')}
             >
               <RotateCcw className="w-[18px] h-[18px]" />
             </button>

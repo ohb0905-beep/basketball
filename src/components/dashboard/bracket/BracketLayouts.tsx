@@ -13,6 +13,7 @@ import {
   SeriesSlotCard,
   createEdgeBuilders,
 } from './bracketParts';
+import { t } from '../../../i18n';
 
 /** 16팀 (NBA 동/서부, NCAA 좌/우) */
 export function Bracket16Layout({
@@ -60,14 +61,14 @@ export function Bracket16Layout({
         <div className="flex items-stretch flex-1">
           <div className="flex-1 min-w-[112px] flex flex-col">
             <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">
-              {isNba ? '동부 1R' : '16강 A'}
+              {isNba ? t('dashboard.bracket.BracketLayouts.1') : t('dashboard.bracket.BracketLayouts.2')}
             </div>
             <div className="flex-1 grid grid-rows-4 gap-2 items-center">
               {[0, 1, 2, 3].map((i) => (
                 <SeriesSlotCard
                   key={`left16-r1-${i}`}
                   match={left16R1[i]}
-                  placeholderTitle={isNba ? '동부 1R' : '16강'}
+                  placeholderTitle={isNba ? t('dashboard.bracket.BracketLayouts.1') : t('dashboard.bracket.BracketLayouts.3')}
                   playerTeamId={playerTeamId}
                   isRevealed={displayStep >= 1}
                   isHighlightedNew={isClimbing && displayStep === 1}
@@ -86,14 +87,14 @@ export function Bracket16Layout({
 
           <div className="flex-1 min-w-[112px] flex flex-col">
             <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">
-              {isNba ? '동부 4강' : '8강 A'}
+              {isNba ? t('dashboard.bracket.BracketLayouts.4') : t('dashboard.bracket.BracketLayouts.5')}
             </div>
             <div className="flex-1 grid grid-rows-2 gap-2 items-center">
               {[0, 1].map((i) => (
                 <SeriesSlotCard
                   key={`left16-r2-${i}`}
                   match={left16R2[i]}
-                  placeholderTitle={isNba ? '동부 4강' : '8강'}
+                  placeholderTitle={isNba ? t('dashboard.bracket.BracketLayouts.4') : t('dashboard.bracket.BracketLayouts.6')}
                   playerTeamId={playerTeamId}
                   isRevealed={displayStep >= 2}
                   isHighlightedNew={isClimbing && displayStep === 2}
@@ -112,12 +113,12 @@ export function Bracket16Layout({
 
           <div className="flex-1 min-w-[112px] flex flex-col">
             <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">
-              {isNba ? '동부 결승' : '파이널 포 A'}
+              {isNba ? t('dashboard.bracket.BracketLayouts.7') : t('dashboard.bracket.BracketLayouts.8')}
             </div>
             <div className="flex-1 grid grid-rows-1 items-center">
               <SeriesSlotCard
                 match={left16CF}
-                placeholderTitle={isNba ? '동부 결승' : '파이널 포'}
+                placeholderTitle={isNba ? t('dashboard.bracket.BracketLayouts.7') : t('dashboard.bracket.BracketLayouts.9')}
                 playerTeamId={playerTeamId}
                 isRevealed={displayStep >= 3}
                 isHighlightedNew={isClimbing && displayStep === 3}
@@ -171,7 +172,7 @@ export function Bracket16Layout({
                   <div className="flex flex-col items-center gap-1 py-1">
                     <Trophy className="w-5 h-5 text-[var(--t-gold)]" />
                     <span className="text-[10px] font-bold text-[var(--t-g500)]">
-                      {bracket.playerReachedFinals ? '결승 진출' : '결승전'}
+                      {bracket.playerReachedFinals ? t('dashboard.bracket.BracketLayouts.10') : t('dashboard.bracket.BracketLayouts.11')}
                     </span>
                   </div>
                 )}
@@ -203,12 +204,12 @@ export function Bracket16Layout({
         <div className="flex items-stretch flex-1">
           <div className="flex-1 min-w-[112px] flex flex-col">
             <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">
-              {isNba ? '서부 결승' : '파이널 포 B'}
+              {isNba ? t('dashboard.bracket.BracketLayouts.12') : t('dashboard.bracket.BracketLayouts.13')}
             </div>
             <div className="flex-1 grid grid-rows-1 items-center">
               <SeriesSlotCard
                 match={right16CF}
-                placeholderTitle={isNba ? '서부 결승' : '파이널 포'}
+                placeholderTitle={isNba ? t('dashboard.bracket.BracketLayouts.12') : t('dashboard.bracket.BracketLayouts.9')}
                 playerTeamId={playerTeamId}
                 isRevealed={displayStep >= 3}
                 isHighlightedNew={isClimbing && displayStep === 3}
@@ -226,14 +227,14 @@ export function Bracket16Layout({
 
           <div className="flex-1 min-w-[112px] flex flex-col">
             <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">
-              {isNba ? '서부 4강' : '8강 B'}
+              {isNba ? t('dashboard.bracket.BracketLayouts.14') : t('dashboard.bracket.BracketLayouts.15')}
             </div>
             <div className="flex-1 grid grid-rows-2 gap-2 items-center">
               {[0, 1].map((i) => (
                 <SeriesSlotCard
                   key={`right16-r2-${i}`}
                   match={right16R2[i]}
-                  placeholderTitle={isNba ? '서부 4강' : '8강'}
+                  placeholderTitle={isNba ? t('dashboard.bracket.BracketLayouts.14') : t('dashboard.bracket.BracketLayouts.6')}
                   playerTeamId={playerTeamId}
                   isRevealed={displayStep >= 2}
                   isHighlightedNew={isClimbing && displayStep === 2}
@@ -252,14 +253,14 @@ export function Bracket16Layout({
 
           <div className="flex-1 min-w-[112px] flex flex-col">
             <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">
-              {isNba ? '서부 1R' : '16강 B'}
+              {isNba ? t('dashboard.bracket.BracketLayouts.16') : t('dashboard.bracket.BracketLayouts.17')}
             </div>
             <div className="flex-1 grid grid-rows-4 gap-2 items-center">
               {[0, 1, 2, 3].map((i) => (
                 <SeriesSlotCard
                   key={`right16-r1-${i}`}
                   match={right16R1[i]}
-                  placeholderTitle={isNba ? '서부 1R' : '16강'}
+                  placeholderTitle={isNba ? t('dashboard.bracket.BracketLayouts.16') : t('dashboard.bracket.BracketLayouts.3')}
                   playerTeamId={playerTeamId}
                   isRevealed={displayStep >= 1}
                   isHighlightedNew={isClimbing && displayStep === 1}
@@ -320,15 +321,13 @@ export function Bracket12Layout({
       {showLeft && (
         <div className="flex items-stretch flex-1">
           <div className="flex-1 min-w-[112px] flex flex-col">
-            <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">
-              동부 6강
-            </div>
+            <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">{t('dashboard.bracket.BracketLayouts.18')}</div>
             <div className="flex-1 grid grid-rows-2 gap-2 items-center">
               {[0, 1].map((i) => (
                 <SeriesSlotCard
                   key={`g-east-r1-${i}`}
                   match={gEastR1[i]}
-                  placeholderTitle="동부 6강"
+                  placeholderTitle={t('dashboard.bracket.BracketLayouts.18')}
                   playerTeamId={playerTeamId}
                   isRevealed={displayStep >= 1}
                   isHighlightedNew={isClimbing && displayStep === 1}
@@ -346,15 +345,13 @@ export function Bracket12Layout({
           </div>
 
           <div className="flex-1 min-w-[112px] flex flex-col">
-            <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">
-              동부 4강
-            </div>
+            <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">{t('dashboard.bracket.BracketLayouts.4')}</div>
             <div className="flex-1 grid grid-rows-2 gap-2 items-center">
               {[0, 1].map((i) => (
                 <SeriesSlotCard
                   key={`g-east-r2-${i}`}
                   match={gEastR2[i]}
-                  placeholderTitle="동부 4강"
+                  placeholderTitle={t('dashboard.bracket.BracketLayouts.4')}
                   byeSeed={gEastStandings[i] || null}
                   playerTeamId={playerTeamId}
                   isRevealed={displayStep >= 2}
@@ -373,13 +370,11 @@ export function Bracket12Layout({
           </div>
 
           <div className="flex-1 min-w-[112px] flex flex-col">
-            <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">
-              동부 결승
-            </div>
+            <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">{t('dashboard.bracket.BracketLayouts.7')}</div>
             <div className="flex-1 grid grid-rows-1 items-center">
               <SeriesSlotCard
                 match={gEastCF}
-                placeholderTitle="동부 결승"
+                placeholderTitle={t('dashboard.bracket.BracketLayouts.7')}
                 playerTeamId={playerTeamId}
                 isRevealed={displayStep >= 3}
                 isHighlightedNew={isClimbing && displayStep === 3}
@@ -441,13 +436,11 @@ export function Bracket12Layout({
       {showRight && (
         <div className="flex items-stretch flex-1">
           <div className="flex-1 min-w-[112px] flex flex-col">
-            <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">
-              서부 결승
-            </div>
+            <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">{t('dashboard.bracket.BracketLayouts.12')}</div>
             <div className="flex-1 grid grid-rows-1 items-center">
               <SeriesSlotCard
                 match={gWestCF}
-                placeholderTitle="서부 결승"
+                placeholderTitle={t('dashboard.bracket.BracketLayouts.12')}
                 playerTeamId={playerTeamId}
                 isRevealed={displayStep >= 3}
                 isHighlightedNew={isClimbing && displayStep === 3}
@@ -464,15 +457,13 @@ export function Bracket12Layout({
           </div>
 
           <div className="flex-1 min-w-[112px] flex flex-col">
-            <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">
-              서부 4강
-            </div>
+            <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">{t('dashboard.bracket.BracketLayouts.14')}</div>
             <div className="flex-1 grid grid-rows-2 gap-2 items-center">
               {[0, 1].map((i) => (
                 <SeriesSlotCard
                   key={`g-west-r2-${i}`}
                   match={gWestR2[i]}
-                  placeholderTitle="서부 4강"
+                  placeholderTitle={t('dashboard.bracket.BracketLayouts.14')}
                   byeSeed={gWestStandings[i] || null}
                   playerTeamId={playerTeamId}
                   isRevealed={displayStep >= 2}
@@ -491,15 +482,13 @@ export function Bracket12Layout({
           </div>
 
           <div className="flex-1 min-w-[112px] flex flex-col">
-            <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">
-              서부 6강
-            </div>
+            <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">{t('dashboard.bracket.BracketLayouts.19')}</div>
             <div className="flex-1 grid grid-rows-2 gap-2 items-center">
               {[0, 1].map((i) => (
                 <SeriesSlotCard
                   key={`g-west-r1-${i}`}
                   match={gWestR1[i]}
-                  placeholderTitle="서부 6강"
+                  placeholderTitle={t('dashboard.bracket.BracketLayouts.19')}
                   playerTeamId={playerTeamId}
                   isRevealed={displayStep >= 1}
                   isHighlightedNew={isClimbing && displayStep === 1}
@@ -553,15 +542,13 @@ export function Bracket8Layout({
       {showLeft && (
         <div className="flex items-stretch flex-1">
           <div className="flex-1 min-w-[116px] flex flex-col">
-            <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">
-              8강 A
-            </div>
+            <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">{t('dashboard.bracket.BracketLayouts.5')}</div>
             <div className="flex-1 grid grid-rows-2 gap-2 items-center">
               {[0, 1].map((i) => (
                 <SeriesSlotCard
                   key={`eight-lqf-${i}`}
                   match={eightLeftQF[i]}
-                  placeholderTitle="8강"
+                  placeholderTitle={t('dashboard.bracket.BracketLayouts.6')}
                   playerTeamId={playerTeamId}
                   isRevealed={displayStep >= 1}
                   isHighlightedNew={isClimbing && displayStep === 1}
@@ -580,13 +567,13 @@ export function Bracket8Layout({
 
           <div className="flex-1 min-w-[116px] flex flex-col">
             <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">
-              {bracket.league === 'EUROLEAGUE' ? '파이널 포 A' : '4강 A'}
+              {bracket.league === 'EUROLEAGUE' ? t('dashboard.bracket.BracketLayouts.8') : t('dashboard.bracket.BracketLayouts.20')}
             </div>
             <div className="flex-1 grid grid-rows-1 items-center">
               <SeriesSlotCard
                 match={eightLeftSF}
                 placeholderTitle={
-                  bracket.league === 'EUROLEAGUE' ? '파이널 포' : '4강'
+                  bracket.league === 'EUROLEAGUE' ? t('dashboard.bracket.BracketLayouts.9') : t('dashboard.bracket.BracketLayouts.21')
                 }
                 playerTeamId={playerTeamId}
                 isRevealed={displayStep >= 2}
@@ -650,13 +637,13 @@ export function Bracket8Layout({
         <div className="flex items-stretch flex-1">
           <div className="flex-1 min-w-[116px] flex flex-col">
             <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">
-              {bracket.league === 'EUROLEAGUE' ? '파이널 포 B' : '4강 B'}
+              {bracket.league === 'EUROLEAGUE' ? t('dashboard.bracket.BracketLayouts.13') : t('dashboard.bracket.BracketLayouts.22')}
             </div>
             <div className="flex-1 grid grid-rows-1 items-center">
               <SeriesSlotCard
                 match={eightRightSF}
                 placeholderTitle={
-                  bracket.league === 'EUROLEAGUE' ? '파이널 포' : '4강'
+                  bracket.league === 'EUROLEAGUE' ? t('dashboard.bracket.BracketLayouts.9') : t('dashboard.bracket.BracketLayouts.21')
                 }
                 playerTeamId={playerTeamId}
                 isRevealed={displayStep >= 2}
@@ -674,15 +661,13 @@ export function Bracket8Layout({
           </div>
 
           <div className="flex-1 min-w-[116px] flex flex-col">
-            <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">
-              8강 B
-            </div>
+            <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">{t('dashboard.bracket.BracketLayouts.15')}</div>
             <div className="flex-1 grid grid-rows-2 gap-2 items-center">
               {[0, 1].map((i) => (
                 <SeriesSlotCard
                   key={`eight-rqf-${i}`}
                   match={eightRightQF[i]}
-                  placeholderTitle="8강"
+                  placeholderTitle={t('dashboard.bracket.BracketLayouts.6')}
                   playerTeamId={playerTeamId}
                   isRevealed={displayStep >= 1}
                   isHighlightedNew={isClimbing && displayStep === 1}
@@ -737,13 +722,11 @@ export function Bracket6Layout({
       {showLeft && (
         <div className="flex items-stretch flex-1">
           <div className="flex-1 min-w-[116px] flex flex-col">
-            <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">
-              6강 A
-            </div>
+            <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">{t('dashboard.bracket.BracketLayouts.23')}</div>
             <div className="flex-1 grid grid-rows-1 items-center">
               <SeriesSlotCard
                 match={sixLeftR1}
-                placeholderTitle="6강 PO"
+                placeholderTitle={t('dashboard.bracket.BracketLayouts.24')}
                 playerTeamId={playerTeamId}
                 isRevealed={displayStep >= 1}
                 isHighlightedNew={isClimbing && displayStep === 1}
@@ -759,13 +742,11 @@ export function Bracket6Layout({
           </div>
 
           <div className="flex-1 min-w-[116px] flex flex-col">
-            <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">
-              4강 (1시드)
-            </div>
+            <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">{t('dashboard.bracket.BracketLayouts.25')}</div>
             <div className="flex-1 grid grid-rows-1 items-center">
               <SeriesSlotCard
                 match={sixLeftR2}
-                placeholderTitle="4강 A"
+                placeholderTitle={t('dashboard.bracket.BracketLayouts.20')}
                 byeSeed={standings[0] || null}
                 playerTeamId={playerTeamId}
                 isRevealed={displayStep >= 2}
@@ -826,13 +807,11 @@ export function Bracket6Layout({
       {showRight && (
         <div className="flex items-stretch flex-1">
           <div className="flex-1 min-w-[116px] flex flex-col">
-            <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">
-              4강 (2시드)
-            </div>
+            <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">{t('dashboard.bracket.BracketLayouts.26')}</div>
             <div className="flex-1 grid grid-rows-1 items-center">
               <SeriesSlotCard
                 match={sixRightR2}
-                placeholderTitle="4강 B"
+                placeholderTitle={t('dashboard.bracket.BracketLayouts.22')}
                 byeSeed={standings[1] || null}
                 playerTeamId={playerTeamId}
                 isRevealed={displayStep >= 2}
@@ -849,13 +828,11 @@ export function Bracket6Layout({
           </div>
 
           <div className="flex-1 min-w-[116px] flex flex-col">
-            <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">
-              6강 B
-            </div>
+            <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">{t('dashboard.bracket.BracketLayouts.27')}</div>
             <div className="flex-1 grid grid-rows-1 items-center">
               <SeriesSlotCard
                 match={sixRightR1}
-                placeholderTitle="6강 PO"
+                placeholderTitle={t('dashboard.bracket.BracketLayouts.24')}
                 playerTeamId={playerTeamId}
                 isRevealed={displayStep >= 1}
                 isHighlightedNew={isClimbing && displayStep === 1}
@@ -901,13 +878,11 @@ export function Bracket4Layout({
     >
       {showLeft && (
         <div className="flex-1 min-w-[132px] flex flex-col">
-          <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">
-            4강 1경기
-          </div>
+          <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">{t('dashboard.bracket.BracketLayouts.28')}</div>
           <div className="flex-1 grid grid-rows-1 items-center">
             <SeriesSlotCard
               match={fourLeftSF}
-              placeholderTitle="4강"
+              placeholderTitle={t('dashboard.bracket.BracketLayouts.21')}
               playerTeamId={playerTeamId}
               isRevealed={displayStep >= 1}
               isHighlightedNew={isClimbing && displayStep === 1}
@@ -935,8 +910,7 @@ export function Bracket4Layout({
             {showChampion && championEntry && (
               <div className="rounded-xl bg-[var(--t-gold-soft)] p-2 text-center flex flex-col items-center gap-1">
                 <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--t-gold)]">
-                  <Crown className="w-3 h-3" /> 우승
-                </span>
+                  <Crown className="w-3 h-3" />{' '}{t('dashboard.bracket.BracketLayouts.29')}</span>
                 <TeamEmblem team={championEntry.team} size="sm" />
                 <span className="text-[12px] font-bold text-[var(--t-g900)]">
                   {championEntry.team.shortName}
@@ -965,13 +939,11 @@ export function Bracket4Layout({
 
       {showRight && (
         <div className="flex-1 min-w-[132px] flex flex-col">
-          <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">
-            4강 2경기
-          </div>
+          <div className="text-[10px] font-bold text-[var(--t-g500)] text-center pb-2">{t('dashboard.bracket.BracketLayouts.30')}</div>
           <div className="flex-1 grid grid-rows-1 items-center">
             <SeriesSlotCard
               match={fourRightSF}
-              placeholderTitle="4강"
+              placeholderTitle={t('dashboard.bracket.BracketLayouts.21')}
               playerTeamId={playerTeamId}
               isRevealed={displayStep >= 1}
               isHighlightedNew={isClimbing && displayStep === 1}

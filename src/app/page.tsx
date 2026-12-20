@@ -23,11 +23,12 @@ import { RetirementCeremony } from '../components/retirement/RetirementCeremony'
 import { attachCareerAnalyticsTracker } from '../lib/analytics';
 import { useCareerStore } from '../store/useCareerStore';
 import { hasSeasonBottomDock } from '../utils/formatters';
+import { t } from '../i18n';
 
 const DASHBOARD_TABS = [
-  { id: 'SEASON' as const, label: '시즌', icon: Calendar },
-  { id: 'TRAINING' as const, label: '선수', icon: SlidersHorizontal },
-  { id: 'HISTORY' as const, label: '기록', icon: BookMarked },
+  { id: 'SEASON' as const, label: t('app.1'), icon: Calendar },
+  { id: 'TRAINING' as const, label: t('app.2'), icon: SlidersHorizontal },
+  { id: 'HISTORY' as const, label: t('app.3'), icon: BookMarked },
 ];
 
 export default function BenchToMvpApp() {
@@ -76,7 +77,7 @@ export default function BenchToMvpApp() {
         setView('DASHBOARD');
       } else {
         startNewCareer({
-          name: '신입생',
+          name: t('app.4'),
           jerseyNumber: '',
           heightCm: 198,
           primaryPos: 'SF',
@@ -169,7 +170,7 @@ export default function BenchToMvpApp() {
       {showBottomTabBar && (
         <nav
           role="tablist"
-          aria-label="대시보드 탭"
+          aria-label={t('app.5')}
           className="fixed bottom-0 left-0 right-0 z-40 bg-[var(--t-card)]/95 backdrop-blur-md border-t border-[var(--t-g200)] rounded-t-[20px] pb-safe"
         >
           <div className="max-w-[560px] mx-auto grid grid-cols-3 h-[58px]">

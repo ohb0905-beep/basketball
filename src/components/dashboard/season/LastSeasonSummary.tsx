@@ -10,6 +10,7 @@ import {
   AwardRaceEntry,
   CareerState,
 } from '../../../types/game';
+import { t } from '../../../i18n';
 
 export function LastSeasonSummary({
   career,
@@ -49,11 +50,8 @@ export function LastSeasonSummary({
           <section className="t-card space-y-5">
             <div className="flex items-baseline justify-between gap-2">
               <h2 className="text-[17px] font-bold tracking-[-0.02em] text-[var(--t-g900)]">
-                {lastSeason.year}시즌 기록
-              </h2>
-              <span className="text-[13px] font-semibold text-[var(--t-g500)] tabular-nums">
-                정규 {lastSeason.teamRank}위 ({lastSeason.wins}승 {lastSeason.losses}패)
-              </span>
+                {t('dashboard.season.LastSeasonSummary.1', { year: lastSeason.year })}</h2>
+              <span className="text-[13px] font-semibold text-[var(--t-g500)] tabular-nums">{t('dashboard.season.LastSeasonSummary.2', { teamRank: (lastSeason.teamRank) ?? '', wins: lastSeason.wins, losses: lastSeason.losses })}</span>
             </div>
 
             {/* 오픈 4열 핵심 스탯 스트립 */}
@@ -98,7 +96,7 @@ export function LastSeasonSummary({
               onClick={() => setShowDetailSheet(true)}
               className="w-full min-h-[48px] pt-3 border-t border-[var(--t-g100)] flex items-center justify-between text-[14px] font-semibold text-[var(--t-g700)] hover:text-[var(--t-g900)] cursor-pointer t-tap"
             >
-              <span>상세 기록 · 리그 순위표</span>
+              <span>{t('dashboard.season.LastSeasonSummary.3')}</span>
               <ChevronRight className="w-4 h-4 text-[var(--t-g400)]" />
             </button>
           </section>
@@ -137,13 +135,10 @@ export function LastSeasonSummary({
                           ? 'bg-[var(--t-card)] text-[var(--t-g900)]'
                           : 'text-[var(--t-g500)]'
                       }`}
-                    >
-                      신인왕
-                    </button>
+                    >{t('dashboard.season.LastSeasonSummary.4')}</button>
                   </div>
                 ) : !activeAwardRace.some((e) => e.isPlayer) ? (
-                  <span className="text-[12px] font-semibold text-[var(--t-g500)] tabular-nums">
-                    내 순위 {activePlayerAwardRank ? `${activePlayerAwardRank}위` : '권외'}
+                  <span className="text-[12px] font-semibold text-[var(--t-g500)] tabular-nums">{t('dashboard.season.LastSeasonSummary.5')}{' '}{activePlayerAwardRank ? t('dashboard.season.LastSeasonSummary.6', { activePlayerAwardRank }) : t('dashboard.season.LastSeasonSummary.7')}
                   </span>
                 ) : null}
               </div>
@@ -185,9 +180,7 @@ export function LastSeasonSummary({
                           </span>
                         </div>
                         <span className="block text-[12px] text-[var(--t-g500)] tabular-nums">
-                          {entry.ppg.toFixed(1)}점 {entry.rpg.toFixed(1)}리바{' '}
-                          {entry.apg.toFixed(1)}도움 · {entry.wins}승 {entry.losses}패
-                        </span>
+                          {t('dashboard.season.LastSeasonSummary.8', { ppg: entry.ppg.toFixed(1), rpg: entry.rpg.toFixed(1), apg: entry.apg.toFixed(1), wins: entry.wins, losses: entry.losses })}</span>
                       </div>
                     </div>
 
@@ -203,11 +196,9 @@ export function LastSeasonSummary({
       ) : (
         <section className="t-card py-10 text-center space-y-1.5">
           <p className="text-[16px] font-bold text-[var(--t-g900)]">
-            {career.seasonYear}시즌 개막 대기
-          </p>
+            {t('dashboard.season.LastSeasonSummary.9', { seasonYear: career.seasonYear })}</p>
           <p className="text-[13px] text-[var(--t-g500)]">
-            {leagueInfo.name} · 정규 {leagueInfo.games}경기
-          </p>
+            {t('dashboard.season.LastSeasonSummary.10', { name: leagueInfo.name, games: leagueInfo.games })}</p>
         </section>
       )}
     </>

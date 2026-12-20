@@ -14,6 +14,7 @@ import { HallOfFameEntry, LeagueId, Position } from '../../types/game';
 import { formatCurrencyDetailed } from '../../utils/formatters';
 import { TeamEmblem } from '../common/TeamEmblem';
 import { Modal, SelectiveResetModal } from '../common/Modal';
+import { t } from '../../i18n';
 
 const COURT_POSITIONS: {
   pos: Position;
@@ -84,9 +85,7 @@ export function BestFiveCourt() {
       {/* 1. 올타임 베스트 5 하프코트 */}
       <section className="t-card space-y-4">
         <div className="flex items-baseline justify-between gap-2">
-          <h2 className="text-[17px] font-bold tracking-[-0.02em] text-[var(--t-g900)]">
-            올타임 베스트 5
-          </h2>
+          <h2 className="text-[17px] font-bold tracking-[-0.02em] text-[var(--t-g900)]">{t('home.BestFiveCourt.1')}</h2>
           <span className="text-[13px] font-semibold text-[var(--t-g500)] tabular-nums">
             {filledCount} / 5
           </span>
@@ -190,9 +189,7 @@ export function BestFiveCourt() {
                     <span className="block text-[12px] font-bold text-[var(--t-g700)]">
                       {pos}
                     </span>
-                    <span className="block text-[10px] text-[var(--t-g400)] mt-0.5">
-                      공석
-                    </span>
+                    <span className="block text-[10px] text-[var(--t-g400)] mt-0.5">{t('home.BestFiveCourt.2')}</span>
                   </div>
                 )}
               </div>
@@ -204,22 +201,15 @@ export function BestFiveCourt() {
       {/* 2. 명예의 전당 리스트 */}
       <section className="t-card space-y-3">
         <div className="flex items-baseline justify-between gap-2">
-          <h2 className="text-[17px] font-bold tracking-[-0.02em] text-[var(--t-g900)]">
-            명예의 전당
-          </h2>
+          <h2 className="text-[17px] font-bold tracking-[-0.02em] text-[var(--t-g900)]">{t('home.BestFiveCourt.3')}</h2>
           <span className="text-[13px] font-semibold text-[var(--t-g500)] tabular-nums">
-            {hofList.length}명
-          </span>
+            {t('home.BestFiveCourt.4', { length: hofList.length })}</span>
         </div>
 
         {hofList.length === 0 ? (
           <div className="py-8 text-center">
-            <p className="text-[14px] font-semibold text-[var(--t-g600)]">
-              헌액된 선수가 없습니다
-            </p>
-            <p className="text-[12px] text-[var(--t-g400)] mt-1">
-              은퇴한 선수의 커리어 기록이 이곳에 누적됩니다
-            </p>
+            <p className="text-[14px] font-semibold text-[var(--t-g600)]">{t('home.BestFiveCourt.5')}</p>
+            <p className="text-[12px] text-[var(--t-g400)] mt-1">{t('home.BestFiveCourt.6')}</p>
           </div>
         ) : (
           <div className="divide-y divide-[var(--t-g100)] -mx-2">
@@ -244,8 +234,7 @@ export function BestFiveCourt() {
                     </span>
                   </div>
                   <p className="text-[12px] text-[var(--t-g500)] truncate tabular-nums">
-                    {entry.totals.points.toLocaleString()}득점 · {entry.seasonsPlayed}시즌
-                    {entry.jerseyRetired ? ' · 영구결번' : ''}
+                    {t('home.BestFiveCourt.7', { points: entry.totals.points.toLocaleString(), seasonsPlayed: entry.seasonsPlayed })}{entry.jerseyRetired ? t('home.BestFiveCourt.8') : ''}
                   </p>
                 </div>
                 <div className="flex items-center gap-1 shrink-0">
@@ -264,11 +253,8 @@ export function BestFiveCourt() {
       <section data-testid="hof-compendium-card" className="t-card space-y-4">
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
-            <h2 className="text-[17px] font-bold tracking-[-0.02em] text-[var(--t-g900)] truncate">
-              커리어 도감 · 역대 기록실
-            </h2>
-            <span className="block text-[12px] font-semibold text-[var(--t-g500)] tabular-nums">
-              신기록 {compendium.userBrokenRecordsCount} / {compendium.totalRecordSlots}
+            <h2 className="text-[17px] font-bold tracking-[-0.02em] text-[var(--t-g900)] truncate">{t('home.BestFiveCourt.9')}</h2>
+            <span className="block text-[12px] font-semibold text-[var(--t-g500)] tabular-nums">{t('home.BestFiveCourt.10', { userBrokenRecordsCount: compendium.userBrokenRecordsCount, totalRecordSlots: compendium.totalRecordSlots })}
             </span>
           </div>
           <button
@@ -278,7 +264,7 @@ export function BestFiveCourt() {
             className="min-h-[40px] px-3 rounded-xl bg-[var(--t-g100)] hover:bg-[var(--t-g200)]/80 text-[12px] font-semibold text-[var(--t-g600)] hover:text-[var(--t-up)] inline-flex items-center gap-1.5 shrink-0 cursor-pointer t-tap"
           >
             <Trash2 className="w-3.5 h-3.5" />
-            <span>기록 초기화</span>
+            <span>{t('home.BestFiveCourt.11')}</span>
           </button>
         </div>
 
@@ -288,25 +274,25 @@ export function BestFiveCourt() {
             <span className="block text-[17px] font-bold text-[var(--t-g900)]">
               {compendium.bestFiveFilled}/5
             </span>
-            <span className="text-[11px] text-[var(--t-g500)]">베스트 5</span>
+            <span className="text-[11px] text-[var(--t-g500)]">{t('home.BestFiveCourt.12')}</span>
           </div>
           <div>
             <span className="block text-[17px] font-bold text-[var(--t-accent)]">
               {compendium.unlockedTierCount}/{compendium.totalTiers}
             </span>
-            <span className="text-[11px] text-[var(--t-g500)]">등급 도감</span>
+            <span className="text-[11px] text-[var(--t-g500)]">{t('home.BestFiveCourt.13')}</span>
           </div>
           <div>
             <span className="block text-[17px] font-bold text-[var(--t-gold)]">
               {compendium.retiredJerseysCount}
             </span>
-            <span className="text-[11px] text-[var(--t-g500)]">영구결번</span>
+            <span className="text-[11px] text-[var(--t-g500)]">{t('home.BestFiveCourt.14')}</span>
           </div>
           <div>
             <span className="block text-[17px] font-bold text-[var(--t-ok)]">
               {compendium.userBrokenRecordsCount}
             </span>
-            <span className="text-[11px] text-[var(--t-g500)]">리그 신기록</span>
+            <span className="text-[11px] text-[var(--t-g500)]">{t('home.BestFiveCourt.15')}</span>
           </div>
         </div>
 
@@ -319,9 +305,7 @@ export function BestFiveCourt() {
                 ? 'bg-[var(--t-card)] text-[var(--t-g900)]'
                 : 'text-[var(--t-g500)]'
             }`}
-          >
-            등급 도감
-          </button>
+          >{t('home.BestFiveCourt.13')}</button>
           <button
             type="button"
             data-testid="home-records-tab"
@@ -331,9 +315,7 @@ export function BestFiveCourt() {
                 ? 'bg-[var(--t-card)] text-[var(--t-g900)]'
                 : 'text-[var(--t-g500)]'
             }`}
-          >
-            역대 기록실
-          </button>
+          >{t('home.BestFiveCourt.16')}</button>
         </div>
 
         {compendiumTab === 'TIERS' ? (
@@ -364,7 +346,7 @@ export function BestFiveCourt() {
                         unlocked ? 'text-[var(--t-accent-ink)]' : 'text-[var(--t-g400)]'
                       }`}
                     >
-                      {unlocked ? `${count}명 달성` : '미달성'}
+                      {unlocked ? t('home.BestFiveCourt.17', { count }) : t('home.BestFiveCourt.18')}
                     </span>
                   </div>
                 );
@@ -373,9 +355,7 @@ export function BestFiveCourt() {
 
             {compendium.retiredTeams.length > 0 && (
               <div className="pt-3 border-t border-[var(--t-g100)] space-y-1">
-                <span className="text-[12px] font-bold text-[var(--t-gold)]">
-                  영구결번 헌액 구단
-                </span>
+                <span className="text-[12px] font-bold text-[var(--t-gold)]">{t('home.BestFiveCourt.19')}</span>
                 <p className="text-[13px] text-[var(--t-g700)] leading-relaxed">
                   {compendium.retiredTeams.join(' · ')}
                 </p>
@@ -421,9 +401,7 @@ export function BestFiveCourt() {
                       </span>
                       <span className="block text-[12px] text-[var(--t-g500)] truncate">
                         {rec.isUserRecord && (
-                          <span className="font-bold text-[var(--t-accent-ink)] mr-1">
-                            신기록
-                          </span>
+                          <span className="font-bold text-[var(--t-accent-ink)] mr-1">{t('home.BestFiveCourt.20')}</span>
                         )}
                         {rec.holderName} · {rec.teamName} ({rec.year})
                       </span>
@@ -469,8 +447,8 @@ export function BestFiveCourt() {
                 </p>
                 <p className="text-[13px] font-semibold text-[var(--t-accent-ink)] mt-0.5">
                   {selectedEntry.jerseyRetired
-                    ? `영구결번 #${selectedEntry.jerseyNumber}`
-                    : `${selectedEntry.seasonsPlayed}시즌 · 만 ${selectedEntry.finalAge}세 은퇴`}
+                    ? t('home.BestFiveCourt.21', { jerseyNumber: selectedEntry.jerseyNumber })
+                    : t('home.BestFiveCourt.22', { seasonsPlayed: selectedEntry.seasonsPlayed, finalAge: selectedEntry.finalAge })}
                 </p>
               </div>
             </div>
@@ -498,13 +476,12 @@ export function BestFiveCourt() {
 
             <div className="divide-y divide-[var(--t-g100)] border-y border-[var(--t-g100)] text-[14px]">
               <div className="py-2.5 flex items-center justify-between">
-                <span className="text-[var(--t-g600)]">통산 득점</span>
+                <span className="text-[var(--t-g600)]">{t('home.BestFiveCourt.23')}</span>
                 <span className="font-bold text-[var(--t-g900)] tabular-nums">
-                  {selectedEntry.totals.points.toLocaleString()}점 ({selectedEntry.totals.gp}G)
-                </span>
+                  {t('home.BestFiveCourt.24', { points: selectedEntry.totals.points.toLocaleString(), gp: selectedEntry.totals.gp })}</span>
               </div>
               <div className="py-2.5 flex items-center justify-between">
-                <span className="text-[var(--t-g600)]">우승 / MVP / 올스타</span>
+                <span className="text-[var(--t-g600)]">{t('home.BestFiveCourt.25')}</span>
                 <span className="font-bold text-[var(--t-gold)] tabular-nums">
                   {selectedEntry.totals.championships} / {selectedEntry.totals.mvps} /{' '}
                   {selectedEntry.totals.allStars}
@@ -513,14 +490,14 @@ export function BestFiveCourt() {
               {((selectedEntry.totals.nbaFinalsMvps || 0) > 0 ||
                 (selectedEntry.totals.kblFinalsMvps || 0) > 0) && (
                 <div className="py-2.5 flex items-center justify-between">
-                  <span className="text-[var(--t-g600)]">파이널 MVP</span>
+                  <span className="text-[var(--t-g600)]">{t('home.BestFiveCourt.26')}</span>
                   <span className="font-bold text-[var(--t-accent-ink)] tabular-nums">
                     {[
                       (selectedEntry.totals.nbaFinalsMvps || 0) > 0
-                        ? `NBA ${selectedEntry.totals.nbaFinalsMvps}회`
+                        ? t('home.BestFiveCourt.27', { nbaFinalsMvps: (selectedEntry.totals.nbaFinalsMvps) ?? '' })
                         : null,
                       (selectedEntry.totals.kblFinalsMvps || 0) > 0
-                        ? `KBL ${selectedEntry.totals.kblFinalsMvps}회`
+                        ? t('home.BestFiveCourt.28', { kblFinalsMvps: (selectedEntry.totals.kblFinalsMvps) ?? '' })
                         : null,
                     ]
                       .filter(Boolean)
@@ -534,26 +511,22 @@ export function BestFiveCourt() {
                   selectedEntry.totals.internationalMedals.bronze >
                   0 && (
                   <div className="py-2.5 flex items-center justify-between">
-                    <span className="text-[var(--t-g600)]">국제대회 메달</span>
-                    <span className="font-bold text-[var(--t-ok)] tabular-nums">
-                      금 {selectedEntry.totals.internationalMedals.gold} · 은{' '}
-                      {selectedEntry.totals.internationalMedals.silver} · 동{' '}
-                      {selectedEntry.totals.internationalMedals.bronze}
-                      {(selectedEntry.totals.internationalMvps || 0) > 0
+                    <span className="text-[var(--t-g600)]">{t('home.BestFiveCourt.29')}</span>
+                    <span className="font-bold text-[var(--t-ok)] tabular-nums">{t('home.BestFiveCourt.30', { gold: selectedEntry.totals.internationalMedals.gold, silver: selectedEntry.totals.internationalMedals.silver, bronze: selectedEntry.totals.internationalMedals.bronze, v: (selectedEntry.totals.internationalMvps || 0) > 0
                         ? ` (MVP ${selectedEntry.totals.internationalMvps})`
-                        : ''}
+                        : '' })}
                     </span>
                   </div>
                 )}
               <div className="py-2.5 flex items-center justify-between">
-                <span className="text-[var(--t-g600)]">통산 연봉</span>
+                <span className="text-[var(--t-g600)]">{t('home.BestFiveCourt.31')}</span>
                 <span className="font-bold text-[var(--t-g900)] tabular-nums">
                   {formatCurrencyDetailed(selectedEntry.careerEarnings || 0)}
                 </span>
               </div>
               {selectedEntry.traits && selectedEntry.traits.length > 0 && (
                 <div className="py-2.5 flex items-center justify-between gap-4">
-                  <span className="text-[var(--t-g600)] shrink-0">보유 특성</span>
+                  <span className="text-[var(--t-g600)] shrink-0">{t('home.BestFiveCourt.32')}</span>
                   <span className="font-semibold text-[var(--t-g800)] text-right truncate">
                     {selectedEntry.traits
                       .map((tId) => getTraitInfo(tId).name)
@@ -578,7 +551,7 @@ export function BestFiveCourt() {
               className="t-cta gap-2"
             >
               <Play className="w-4 h-4 fill-current" />
-              <span>커리어 회고 다시 보기</span>
+              <span>{t('home.BestFiveCourt.33')}</span>
             </button>
 
             {!confirmingRemove ? (
@@ -589,24 +562,19 @@ export function BestFiveCourt() {
                 className="t-cta-sub gap-1.5 hover:text-[var(--t-up)]"
               >
                 <Trash2 className="w-4 h-4" />
-                <span>명예의 전당에서 제거</span>
+                <span>{t('home.BestFiveCourt.34')}</span>
               </button>
             ) : (
               <div className="p-4 rounded-2xl bg-[var(--t-g100)] space-y-3">
                 <p className="text-[14px] font-bold text-[var(--t-up)]">
-                  {selectedEntry.name} 선수를 제거할까요?
-                </p>
-                <p className="text-[12px] text-[var(--t-g600)] leading-relaxed">
-                  제거한 선수는 JSON 백업이 없으면 복구할 수 없습니다.
-                </p>
+                  {t('home.BestFiveCourt.35', { name: selectedEntry.name })}</p>
+                <p className="text-[12px] text-[var(--t-g600)] leading-relaxed">{t('home.BestFiveCourt.36')}</p>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => setConfirmingRemove(false)}
                     className="t-cta-sub"
-                  >
-                    취소
-                  </button>
+                  >{t('home.BestFiveCourt.37')}</button>
                   <button
                     type="button"
                     data-testid="confirm-hof-remove-btn"
@@ -615,9 +583,7 @@ export function BestFiveCourt() {
                       closeEntry();
                     }}
                     className="w-full min-h-[48px] rounded-2xl bg-[var(--t-up)] text-white text-[14px] font-bold cursor-pointer t-tap"
-                  >
-                    제거
-                  </button>
+                  >{t('home.BestFiveCourt.38')}</button>
                 </div>
               </div>
             )}

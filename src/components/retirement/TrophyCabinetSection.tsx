@@ -17,6 +17,7 @@ import {
   TrophyCabinetItem,
 } from '../../types/game';
 import { TeamEmblem } from '../common/TeamEmblem';
+import { t } from '../../i18n';
 
 interface TrophyCabinetSectionProps {
   championships: ChampionshipRecord[];
@@ -75,23 +76,17 @@ export function TrophyCabinetSection({
       {/* 1. 우승 연대기 */}
       <div className="space-y-3">
         <div className="flex items-baseline justify-between gap-2">
-          <h3 className="text-[15px] font-bold text-[var(--t-g900)]">
-            우승 연대기
-          </h3>
-          <span className="text-[12px] font-semibold text-[var(--t-g500)] tabular-nums">
-            총 {championships.length}회
-          </span>
+          <h3 className="text-[15px] font-bold text-[var(--t-g900)]">{t('retirement.TrophyCabinetSection.1')}</h3>
+          <span className="text-[12px] font-semibold text-[var(--t-g500)] tabular-nums">{t('retirement.TrophyCabinetSection.2', { length: championships.length })}</span>
         </div>
 
         {championships.length === 0 ? (
           <div className="py-5 px-4 rounded-2xl bg-[var(--t-g50)] border border-[var(--t-g100)] space-y-1">
-            <p className="text-[14px] font-semibold text-[var(--t-g700)]">
-              우승 트로피와는 인연이 닿지 않았습니다
-            </p>
+            <p className="text-[14px] font-semibold text-[var(--t-g700)]">{t('retirement.TrophyCabinetSection.3')}</p>
             <p className="text-[12px] text-[var(--t-g500)] leading-relaxed">
               {bestPlayoffNote
-                ? `최고 포스트시즌 무대 · ${bestPlayoffNote}`
-                : '매 시즌 끝까지 코트 위에서 팀을 위해 싸웠습니다.'}
+                ? t('retirement.TrophyCabinetSection.4', { bestPlayoffNote })
+                : t('retirement.TrophyCabinetSection.5')}
             </p>
           </div>
         ) : (
@@ -133,7 +128,7 @@ export function TrophyCabinetSection({
                     {champ.wonFinalsMvp && (
                       <span className="font-bold text-[var(--t-accent-ink)]">
                         {' '}
-                        · {champ.isInternational ? '대회 MVP' : '파이널 MVP'}
+                        · {champ.isInternational ? t('retirement.TrophyCabinetSection.6') : t('retirement.TrophyCabinetSection.7')}
                       </span>
                     )}
                   </p>
@@ -147,19 +142,14 @@ export function TrophyCabinetSection({
       {/* 2. 트로피 진열장 */}
       <div className="space-y-3">
         <div className="flex items-baseline justify-between gap-2">
-          <h3 className="text-[15px] font-bold text-[var(--t-g900)]">
-            트로피 진열장
-          </h3>
+          <h3 className="text-[15px] font-bold text-[var(--t-g900)]">{t('retirement.TrophyCabinetSection.8')}</h3>
           <span className="text-[12px] font-semibold text-[var(--t-g500)] tabular-nums">
-            {trophies.reduce((sum, t) => sum + t.count, 0)}개 수상 · 항목 선택 시 연도 확인
-          </span>
+            {t('retirement.TrophyCabinetSection.9', { trophies: trophies.reduce((sum, t) => sum + t.count, 0) })}</span>
         </div>
 
         {trophies.length === 0 ? (
           <div className="py-5 px-4 rounded-2xl bg-[var(--t-g50)] border border-[var(--t-g100)]">
-            <p className="text-[13px] text-[var(--t-g600)]">
-              개인 타이틀 없이 묵묵히 팀의 빈자리를 채운 헌신적인 커리어였습니다.
-            </p>
+            <p className="text-[13px] text-[var(--t-g600)]">{t('retirement.TrophyCabinetSection.10')}</p>
           </div>
         ) : (
           <div className="space-y-3">
@@ -219,11 +209,9 @@ export function TrophyCabinetSection({
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-[13px] font-bold text-[var(--t-g900)]">
-                    {selectedTrophy.label} 상세 기록
-                  </span>
+                    {t('retirement.TrophyCabinetSection.11', { label: selectedTrophy.label })}</span>
                   <span className="text-[12px] font-semibold text-[var(--t-g500)] tabular-nums">
-                    {selectedTrophy.count}회
-                  </span>
+                    {t('retirement.TrophyCabinetSection.12', { count: selectedTrophy.count })}</span>
                 </div>
                 <div className="divide-y divide-[var(--t-g200)]/70">
                   {selectedTrophy.entries.map((ent, idx) => (

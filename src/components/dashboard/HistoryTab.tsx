@@ -11,14 +11,15 @@ import {
   SeasonBoxScore,
 } from '../../types/game';
 import { formatCurrencyCompact } from '../../utils/formatters';
+import { t } from '../../i18n';
 
 function getIntlResultLabel(result: InternationalTournamentRecord['result']): string {
-  if (result === 'GOLD') return '금메달';
-  if (result === 'SILVER') return '은메달';
-  if (result === 'BRONZE') return '동메달';
-  if (result === 'FOURTH') return '4위';
-  if (result === 'QUARTERFINAL') return '8강';
-  return '조별리그';
+  if (result === 'GOLD') return t('dashboard.HistoryTab.1');
+  if (result === 'SILVER') return t('dashboard.HistoryTab.2');
+  if (result === 'BRONZE') return t('dashboard.HistoryTab.3');
+  if (result === 'FOURTH') return t('dashboard.HistoryTab.4');
+  if (result === 'QUARTERFINAL') return t('dashboard.HistoryTab.5');
+  return t('dashboard.HistoryTab.6');
 }
 
 const RECORD_LEAGUES: LeagueId[] = [
@@ -36,17 +37,17 @@ const RECORD_LEAGUES: LeagueId[] = [
 
 function formatAwardsClean(log: SeasonBoxScore): string[] {
   const badges: string[] = [];
-  if (log.wonChampionship) badges.push('우승');
-  if (log.wonFinalsMvp) badges.push('파이널 MVP');
+  if (log.wonChampionship) badges.push(t('dashboard.HistoryTab.7'));
+  if (log.wonFinalsMvp) badges.push(t('dashboard.HistoryTab.8'));
   if (log.wonMvp) badges.push('MVP');
   if (log.wonDpoy) badges.push('DPOY');
-  if (log.wonSixthMan) badges.push('식스맨상');
+  if (log.wonSixthMan) badges.push(t('dashboard.HistoryTab.9'));
   if (log.wonMip) badges.push('MIP');
-  if (log.wonRookieOfYear) badges.push('신인왕');
-  if (log.allLeagueTeam === 1) badges.push('퍼스트팀');
-  else if (log.allLeagueTeam === 2) badges.push('세컨드팀');
-  else if (log.allLeagueTeam === 3) badges.push('서드팀');
-  if (log.allStarSelected) badges.push('올스타');
+  if (log.wonRookieOfYear) badges.push(t('dashboard.HistoryTab.10'));
+  if (log.allLeagueTeam === 1) badges.push(t('dashboard.HistoryTab.11'));
+  else if (log.allLeagueTeam === 2) badges.push(t('dashboard.HistoryTab.12'));
+  else if (log.allLeagueTeam === 3) badges.push(t('dashboard.HistoryTab.13'));
+  if (log.allStarSelected) badges.push(t('dashboard.HistoryTab.14'));
   return badges;
 }
 
@@ -79,12 +80,8 @@ export function HistoryTab() {
       {/* 1. 통산 누적 요약 */}
       <section className="t-card space-y-4">
         <div className="flex items-baseline justify-between gap-2">
-          <h2 className="text-[17px] font-bold tracking-[-0.02em] text-[var(--t-g900)]">
-            통산 기록
-          </h2>
-          <span className="text-[12px] text-[var(--t-g500)] tabular-nums">
-            최다 득점 {careerHighs.points}점
-          </span>
+          <h2 className="text-[17px] font-bold tracking-[-0.02em] text-[var(--t-g900)]">{t('dashboard.HistoryTab.15')}</h2>
+          <span className="text-[12px] text-[var(--t-g500)] tabular-nums">{t('dashboard.HistoryTab.16', { points: careerHighs.points })}</span>
         </div>
 
         {/* 오픈 4열 핵심 누적 스트립 */}
@@ -93,13 +90,13 @@ export function HistoryTab() {
             <span className="block text-[18px] font-bold text-[var(--t-g900)]">
               {totals.points.toLocaleString()}
             </span>
-            <span className="text-[11px] text-[var(--t-g500)]">통산 득점</span>
+            <span className="text-[11px] text-[var(--t-g500)]">{t('dashboard.HistoryTab.17')}</span>
           </div>
           <div>
             <span className="block text-[18px] font-bold text-[var(--t-gold)]">
               {totals.championships}
             </span>
-            <span className="text-[11px] text-[var(--t-g500)]">우승</span>
+            <span className="text-[11px] text-[var(--t-g500)]">{t('dashboard.HistoryTab.7')}</span>
           </div>
           <div>
             <span className="block text-[18px] font-bold text-[var(--t-accent)]">
@@ -111,22 +108,20 @@ export function HistoryTab() {
             <span className="block text-[18px] font-bold text-[var(--t-g900)]">
               {formatCurrencyCompact(career.careerEarnings || 0)}
             </span>
-            <span className="text-[11px] text-[var(--t-g500)]">통산 연봉</span>
+            <span className="text-[11px] text-[var(--t-g500)]">{t('dashboard.HistoryTab.18')}</span>
           </div>
         </div>
 
         {/* 평균 키-밸류 */}
         <div className="divide-y divide-[var(--t-g100)] border-t border-[var(--t-g100)] text-[14px]">
           <div className="py-2.5 flex items-center justify-between">
-            <span className="text-[var(--t-g600)]">통산 평균</span>
+            <span className="text-[var(--t-g600)]">{t('dashboard.HistoryTab.19')}</span>
             <span className="font-bold text-[var(--t-g900)] tabular-nums">
-              {avgPpg}득점 · {avgRpg}리바 · {avgApg}도움 ({totals.gp}G)
-            </span>
+              {t('dashboard.HistoryTab.20', { avgPpg, avgRpg, avgApg, gp: totals.gp })}</span>
           </div>
           <div className="py-2.5 flex items-center justify-between">
-            <span className="text-[var(--t-g600)]">주요 수상</span>
-            <span className="font-semibold text-[var(--t-g800)] tabular-nums">
-              파이널 MVP {totals.finalsMvps || 0} · 올스타 {totals.allStars}
+            <span className="text-[var(--t-g600)]">{t('dashboard.HistoryTab.21')}</span>
+            <span className="font-semibold text-[var(--t-g800)] tabular-nums">{t('dashboard.HistoryTab.22', { v: totals.finalsMvps || 0, allStars: totals.allStars })}
             </span>
           </div>
           {leagueSummaries.map((ls) => (
@@ -135,11 +130,9 @@ export function HistoryTab() {
               className="py-2.5 flex items-center justify-between gap-2 text-[13px]"
             >
               <span className="font-semibold text-[var(--t-g700)]">
-                {ls.leagueName} ({ls.seasons}시즌)
-              </span>
+                {t('dashboard.HistoryTab.23', { leagueName: ls.leagueName, seasons: ls.seasons })}</span>
               <span className="text-[var(--t-g600)] tabular-nums text-right">
-                {ls.points.toLocaleString()}득점
-                {ls.championships > 0 ? ` · 우승 ${ls.championships}` : ''}
+                {t('dashboard.HistoryTab.24', { points: ls.points.toLocaleString() })}{ls.championships > 0 ? t('dashboard.HistoryTab.25', { championships: ls.championships }) : ''}
                 {ls.mvps > 0 ? ` · MVP ${ls.mvps}` : ''}
               </span>
             </div>
@@ -155,16 +148,11 @@ export function HistoryTab() {
           className="t-card space-y-3"
         >
           <div className="flex items-baseline justify-between gap-2">
-            <h2 className="text-[17px] font-bold tracking-[-0.02em] text-[var(--t-g900)]">
-              국가대표 국제대회 기록
-            </h2>
+            <h2 className="text-[17px] font-bold tracking-[-0.02em] text-[var(--t-g900)]">{t('dashboard.HistoryTab.26')}</h2>
             <span className="text-[12px] font-semibold text-[var(--t-g500)] tabular-nums">
               {career.nationalTeamRetired
-                ? `${career.nationalTeamRetiredYear ?? career.seasonYear}년 은퇴 · `
-                : ''}
-              A매치 {totals.internationalCaps || 0}G · 금 {totals.internationalMedals?.gold || 0} · 은{' '}
-              {totals.internationalMedals?.silver || 0} · 동{' '}
-              {totals.internationalMedals?.bronze || 0}
+                ? t('dashboard.HistoryTab.28', { v: career.nationalTeamRetiredYear ?? career.seasonYear })
+                : ''}{t('dashboard.HistoryTab.27', { v: totals.internationalCaps || 0, v2: totals.internationalMedals?.gold || 0, v3: totals.internationalMedals?.silver || 0, v4: totals.internationalMedals?.bronze || 0 })}
             </span>
           </div>
 
@@ -195,10 +183,7 @@ export function HistoryTab() {
                         {rec.wonMvp ? ' · MVP' : ''}
                       </span>
                     </div>
-                    <p className="text-[12px] text-[var(--t-g500)] tabular-nums">
-                      평균 {rec.avgPts.toFixed(1)}점 · {rec.avgReb.toFixed(1)}리바 ·{' '}
-                      {rec.avgAst.toFixed(1)}도움 ({rec.matches.length}경기)
-                      {rec.grantedMilitaryExemption ? ' · 병역 특례' : ''}
+                    <p className="text-[12px] text-[var(--t-g500)] tabular-nums">{t('dashboard.HistoryTab.29', { avgPts: rec.avgPts.toFixed(1), avgReb: rec.avgReb.toFixed(1), avgAst: rec.avgAst.toFixed(1), length: rec.matches.length })}{rec.grantedMilitaryExemption ? t('dashboard.HistoryTab.30') : ''}
                     </p>
                   </div>
                 );
@@ -207,7 +192,7 @@ export function HistoryTab() {
           ) : (
             <p className="text-[13px] text-[var(--t-g500)] leading-relaxed">
               {career.nationalTeamRetirementNote ||
-                `만 ${career.nationalTeamRetiredAge ?? career.age}세에 국가대표 은퇴를 선언했습니다.`}
+                t('dashboard.HistoryTab.31', { v: career.nationalTeamRetiredAge ?? career.age })}
             </p>
           )}
         </section>
@@ -217,12 +202,9 @@ export function HistoryTab() {
       {rivals && rivals.length > 0 && (
         <section className="t-card space-y-3">
           <div className="flex items-baseline justify-between">
-            <h2 className="text-[17px] font-bold tracking-[-0.02em] text-[var(--t-g900)]">
-              동기 라이벌
-            </h2>
+            <h2 className="text-[17px] font-bold tracking-[-0.02em] text-[var(--t-g900)]">{t('dashboard.HistoryTab.32')}</h2>
             <span className="text-[12px] text-[var(--t-g500)] tabular-nums">
-              {rivals.length}명
-            </span>
+              {t('dashboard.HistoryTab.33', { length: rivals.length })}</span>
           </div>
 
           <div className="divide-y divide-[var(--t-g100)]">
@@ -240,7 +222,7 @@ export function HistoryTab() {
                   </span>
                 </div>
                 <p className="text-[12px] text-[var(--t-g600)] tabular-nums">
-                  {rv.ppg}득점 {rv.rpg}리바 {rv.apg}도움 · 우승 {rv.championships} · MVP {rv.mvps}
+                  {t('dashboard.HistoryTab.34', { ppg: rv.ppg, rpg: rv.rpg, apg: rv.apg, championships: rv.championships, mvps: rv.mvps })}
                 </p>
               </div>
             ))}
@@ -259,9 +241,7 @@ export function HistoryTab() {
                 ? 'bg-[var(--t-card)] text-[var(--t-g900)]'
                 : 'text-[var(--t-g500)]'
             }`}
-          >
-            시즌 ({seasonLogs.length})
-          </button>
+          >{t('dashboard.HistoryTab.35', { length: seasonLogs.length })}</button>
           <button
             type="button"
             onClick={() => setTimelineTab('MILESTONES')}
@@ -270,9 +250,7 @@ export function HistoryTab() {
                 ? 'bg-[var(--t-card)] text-[var(--t-g900)]'
                 : 'text-[var(--t-g500)]'
             }`}
-          >
-            연대기 ({milestones.length})
-          </button>
+          >{t('dashboard.HistoryTab.36', { length: milestones.length })}</button>
           <button
             type="button"
             data-testid="history-records-tab"
@@ -282,16 +260,12 @@ export function HistoryTab() {
                 ? 'bg-[var(--t-card)] text-[var(--t-g900)]'
                 : 'text-[var(--t-g500)]'
             }`}
-          >
-            역대 기록실
-          </button>
+          >{t('dashboard.HistoryTab.37')}</button>
         </div>
 
         {timelineTab === 'SEASONS' ? (
           seasonLogs.length === 0 ? (
-            <p className="text-[14px] text-[var(--t-g500)] py-8 text-center">
-              완료된 시즌 기록이 없습니다.
-            </p>
+            <p className="text-[14px] text-[var(--t-g500)] py-8 text-center">{t('dashboard.HistoryTab.38')}</p>
           ) : (
             <div className="relative pl-5 space-y-5 before:content-[''] before:absolute before:left-[5px] before:top-2 before:bottom-2 before:w-[2px] before:bg-[var(--t-g100)]">
               {seasonLogs
@@ -313,8 +287,7 @@ export function HistoryTab() {
                       <div className="flex items-baseline justify-between gap-2">
                         <div className="min-w-0">
                           <span className="text-[12px] font-bold text-[var(--t-g500)] tabular-nums">
-                            {log.year} · 만 {log.age}세 ·{' '}
-                            {LEAGUE_CONFIG[log.league]?.shortName || log.league}
+                            {t('dashboard.HistoryTab.39', { year: log.year, age: log.age, v: LEAGUE_CONFIG[log.league]?.shortName || log.league })}
                           </span>
                           <div className="text-[15px] font-bold text-[var(--t-g900)] truncate">
                             {log.teamName}
@@ -336,7 +309,7 @@ export function HistoryTab() {
 
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-[var(--t-g500)] tabular-nums">
                         <span>
-                          {log.wins}승 {log.losses}패 · {log.playoffResult || '-'}
+                          {t('dashboard.HistoryTab.40', { wins: log.wins, losses: log.losses, v: log.playoffResult || '-' })}
                         </span>
                         {awards.length > 0 && (
                           <span className="font-bold text-[var(--t-gold)]">
@@ -358,7 +331,7 @@ export function HistoryTab() {
                 <div key={m.id} className="relative space-y-0.5">
                   <span className="absolute -left-5 top-1.5 w-[10px] h-[10px] rounded-full bg-[var(--t-g400)] border-2 border-[var(--t-card)]" />
                   <div className="text-[12px] font-semibold text-[var(--t-g500)] tabular-nums">
-                    {m.year} · 만 {m.age}세 · {m.teamName}
+                    {t('dashboard.HistoryTab.41', { year: m.year, age: m.age, teamName: m.teamName })}
                   </div>
                   <div className="text-[14px] font-bold text-[var(--t-g900)]">
                     {m.title}
@@ -422,15 +395,12 @@ export function HistoryTab() {
                     <div className="flex items-center justify-between gap-2 text-[12px] text-[var(--t-g500)]">
                       <span className="truncate">
                         {entry.isUserRecord && (
-                          <span className="font-bold text-[var(--t-accent-ink)] mr-1">
-                            신기록
-                          </span>
+                          <span className="font-bold text-[var(--t-accent-ink)] mr-1">{t('dashboard.HistoryTab.42')}</span>
                         )}
                         {entry.holderName} · {entry.teamName} ({entry.year})
                       </span>
                       {currentValue > 0 && !isAlreadyHolder && (
-                        <span className="tabular-nums shrink-0 font-semibold text-[var(--t-g700)]">
-                          내 기록 {formattedCurr}
+                        <span className="tabular-nums shrink-0 font-semibold text-[var(--t-g700)]">{t('dashboard.HistoryTab.43', { formattedCurr })}
                         </span>
                       )}
                     </div>

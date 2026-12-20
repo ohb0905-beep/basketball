@@ -16,6 +16,7 @@ import {
   Bracket6Layout,
   Bracket4Layout,
 } from './bracket/BracketLayouts';
+import { t } from '../../i18n';
 
 interface PlayoffBracketLadderProps {
   bracket: PlayoffBracketState;
@@ -267,20 +268,20 @@ export function PlayoffBracketLadder({
 
   const finalsLabel =
     bracket.league === 'NBA'
-      ? 'NBA 파이널'
+      ? t('dashboard.PlayoffBracketLadder.1')
       : bracket.league === 'GLEAGUE'
-      ? 'G리그 파이널'
+      ? t('dashboard.PlayoffBracketLadder.2')
       : bracket.league === 'EUROLEAGUE'
-      ? '유로리그 파이널'
+      ? t('dashboard.PlayoffBracketLadder.3')
       : bracket.league === 'B_LEAGUE'
-      ? 'B.리그 파이널'
+      ? t('dashboard.PlayoffBracketLadder.4')
       : bracket.league === 'NBL'
-      ? 'NBL 챔피언십'
+      ? t('dashboard.PlayoffBracketLadder.5')
       : bracket.league === 'KBL'
-      ? '챔피언 결정전'
+      ? t('dashboard.PlayoffBracketLadder.6')
       : bracket.league === 'NCAA'
-      ? 'NCAA 결승전'
-      : '결승전';
+      ? t('dashboard.PlayoffBracketLadder.7')
+      : t('dashboard.PlayoffBracketLadder.8');
 
   const layoutProps = {
     bracket,
@@ -312,13 +313,9 @@ export function PlayoffBracketLadder({
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="text-[13px] font-bold text-[var(--t-g800)]">
-            토너먼트 대진표
-          </span>
+          <span className="text-[13px] font-bold text-[var(--t-g800)]">{t('dashboard.PlayoffBracketLadder.9')}</span>
           {isClimbing && fastMode && (
-            <span className="text-[11px] font-semibold text-[var(--t-accent-ink)] truncate">
-              남은 라운드 자동 진행 중
-            </span>
+            <span className="text-[11px] font-semibold text-[var(--t-accent-ink)] truncate">{t('dashboard.PlayoffBracketLadder.10')}</span>
           )}
         </div>
         {isClimbing && (
@@ -326,9 +323,7 @@ export function PlayoffBracketLadder({
             type="button"
             onClick={handleSkipAnimation}
             className="text-[12px] font-bold text-[var(--t-accent-ink)] shrink-0 cursor-pointer"
-          >
-            바로 보기
-          </button>
+          >{t('dashboard.PlayoffBracketLadder.11')}</button>
         )}
       </div>
 
@@ -336,10 +331,10 @@ export function PlayoffBracketLadder({
       <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-[var(--t-g200)]/60 text-[12px] font-semibold">
         {(
           [
-            { id: 'ALL', label: '전체' },
-            { id: 'LEFT', label: hasEastWestTabs ? '동부' : '좌측' },
-            { id: 'CENTER', label: '파이널' },
-            { id: 'RIGHT', label: hasEastWestTabs ? '서부' : '우측' },
+            { id: 'ALL', label: t('dashboard.PlayoffBracketLadder.12') },
+            { id: 'LEFT', label: hasEastWestTabs ? t('dashboard.PlayoffBracketLadder.13') : t('dashboard.PlayoffBracketLadder.14') },
+            { id: 'CENTER', label: t('dashboard.PlayoffBracketLadder.15') },
+            { id: 'RIGHT', label: hasEastWestTabs ? t('dashboard.PlayoffBracketLadder.16') : t('dashboard.PlayoffBracketLadder.17') },
           ] as { id: WingFocus; label: string }[]
         ).map((tab) => (
           <button
@@ -412,16 +407,12 @@ export function PlayoffBracketLadder({
       <div className="flex items-center justify-between gap-2 pt-1 text-[11px] text-[var(--t-g500)]">
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-1 rounded-full bg-[var(--t-accent)] inline-block" />
-            내 팀 경로
-          </span>
+            <span className="w-2.5 h-1 rounded-full bg-[var(--t-accent)] inline-block" />{t('dashboard.PlayoffBracketLadder.18')}</span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-1 rounded-full bg-[var(--t-g500)] inline-block" />
-            진출
-          </span>
+            <span className="w-2.5 h-1 rounded-full bg-[var(--t-g500)] inline-block" />{t('dashboard.PlayoffBracketLadder.19')}</span>
         </div>
         {bracket.pendingConfFinalsGame7 && (
-          <span className="font-bold text-[var(--t-up)]">7차전 성사</span>
+          <span className="font-bold text-[var(--t-up)]">{t('dashboard.PlayoffBracketLadder.20')}</span>
         )}
       </div>
     </div>

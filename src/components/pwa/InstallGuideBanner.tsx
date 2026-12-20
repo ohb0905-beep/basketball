@@ -12,6 +12,7 @@ import {
   setDeferredInstallPrompt,
   subscribeInstallPrompt,
 } from '../../lib/pwa';
+import { t } from '../../i18n';
 
 function getClientKind(): InstallGuideKind {
   if (isInstallGuideDismissed()) return null;
@@ -65,44 +66,36 @@ export function InstallGuideBanner() {
         className="w-10 h-10 rounded-[10px] shrink-0"
       />
       <div className="flex-1 min-w-0 space-y-1.5">
-        <p className="text-[14px] font-bold text-[var(--t-g900)]">홈 화면에 앱으로 추가하기</p>
+        <p className="text-[14px] font-bold text-[var(--t-g900)]">{t('pwa.InstallGuideBanner.1')}</p>
         {kind === 'android-prompt' && (
           <>
-            <p className="text-[12.5px] text-[var(--t-g600)] leading-relaxed">
-              주소창 없이 전체 화면으로, 인터넷이 약해도 바로 열립니다.
-            </p>
+            <p className="text-[12.5px] text-[var(--t-g600)] leading-relaxed">{t('pwa.InstallGuideBanner.2')}</p>
             <button
               type="button"
               data-testid="install-guide-install-btn"
               onClick={install}
               className="min-h-[36px] px-3.5 rounded-xl bg-[var(--t-accent)] text-white text-[13px] font-bold inline-flex items-center gap-1.5 t-tap cursor-pointer"
             >
-              <Download className="w-4 h-4" aria-hidden />
-              앱으로 설치
-            </button>
+              <Download className="w-4 h-4" aria-hidden />{t('pwa.InstallGuideBanner.3')}</button>
           </>
         )}
         {kind === 'android-menu' && (
-          <p className="text-[12.5px] text-[var(--t-g600)] leading-relaxed">
-            브라우저 메뉴{' '}
-            <MoreVertical className="inline w-3.5 h-3.5 -mt-0.5" aria-label="메뉴" /> 에서{' '}
-            <b className="text-[var(--t-g800)]">홈 화면에 추가</b> 또는{' '}
-            <b className="text-[var(--t-g800)]">앱 설치</b>를 누르세요.
-          </p>
+          <p className="text-[12.5px] text-[var(--t-g600)] leading-relaxed">{t('pwa.InstallGuideBanner.4')}{' '}
+            <MoreVertical className="inline w-3.5 h-3.5 -mt-0.5" aria-label={t('pwa.InstallGuideBanner.8')} />{' '}{t('pwa.InstallGuideBanner.5')}{' '}
+            <b className="text-[var(--t-g800)]">{t('pwa.InstallGuideBanner.9')}</b>{' '}{t('pwa.InstallGuideBanner.6')}{' '}
+            <b className="text-[var(--t-g800)]">{t('pwa.InstallGuideBanner.10')}</b>{t('pwa.InstallGuideBanner.7')}</p>
         )}
         {kind === 'ios' && (
-          <p className="text-[12.5px] text-[var(--t-g600)] leading-relaxed">
-            브라우저의 공유 버튼{' '}
-            <Share className="inline w-3.5 h-3.5 -mt-0.5" aria-label="공유" /> 을 누른 뒤{' '}
-            <b className="text-[var(--t-g800)]">홈 화면에 추가</b>를 고르세요.
-          </p>
+          <p className="text-[12.5px] text-[var(--t-g600)] leading-relaxed">{t('pwa.InstallGuideBanner.11')}{' '}
+            <Share className="inline w-3.5 h-3.5 -mt-0.5" aria-label={t('pwa.InstallGuideBanner.14')} />{' '}{t('pwa.InstallGuideBanner.12')}{' '}
+            <b className="text-[var(--t-g800)]">{t('pwa.InstallGuideBanner.9')}</b>{t('pwa.InstallGuideBanner.13')}</p>
         )}
       </div>
       <button
         type="button"
         data-testid="install-guide-dismiss-btn"
         onClick={dismiss}
-        aria-label="안내 닫기"
+        aria-label={t('pwa.InstallGuideBanner.15')}
         className="w-8 h-8 -mr-1 -mt-1 rounded-lg inline-flex items-center justify-center text-[var(--t-g500)] hover:bg-[var(--t-g100)] cursor-pointer shrink-0"
       >
         <X className="w-4 h-4" />

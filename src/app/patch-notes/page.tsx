@@ -7,10 +7,11 @@ import {
   LATEST_PATCH_NOTE,
   PATCH_NOTES,
 } from '../../data/patchNotes';
+import { t } from '../../i18n';
 
 export const metadata: Metadata = {
-  title: `패치노트 · ${GAME_NAME}`,
-  description: `${GAME_NAME}(Road to MVP) 버전별 업데이트 안내`,
+  title: t('app.patch-notes.1', { GAME_NAME }),
+  description: t('app.patch-notes.2', { GAME_NAME }),
 };
 
 function formatDate(date: string): string {
@@ -20,9 +21,9 @@ function formatDate(date: string): string {
 export default function PatchNotesPage() {
   return (
     <LegalDocumentLayout
-      title="패치노트"
+      title={t('app.patch-notes.3')}
       updatedAt={formatDate(LATEST_PATCH_NOTE.date)}
-      updatedAtLabel="최근 업데이트"
+      updatedAtLabel={t('app.patch-notes.4')}
       currentPath="/patch-notes"
     >
       <MarkPatchNotesSeen />
@@ -53,7 +54,7 @@ export default function PatchNotesPage() {
 
           {note.balance && note.balance.length > 0 && (
             <div className="space-y-1.5">
-              <h3 className="text-[14px] font-bold text-[var(--t-g900)]">밸런스</h3>
+              <h3 className="text-[14px] font-bold text-[var(--t-g900)]">{t('app.patch-notes.5')}</h3>
               <ul className="space-y-1">
                 {note.balance.map((change) => (
                   <li key={`${change.target}-${change.detail}`}>
@@ -70,7 +71,7 @@ export default function PatchNotesPage() {
 
           {note.fixes && note.fixes.length > 0 && (
             <div className="space-y-1.5">
-              <h3 className="text-[14px] font-bold text-[var(--t-g900)]">버그 수정</h3>
+              <h3 className="text-[14px] font-bold text-[var(--t-g900)]">{t('app.patch-notes.6')}</h3>
               <ul className="list-disc pl-5 space-y-1">
                 {note.fixes.map((fix) => (
                   <li key={fix}>{fix}</li>
@@ -81,7 +82,7 @@ export default function PatchNotesPage() {
 
           {note.saveImpact && (
             <p className="rounded-[12px] bg-[var(--t-accent-soft)] px-3 py-2 text-[13px] text-[var(--t-accent-ink)]">
-              <strong>기존 세이브 안내</strong> {note.saveImpact}
+              <strong>{t('app.patch-notes.7')}</strong> {note.saveImpact}
             </p>
           )}
         </section>

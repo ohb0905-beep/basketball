@@ -23,14 +23,15 @@ import { useCareerStore } from '../../store/useCareerStore';
 import { BiomechanicalProfile, NationalityCode, Position } from '../../types/game';
 import { SelectionCheckCircle } from '../common/Modal';
 import { TeamEmblem } from '../common/TeamEmblem';
+import { t } from '../../i18n';
 
 const POSITIONS: Position[] = ['PG', 'SG', 'SF', 'PF', 'C'];
 
 /** 1.2.0: 입학할 고교의 나라 */
 type SchoolCountry = 'KR' | 'US';
 const SCHOOL_COUNTRY_TABS: { id: SchoolCountry; label: string; flag: string }[] = [
-  { id: 'KR', label: '한국 고교', flag: '🇰🇷' },
-  { id: 'US', label: '미국 고교', flag: '🇺🇸' },
+  { id: 'KR', label: t('create.PlayerCreator.1'), flag: '🇰🇷' },
+  { id: 'US', label: t('create.PlayerCreator.2'), flag: '🇺🇸' },
 ];
 
 function getSchoolsByCountry(country: SchoolCountry) {
@@ -43,34 +44,34 @@ export function getScoutingBalanceBadges(bio: BiomechanicalProfile): {
   agilityBadge: string;
 } {
   let overallBadge = {
-    text: '포지션 최적 밸런스',
+    text: t('create.PlayerCreator.3'),
     toneClass: 'text-[var(--t-ok)]',
   };
   if (bio.positionalPhysicsStrain >= 0.42) {
     overallBadge = {
-      text: '신체 부하 높음 · 체력 소모 증가',
+      text: t('create.PlayerCreator.4'),
       toneClass: 'text-[var(--t-up)]',
     };
   } else if (bio.positionalPhysicsStrain >= 0.2) {
     overallBadge = {
-      text: '특수 체격 · 장단점 뚜렷',
+      text: t('create.PlayerCreator.5'),
       toneClass: 'text-[var(--t-gold)]',
     };
   }
 
   const reachBadge =
     bio.reachLeverage >= 1.1
-      ? '높은 타점 · 림 장악 우위'
+      ? t('create.PlayerCreator.6')
       : bio.reachLeverage >= 0.85
-      ? '안정적 타점 · 리바운드 균형'
-      : '낮은 타점 · 외곽 돌파 유리';
+      ? t('create.PlayerCreator.7')
+      : t('create.PlayerCreator.8');
 
   const agilityBadge =
     bio.centerOfGravityAgility >= 1.05
-      ? '최상급 민첩성 · 안정적 핸들링'
+      ? t('create.PlayerCreator.9')
       : bio.centerOfGravityAgility >= 0.85
-      ? '준수한 기동력 · 방향 전환'
-      : '높은 무게중심 · 드리블 주의';
+      ? t('create.PlayerCreator.10')
+      : t('create.PlayerCreator.11');
 
   return { overallBadge, reachBadge, agilityBadge };
 }
@@ -144,7 +145,7 @@ export function PlayerCreator() {
     if (step === 1) {
       const trimmed = name.trim();
       if (!trimmed) {
-        setErrorMsg('선수 이름을 입력해 주세요.');
+        setErrorMsg(t('create.PlayerCreator.12'));
         return;
       }
       setErrorMsg(null);
@@ -160,7 +161,7 @@ export function PlayerCreator() {
     const trimmed = name.trim();
     if (!trimmed) {
       setStep(1);
-      setErrorMsg('선수 이름을 입력해 주세요.');
+      setErrorMsg(t('create.PlayerCreator.12'));
       return;
     }
 
@@ -188,10 +189,10 @@ export function PlayerCreator() {
           className="min-h-[44px] -ml-2 px-2.5 inline-flex items-center gap-1 text-[14px] font-semibold text-[var(--t-g600)] hover:text-[var(--t-g900)] cursor-pointer t-tap"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>{step === 1 ? '홈' : '이전'}</span>
+          <span>{step === 1 ? t('create.PlayerCreator.13') : t('create.PlayerCreator.14')}</span>
         </button>
 
-        <div className="flex items-center gap-1.5" aria-label={`3단계 중 ${step}단계`}>
+        <div className="flex items-center gap-1.5" aria-label={t('create.PlayerCreator.15', { step })}>
           {[1, 2, 3].map((n) => (
             <span
               key={n}
@@ -215,12 +216,8 @@ export function PlayerCreator() {
       {step === 1 && (
         <section className="t-card space-y-6">
           <div className="space-y-1">
-            <h1 className="text-[24px] font-bold tracking-[-0.03em] text-[var(--t-g900)] leading-snug text-balance">
-              선수 프로필 입력
-            </h1>
-            <p className="text-[14px] text-[var(--t-g600)]">
-              고교 신입생으로 커리어를 시작합니다(한국 고교 만 16세 3년제, 미국 고교 만 15세 4년제). 국적은 자유롭게 고를 수 있습니다.
-            </p>
+            <h1 className="text-[24px] font-bold tracking-[-0.03em] text-[var(--t-g900)] leading-snug text-balance">{t('create.PlayerCreator.16')}</h1>
+            <p className="text-[14px] text-[var(--t-g600)]">{t('create.PlayerCreator.17')}</p>
           </div>
 
           <div className="space-y-4">
@@ -228,9 +225,7 @@ export function PlayerCreator() {
               <label
                 htmlFor="player-name-input"
                 className="block text-[13px] font-semibold text-[var(--t-g600)]"
-              >
-                이름
-              </label>
+              >{t('create.PlayerCreator.18')}</label>
               <input
                 id="player-name-input"
                 type="text"
@@ -247,7 +242,7 @@ export function PlayerCreator() {
                     handleNextOrSubmit();
                   }
                 }}
-                placeholder="예: 강백호"
+                placeholder={t('create.PlayerCreator.19')}
                 className="w-full h-[54px] px-4 rounded-2xl bg-[var(--t-g100)] text-[17px] font-bold text-[var(--t-g900)] placeholder:text-[var(--t-g400)] focus:outline-none focus:ring-2 focus:ring-[var(--t-accent)]"
               />
               {errorMsg && (
@@ -261,8 +256,7 @@ export function PlayerCreator() {
               <label
                 htmlFor="jersey-number-input"
                 className="block text-[13px] font-semibold text-[var(--t-g600)]"
-              >
-                등번호 <span className="text-[var(--t-g400)] font-normal">(비워두면 자동 배정)</span>
+              >{t('create.PlayerCreator.20')}{' '}<span className="text-[var(--t-g400)] font-normal">{t('create.PlayerCreator.21')}</span>
               </label>
               <input
                 id="jersey-number-input"
@@ -283,9 +277,7 @@ export function PlayerCreator() {
               <label
                 htmlFor="nationality-select"
                 className="block text-[13px] font-semibold text-[var(--t-g600)]"
-              >
-                국적
-              </label>
+              >{t('create.PlayerCreator.22')}</label>
               <select
                 id="nationality-select"
                 data-testid="nationality-select"
@@ -313,8 +305,8 @@ export function PlayerCreator() {
                 className="text-[12px] text-[var(--t-g500)] leading-relaxed"
               >
                 {isKorean
-                  ? '병역(상무), 국가대표 소집, KBL 드래프트가 모두 적용됩니다.'
-                  : `${nationalityInfo.name} 국적은 미국 고교에서 시작합니다. 병역과 국가대표 소집이 없고, KBL은 드래프트 없이 외국인 선수 계약으로만 입단할 수 있습니다.`}
+                  ? t('create.PlayerCreator.23')
+                  : t('create.PlayerCreator.24', { name: nationalityInfo.name })}
               </p>
             </div>
           </div>
@@ -326,12 +318,9 @@ export function PlayerCreator() {
         <div className="space-y-3">
           <section className="t-card space-y-5">
             <div className="space-y-1">
-              <h1 className="text-[22px] font-bold tracking-[-0.03em] text-[var(--t-g900)] text-balance">
-                포지션 · 신장 설정
-              </h1>
+              <h1 className="text-[22px] font-bold tracking-[-0.03em] text-[var(--t-g900)] text-balance">{t('create.PlayerCreator.25')}</h1>
               <p className="text-[13px] text-[var(--t-g600)]">
-                {currentArch.title} · 권장 {heightRange.optimalMin}~{heightRange.optimalMax}cm
-              </p>
+                {t('create.PlayerCreator.26', { title: currentArch.title, optimalMin: heightRange.optimalMin, optimalMax: heightRange.optimalMax })}</p>
             </div>
 
             {/* 5포지션 세그먼트 */}
@@ -364,9 +353,7 @@ export function PlayerCreator() {
                 <label
                   htmlFor="height-slider"
                   className="text-[14px] font-semibold text-[var(--t-g600)]"
-                >
-                  신장
-                </label>
+                >{t('create.PlayerCreator.27')}</label>
                 <div className="text-right tabular-nums">
                   <span className="text-[26px] font-bold text-[var(--t-g900)]">
                     {heightCm}
@@ -398,11 +385,11 @@ export function PlayerCreator() {
 
               <div className="pt-3 border-t border-[var(--t-g100)] divide-y divide-[var(--t-g100)] text-[13px]">
                 <div className="py-2 flex items-center justify-between gap-2">
-                  <span className="text-[var(--t-g500)]">타점 · 보드</span>
+                  <span className="text-[var(--t-g500)]">{t('create.PlayerCreator.28')}</span>
                   <span className="font-semibold text-[var(--t-g800)]">{reachBadge}</span>
                 </div>
                 <div className="py-2 flex items-center justify-between gap-2">
-                  <span className="text-[var(--t-g500)]">기동 · 핸들링</span>
+                  <span className="text-[var(--t-g500)]">{t('create.PlayerCreator.29')}</span>
                   <span className="font-semibold text-[var(--t-g800)]">{agilityBadge}</span>
                 </div>
               </div>
@@ -412,9 +399,7 @@ export function PlayerCreator() {
           {/* 예상 초기 능력치 슬림 바 */}
           <section className="t-card space-y-4">
             <div className="flex items-baseline justify-between">
-              <span className="text-[15px] font-bold text-[var(--t-g900)]">
-                예상 초기 능력치
-              </span>
+              <span className="text-[15px] font-bold text-[var(--t-g900)]">{t('create.PlayerCreator.30')}</span>
               <span
                 data-testid="expected-ovr-range"
                 className="text-[17px] font-bold text-[var(--t-accent)] tabular-nums"
@@ -426,12 +411,12 @@ export function PlayerCreator() {
             <div className="space-y-2.5">
               {(
                 [
-                  { key: 'ins', label: '골밑', val: baselineStats.ins },
-                  { key: 'out', label: '외곽', val: baselineStats.out },
-                  { key: 'ply', label: '패스', val: baselineStats.ply },
-                  { key: 'def', label: '수비', val: baselineStats.def },
-                  { key: 'reb', label: '리바운드', val: baselineStats.reb },
-                  { key: 'phy', label: '피지컬', val: baselineStats.phy },
+                  { key: 'ins', label: t('create.PlayerCreator.31'), val: baselineStats.ins },
+                  { key: 'out', label: t('create.PlayerCreator.32'), val: baselineStats.out },
+                  { key: 'ply', label: t('create.PlayerCreator.33'), val: baselineStats.ply },
+                  { key: 'def', label: t('create.PlayerCreator.34'), val: baselineStats.def },
+                  { key: 'reb', label: t('create.PlayerCreator.35'), val: baselineStats.reb },
+                  { key: 'phy', label: t('create.PlayerCreator.36'), val: baselineStats.phy },
                 ] as const
               ).map((item) => {
                 const elasticity = elasticityMap[item.key] ?? 1;
@@ -469,9 +454,7 @@ export function PlayerCreator() {
       {step === 3 && (
         <section className="t-card space-y-4">
           <div className="space-y-1">
-            <h1 className="text-[22px] font-bold tracking-[-0.03em] text-[var(--t-g900)] text-balance">
-              입학 고교 선택
-            </h1>
+            <h1 className="text-[22px] font-bold tracking-[-0.03em] text-[var(--t-g900)] text-balance">{t('create.PlayerCreator.37')}</h1>
             <p className="text-[13px] text-[var(--t-g600)] tabular-nums">
               {jerseyNumber ? `#${jerseyNumber} ` : ''}
               {name} · {nationalityInfo.flag} {nationalityInfo.name} · {primaryPos} · {heightCm}cm
@@ -480,7 +463,7 @@ export function PlayerCreator() {
 
           <div
             role="tablist"
-            aria-label="고교 나라 선택"
+            aria-label={t('create.PlayerCreator.38')}
             className="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-[var(--t-g100)]"
           >
             {SCHOOL_COUNTRY_TABS.map((tab) => {
@@ -510,12 +493,10 @@ export function PlayerCreator() {
           </div>
 
           <p className="text-[12px] text-[var(--t-g500)] leading-relaxed">
-            {!isKorean && '한국 고교는 대한민국 국적만 입학할 수 있습니다. '}
+            {!isKorean && t('create.PlayerCreator.39')}
             {schoolCountry === 'US'
-              ? `만 15세 9학년으로 입학해 4년을 다닙니다. 팀 수준이 한국 고교보다 훨씬 높아 신입생 때는 출전 기회를 얻기 어렵지만, 졸업 후 NBA로 가는 길은 훨씬 넓습니다. 졸업하면 NCAA 장학금 제안을 받을 수 있습니다.${
-                  isKorean ? ' 한국 대학(U-리그)과 KBL 얼리 드래프트도 선택할 수 있습니다.' : ''
-                }`
-              : '만 16세로 입학해 3년을 다닙니다. 미국 고교보다 일찍 주전이 될 수 있지만, NBA까지 가는 길은 더 험난합니다. 졸업하면 한국 대학(U-리그)으로 진학하거나, 실력이 뛰어나면 NCAA와 프로 직행 제안을 받을 수 있습니다. KBL 얼리 드래프트에도 도전할 수 있습니다.'}
+              ? t('create.PlayerCreator.usHsIntro', { note: isKorean ? t('create.PlayerCreator.40') : '' })
+              : t('create.PlayerCreator.41')}
           </p>
 
           <div className="relative">
@@ -524,7 +505,7 @@ export function PlayerCreator() {
               type="text"
               value={schoolQuery}
               onChange={(e) => setSchoolQuery(e.target.value)}
-              placeholder="학교명 또는 지역 검색"
+              placeholder={t('create.PlayerCreator.42')}
               className="w-full h-[44px] pl-10 pr-4 rounded-xl bg-[var(--t-g100)] text-[14px] text-[var(--t-g900)] placeholder:text-[var(--t-g400)] focus:outline-none focus:ring-2 focus:ring-[var(--t-accent)]"
             />
           </div>
@@ -547,7 +528,7 @@ export function PlayerCreator() {
                       {team.name}
                     </span>
                     <span className="block text-[12px] text-[var(--t-g500)] tabular-nums">
-                      {team.city} · 전력 {team.rating}
+                      {t('create.PlayerCreator.43', { city: team.city, rating: team.rating })}
                     </span>
                   </div>
                   <SelectionCheckCircle selected={selected} />
@@ -573,8 +554,8 @@ export function PlayerCreator() {
             className="t-cta"
           >
             {step < 3
-              ? '다음'
-              : `${selectedSchool.shortName} 입학하기`}
+              ? t('create.PlayerCreator.44')
+              : t('create.PlayerCreator.45', { shortName: selectedSchool.shortName })}
           </button>
         </div>
       </div>

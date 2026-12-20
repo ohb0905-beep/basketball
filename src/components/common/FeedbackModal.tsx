@@ -14,6 +14,7 @@ import {
 } from '../../lib/feedback';
 import { useCareerStore } from '../../store/useCareerStore';
 import { Modal } from './Modal';
+import { t } from '../../i18n';
 
 export interface FeedbackModalProps {
   open: boolean;
@@ -67,26 +68,26 @@ export function FeedbackModal({
     const trimmedContent = content.trim();
 
     if (!type) {
-      setErrorMessage('제보 유형을 선택해 주세요.');
+      setErrorMessage(t('common.FeedbackModal.1'));
       return;
     }
     if (!trimmedTitle) {
-      setErrorMessage('제목을 입력해 주세요.');
+      setErrorMessage(t('common.FeedbackModal.2'));
       return;
     }
     if (trimmedTitle.length > FEEDBACK_TITLE_MAX) {
       setErrorMessage(
-        `제목은 최대 ${FEEDBACK_TITLE_MAX}자까지 입력할 수 있습니다.`
+        t('common.FeedbackModal.3', { FEEDBACK_TITLE_MAX })
       );
       return;
     }
     if (!trimmedContent) {
-      setErrorMessage('상세 내용을 입력해 주세요.');
+      setErrorMessage(t('common.FeedbackModal.4'));
       return;
     }
     if (trimmedContent.length > FEEDBACK_CONTENT_MAX) {
       setErrorMessage(
-        `상세 내용은 최대 ${FEEDBACK_CONTENT_MAX.toLocaleString()}자까지 입력할 수 있습니다.`
+        t('common.FeedbackModal.5', { FEEDBACK_CONTENT_MAX: FEEDBACK_CONTENT_MAX.toLocaleString() })
       );
       return;
     }
@@ -125,21 +126,21 @@ export function FeedbackModal({
       if (!res.ok || !data?.ok) {
         setErrorMessage(
           data?.error ||
-            '피드백을 전송하지 못했습니다. 잠시 후 다시 시도해 주세요.'
+            t('common.FeedbackModal.6')
         );
         return;
       }
 
       showToast(
-        '피드백이 접수되었습니다',
-        '보내주신 소중한 제보와 의견을 빠르게 확인하겠습니다.',
+        t('common.FeedbackModal.7'),
+        t('common.FeedbackModal.8'),
         'emerald'
       );
       resetForm();
       onClose();
     } catch {
       setErrorMessage(
-        '네트워크 연결이 원활하지 않아 전송에 실패했습니다. 작성하신 내용은 그대로 유지되니 잠시 후 다시 시도해 주세요.'
+        t('common.FeedbackModal.9')
       );
     } finally {
       setSubmitting(false);
@@ -149,8 +150,8 @@ export function FeedbackModal({
   return (
     <Modal
       open={open}
-      title="버그 제보 · 피드백"
-      subtitle="익명으로 접수되며 개인정보는 요구하지 않습니다"
+      title={t('common.FeedbackModal.10')}
+      subtitle={t('common.FeedbackModal.11')}
       onClose={submitting ? undefined : onClose}
       testId="feedback-modal"
     >
@@ -158,8 +159,7 @@ export function FeedbackModal({
         {/* 1. 제보 유형 선택 */}
         <div className="space-y-2">
           <div className="flex items-baseline justify-between gap-2">
-            <label className="text-[13px] font-bold text-[var(--t-g800)]">
-              제보 유형 <span className="text-[var(--t-accent)]">*</span>
+            <label className="text-[13px] font-bold text-[var(--t-g800)]">{t('common.FeedbackModal.12')}{' '}<span className="text-[var(--t-accent)]">*</span>
             </label>
             {type && (
               <span className="text-[12px] font-medium text-[var(--t-accent-ink)]">
@@ -170,7 +170,7 @@ export function FeedbackModal({
 
           <div
             role="radiogroup"
-            aria-label="제보 유형 선택"
+            aria-label={t('common.FeedbackModal.13')}
             className="grid grid-cols-1 sm:grid-cols-2 gap-1.5"
           >
             {FEEDBACK_TYPE_OPTIONS.map((option) => {
@@ -208,8 +208,7 @@ export function FeedbackModal({
             <label
               htmlFor="feedback-title-input"
               className="text-[13px] font-bold text-[var(--t-g800)]"
-            >
-              제목 <span className="text-[var(--t-accent)]">*</span>
+            >{t('common.FeedbackModal.14')}{' '}<span className="text-[var(--t-accent)]">*</span>
             </label>
             <span
               data-testid="feedback-title-count"
@@ -229,7 +228,7 @@ export function FeedbackModal({
               setTitle(e.target.value);
               if (errorMessage) setErrorMessage(null);
             }}
-            placeholder="어떤 문제나 의견인지 한 줄로 간단히 적어주세요"
+            placeholder={t('common.FeedbackModal.15')}
             className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[var(--t-g100)] text-[14px] text-[var(--t-g900)] placeholder:text-[var(--t-g400)] focus:outline-none focus:ring-2 focus:ring-[var(--t-accent)] disabled:opacity-60"
           />
         </div>
@@ -240,8 +239,7 @@ export function FeedbackModal({
             <label
               htmlFor="feedback-content-input"
               className="text-[13px] font-bold text-[var(--t-g800)]"
-            >
-              상세 내용 <span className="text-[var(--t-accent)]">*</span>
+            >{t('common.FeedbackModal.16')}{' '}<span className="text-[var(--t-accent)]">*</span>
             </label>
             <span
               data-testid="feedback-content-count"
@@ -262,7 +260,7 @@ export function FeedbackModal({
               setContent(e.target.value);
               if (errorMessage) setErrorMessage(null);
             }}
-            placeholder="문제가 발생한 상황·재현 순서나 밸런스·기능 개선 의견을 구체적으로 작성해 주세요."
+            placeholder={t('common.FeedbackModal.17')}
             className="w-full px-3.5 py-3 rounded-xl bg-[var(--t-g100)] text-[14px] text-[var(--t-g900)] placeholder:text-[var(--t-g400)] leading-relaxed resize-y min-h-[120px] focus:outline-none focus:ring-2 focus:ring-[var(--t-accent)] disabled:opacity-60"
           />
         </div>
@@ -276,9 +274,7 @@ export function FeedbackModal({
             onClick={() => setShowContextPreview((prev) => !prev)}
             className="w-full min-h-[44px] px-1 flex items-center justify-between gap-2 text-left cursor-pointer t-tap"
           >
-            <span className="text-[13px] font-semibold text-[var(--t-g700)]">
-              함께 전송되는 게임 요약 정보 확인
-            </span>
+            <span className="text-[13px] font-semibold text-[var(--t-g700)]">{t('common.FeedbackModal.18')}</span>
             {showContextPreview ? (
               <ChevronUp className="w-4 h-4 text-[var(--t-g500)] shrink-0" />
             ) : (
@@ -293,10 +289,10 @@ export function FeedbackModal({
             >
               <div className="divide-y divide-[var(--t-g200)]">
                 <div className="py-1.5 first:pt-0 flex items-baseline justify-between gap-3">
-                  <span className="text-[var(--t-g500)] shrink-0">작성 요약</span>
+                  <span className="text-[var(--t-g500)] shrink-0">{t('common.FeedbackModal.19')}</span>
                   <span className="font-semibold text-[var(--t-g900)] text-right truncate">
-                    {type ? FEEDBACK_TYPE_LABELS[type] : '유형 미선택'} ·{' '}
-                    {title.trim() || '제목 미입력'}
+                    {type ? FEEDBACK_TYPE_LABELS[type] : t('common.FeedbackModal.20')} ·{' '}
+                    {title.trim() || t('common.FeedbackModal.21')}
                   </span>
                 </div>
                 {contextRows.map((row) => (
@@ -313,10 +309,7 @@ export function FeedbackModal({
                   </div>
                 ))}
               </div>
-              <p className="text-[11px] text-[var(--t-g500)] leading-relaxed pt-1 border-t border-[var(--t-g200)]">
-                디버깅을 위한 최소한의 진행 요약과 화면 환경만 자동 첨부됩니다.
-                이메일·비밀번호·전체 세이브 파일 등 개인정보는 수집하지 않습니다.
-              </p>
+              <p className="text-[11px] text-[var(--t-g500)] leading-relaxed pt-1 border-t border-[var(--t-g200)]">{t('common.FeedbackModal.22')}</p>
             </div>
           )}
         </div>
@@ -339,9 +332,7 @@ export function FeedbackModal({
             disabled={submitting}
             onClick={onClose}
             className="min-h-[48px] px-4 rounded-2xl bg-[var(--t-g100)] text-[var(--t-g700)] font-bold text-[14px] whitespace-nowrap cursor-pointer t-tap disabled:opacity-50"
-          >
-            닫기
-          </button>
+          >{t('common.FeedbackModal.23')}</button>
           <button
             type="submit"
             disabled={submitting}
@@ -351,10 +342,10 @@ export function FeedbackModal({
             {submitting ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
-                <span>제출 중...</span>
+                <span>{t('common.FeedbackModal.24')}</span>
               </>
             ) : (
-              <span>피드백 보내기</span>
+              <span>{t('common.FeedbackModal.25')}</span>
             )}
           </button>
         </div>

@@ -6,6 +6,7 @@ import { LEAGUE_CONFIG } from '../../data/leagues';
 import { useCareerStore } from '../../store/useCareerStore';
 import { BestFiveCourt } from './BestFiveCourt';
 import { InstallGuideBanner } from '../pwa/InstallGuideBanner';
+import { t } from '../../i18n';
 
 interface HeroSectionProps {
   onRequestResetModal?: () => void;
@@ -24,12 +25,9 @@ export function HeroSection({ onRequestResetModal }: HeroSectionProps = {}) {
       {/* 메인 히어로 카드 */}
       <section className="t-card space-y-6">
         <div className="space-y-2">
-          <h1 className="text-[28px] sm:text-[32px] font-bold tracking-[-0.03em] text-[var(--t-g900)] leading-[1.24] text-balance">
-            로드 투 <span className="text-[var(--t-accent)]">MVP</span>
+          <h1 className="text-[28px] sm:text-[32px] font-bold tracking-[-0.03em] text-[var(--t-g900)] leading-[1.24] text-balance">{t('home.HeroSection.1')}{' '}<span className="text-[var(--t-accent)]">MVP</span>
           </h1>
-          <p className="text-[14px] text-[var(--t-g600)] leading-relaxed">
-            고교 신입생으로 시작해 드래프트와 파이널 우승, 영구결번에 도전하는 농구 커리어 시뮬레이션
-          </p>
+          <p className="text-[14px] text-[var(--t-g600)] leading-relaxed">{t('home.HeroSection.2')}</p>
         </div>
 
         <div className="space-y-2.5">
@@ -47,9 +45,7 @@ export function HeroSection({ onRequestResetModal }: HeroSectionProps = {}) {
               }
             }}
             className="t-cta"
-          >
-            새 선수 만들기
-          </button>
+          >{t('home.HeroSection.3')}</button>
 
           {career && (
             <button
@@ -61,8 +57,7 @@ export function HeroSection({ onRequestResetModal }: HeroSectionProps = {}) {
             >
               <div className="min-w-0">
                 <span className="block text-[14px] font-bold text-[var(--t-g900)] truncate">
-                  {career.name} 이어하기
-                </span>
+                  {t('home.HeroSection.4', { name: career.name })}</span>
                 <span className="block text-[12px] text-[var(--t-g600)] tabular-nums truncate">
                   {LEAGUE_CONFIG[career.league].shortName} · {career.team.shortName} · OVR {career.ovr}
                 </span>
