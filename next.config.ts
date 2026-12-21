@@ -39,11 +39,13 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  // 서비스 소개·이용 가이드는 홈페이지(home.roadtomvp.com)에 있습니다. 이 주소로 들어와도 그곳으로 보냅니다.
+  // 서비스 소개·이용 가이드·공략 페이지는 홈페이지(home.roadtomvp.com)에 있습니다. 이 주소로 들어와도 그곳으로 보냅니다.
   async redirects() {
     return [
       { source: '/about', destination: 'https://home.roadtomvp.com/about', permanent: true },
       { source: '/guide', destination: 'https://home.roadtomvp.com/guide', permanent: true },
+      { source: '/mvp-guide', destination: 'https://home.roadtomvp.com/mvp-guide', permanent: true },
+      { source: '/manager-guide', destination: 'https://home.roadtomvp.com/manager-guide', permanent: true },
     ];
   },
   transpilePackages: ['motion'],
