@@ -118,6 +118,35 @@ export function getScheduleAdjustedTeamMeanRating(
   return Number((ownMean * w + otherMean * (1 - w)).toFixed(2));
 }
 
+/** 플레이어 소속팀의 정규시즌 기대 승률 오프셋 (팀 전력 - 일정 보정 상대 평균, 방향성 포함). 플레이오프 캐리 보정과 공용 */
+export function getPlayerTeamBaseOffset(
+  career: Pick<CareerState, 'league' | 'team' | 'teamRatingsMap'>
+): number {
+  const effectiveOpponentMean = getScheduleAdjustedTeamMeanRating(
+    career.league,
+    career.teamRatingsMap,
+    career.team.conference
+  );
+  const dynamicTeamRating =
+    career.teamRatingsMap?.[career.team.id] ?? career.team.rating;
+  const directionMod =
+    career.team.direction === 'CONTENDER'
+      ? REGULAR_SEASON_WIN_CONFIG.contenderDirectionMod
+      : career.team.direction === 'REBUILDING'
+      ? REGULAR_SEASON_WIN_CONFIG.rebuildingDirectionMod
+      : 0;
+  return (
+    (dynamicTeamRating - effectiveOpponentMean) *
+      REGULAR_SEASON_WIN_CONFIG.teamRatingSlope +
+    directionMod
+  );
+}
+
+/** 약팀일수록 에이스 캐리 여지가 크고, 우승권 강팀일수록 수확체감 */
+export function getPlayerCarryScale(teamBaseOffset: number): number {
+  return clampNum(1.0 - teamBaseOffset * 2.1, 0.52, 1.32);
+}
+
 const AWARD_LEAGUE_PRIORITY: LeagueId[] = [
   'NBA',
   'EUROLEAGUE',
@@ -2036,23 +2065,7 @@ export function simulateSeason(
   // - 플레이어·AI 모두 동일한 directionMod(±2.5%p) 및 컨퍼런스 일정 보정 상대 평균 사용
   // - 선수 기여도는 구단 평균이 아닌 리그별 표준 주전 기준선(playerBaselineOvr) 대비 산출해 고교·대학·KBL 에이스 캐리 복원
   // - 팀 전력 연동 수확체감 곡선으로 약팀 리빌딩 캐리 상향(최대 +20%p) & 강팀 슈퍼팀 70승 과잉 독주 완화
-  const effectiveOpponentMean = getScheduleAdjustedTeamMeanRating(
-    career.league,
-    career.teamRatingsMap,
-    career.team.conference
-  );
-  const dynamicTeamRating =
-    career.teamRatingsMap?.[career.team.id] ?? career.team.rating;
-  const directionMod =
-    career.team.direction === 'CONTENDER'
-      ? REGULAR_SEASON_WIN_CONFIG.contenderDirectionMod
-      : career.team.direction === 'REBUILDING'
-      ? REGULAR_SEASON_WIN_CONFIG.rebuildingDirectionMod
-      : 0;
-  const teamBaseOffset =
-    (dynamicTeamRating - effectiveOpponentMean) *
-      REGULAR_SEASON_WIN_CONFIG.teamRatingSlope +
-    directionMod;
+  const teamBaseOffset = getPlayerTeamBaseOffset(career);
 
   const baselinePlayerOvr = LEAGUE_BALANCE_META[career.league].playerBaselineOvr;
   const rawPlayerMargin =
@@ -2061,7 +2074,7 @@ export function simulateSeason(
     REGULAR_SEASON_WIN_CONFIG.playerMarginSlope;
 
   // 약팀(teamBaseOffset < 0)일수록 에이스 캐리 여지가 커지고, 우승권 강팀(teamBaseOffset > 0)일수록 수확체감 적용
-  const carryScale = clampNum(1.0 - teamBaseOffset * 2.1, 0.52, 1.32);
+  const carryScale = getPlayerCarryScale(teamBaseOffset);
   const maxPositiveBoost = clampNum(0.145 - teamBaseOffset * 0.30, 0.09, 0.20);
   const effectivePlayerBoost =
     rawPlayerMargin >= 0

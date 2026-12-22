@@ -214,6 +214,7 @@ export const PLAYOFF_SERIES_CONFIG = {
   bioStrainWeight: 4.2,
   minMpgWeight: 0.15,
   maxMpgWeight: 1.1,
+  carryParityWeight: 1.0, // PO 선수 기여를 정규시즌 캐리와 같은 레이팅 무게로 맞추는 정도 (1 = 완전히 같게)
 };
 
 /**

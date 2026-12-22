@@ -444,7 +444,18 @@ export function createSeasonActions(
       set({
         recordBook: checked.nextBook,
         career: checked.nextCareer,
-        ...(recToast ? { toast: recToast } : {}),
+        ...(recToast
+          ? { toast: recToast }
+          : updatedBracket.pendingEarlyRoundLiveGame
+          ? {
+              toast: {
+                id: `TOAST_${Date.now()}`,
+                title: '탈락 위기 · 직접 뛸 차례',
+                description: '지면 탈락하는 경기입니다. 실시간 중계에 입장해 직접 막아 내세요.',
+                tone: 'orange' as const,
+              },
+            }
+          : {}),
       });
     },
 
@@ -488,6 +499,8 @@ export function createSeasonActions(
         id: `TOAST_${Date.now()}`,
         title: updatedBracket.playerReachedFinals
           ? '파이널 진출 확정'
+          : updatedBracket.pendingEarlyRoundLiveGame
+          ? '탈락 위기 · 직접 뛸 차례'
           : updatedBracket.pendingConfFinalsGame7
           ? '컨퍼런스 파이널 3승 3패 · 7차전 성사'
           : updatedBracket.playerEliminated
@@ -495,13 +508,17 @@ export function createSeasonActions(
           : '플레이오프 라운드 진행 완료',
         description: updatedBracket.playerReachedFinals
           ? '파이널 대진표에서 시리즈를 시작해 우승에 도전하세요.'
+          : updatedBracket.pendingEarlyRoundLiveGame
+          ? '지면 탈락하는 경기입니다. 실시간 중계에 입장해 직접 막아 내세요.'
           : updatedBracket.pendingConfFinalsGame7
           ? '컨퍼런스 파이널 7차전 실시간 중계에 입장하세요.'
           : champTeam
           ? `남은 라운드 자동 진행 완료 · 최종 우승 ${champTeam.shortName}`
           : '대진표에서 시리즈 결과를 확인하세요.',
         tone:
-          updatedBracket.playerReachedFinals || updatedBracket.pendingConfFinalsGame7
+          updatedBracket.playerReachedFinals ||
+          updatedBracket.pendingConfFinalsGame7 ||
+          updatedBracket.pendingEarlyRoundLiveGame
             ? 'orange'
             : 'slate',
       };
@@ -733,6 +750,22 @@ export function createSeasonActions(
           : playerSeries.higherSeed.team
         : career.team;
 
+      // 초반 라운드 탈락 위기 경기 라이브
+      if (bracket.pendingEarlyRoundLiveGame && playerSeries) {
+        set({
+          career: {
+            ...career,
+            liveGame: createLiveFinalGame(career, oppTeam, 'PLAYOFF_ELIMINATION', {
+              finalsContext:
+                getDecisiveGameContext(playerSeries, career.team.id) ?? undefined,
+              roundLabel: playerSeries.roundLabel,
+            }),
+            seasonPhase: 'LIVE_FINAL_BROADCAST',
+          },
+        });
+        return;
+      }
+
       // 컨퍼런스 파이널 7차전은 실제로 3승 3패(pendingConfFinalsGame7)에 도달했을 때만 진입!
       const isConfFinalsGame7 =
         Boolean(bracket.pendingConfFinalsGame7) && !bracket.playerReachedFinals;
@@ -891,6 +924,38 @@ export function createSeasonActions(
             ? dequeueNextPendingEvent(baseReturned)
             : baseReturned;
         set({ career: nextReturned });
+        return;
+      }
+
+      // 1-b) 초반 라운드 탈락 위기 경기 종료 -> 대진표로 복귀 (탈락 시 남은 대진은 이미 완결됨)
+      if (finishedType === 'PLAYOFF_ELIMINATION' && career.playoffBracket) {
+        const b = career.playoffBracket;
+        const playerSeries = b.rounds[b.currentRound - 1]?.find((s) => s.involvesPlayer);
+        const next =
+          b.pendingEarlyRoundLiveGame && playerSeries
+            ? getDecisiveGameContext(playerSeries, career.team.id)
+            : null;
+        set({
+          career: {
+            ...career,
+            liveGame: null,
+            seasonPhase: 'POSTSEASON_BRACKET',
+          },
+          toast: {
+            id: `TOAST_${Date.now()}`,
+            title: b.playerEliminated
+              ? `포스트시즌 종료 · ${b.playoffResultLabel}`
+              : next
+              ? '시리즈 계속 · 다시 벼랑 끝'
+              : '시리즈 생존 · 다음 라운드 진출',
+            description: next
+              ? `시리즈 ${next.playerWins}승 ${next.oppWins}패 — ${next.gameNo}차전도 직접 뛰어야 합니다.`
+              : b.playerEliminated
+              ? '대진표에서 남은 결과를 확인하세요.'
+              : '대진표에서 다음 라운드를 진행하세요.',
+            tone: b.playerEliminated ? 'slate' : 'orange',
+          },
+        });
         return;
       }
 

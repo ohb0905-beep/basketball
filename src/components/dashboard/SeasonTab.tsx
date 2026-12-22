@@ -168,7 +168,7 @@ export function SeasonTab() {
     finalsOpen &&
     (bracket.playerReachedFinals
       ? Boolean(bracket.pendingFinalsLiveGame)
-      : Boolean(bracket.pendingConfFinalsGame7));
+      : Boolean(bracket.pendingConfFinalsGame7 || bracket.pendingEarlyRoundLiveGame));
   const finalsSeries = bracket ? getPlayerFinalsSeries(bracket) : null;
   const finalsGameNo = finalsSeries
     ? getDecisiveGameContext(finalsSeries, career.team.id)?.gameNo ?? 1
@@ -464,6 +464,8 @@ export function SeasonTab() {
               >
                 {bracket?.playerReachedFinals
                   ? t('dashboard.SeasonTab.30', { finalsGameNo })
+                  : bracket?.pendingEarlyRoundLiveGame
+                  ? t('dashboard.SeasonTab.34')
                   : t('dashboard.SeasonTab.31')}
               </button>
             ) : (

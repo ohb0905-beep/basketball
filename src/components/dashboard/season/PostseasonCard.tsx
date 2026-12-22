@@ -137,7 +137,8 @@ export function PostseasonCard({
             {!bracket.championTeamId && (
               <div className="flex items-center gap-2 pt-1">
                 {!bracket.playerReachedFinals &&
-                  !bracket.pendingConfFinalsGame7 && (
+                  !bracket.pendingConfFinalsGame7 &&
+                  !bracket.pendingEarlyRoundLiveGame && (
                     <button
                       type="button"
                       onClick={advancePlayoffBracketRound}

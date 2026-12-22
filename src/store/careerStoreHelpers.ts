@@ -31,7 +31,10 @@ import {
   getLiveGameTournamentType,
   isInternationalLiveGame,
 } from '../engine/internationalEngine';
-import { resolveConfFinalsGame7InBracket } from '../engine/playoffEngine';
+import {
+  resolveConfFinalsGame7InBracket,
+  resolveEarlyRoundLiveGameInBracket,
+} from '../engine/playoffEngine';
 import { resolveFinalsLiveGameInBracket } from '../engine/finalsSeries';
 import {
   getEffectiveRelationships,
@@ -595,6 +598,34 @@ export function applyCompletedLiveGameOutcome(
       ],
     };
     return nextCareer;
+  }
+
+  if (finishedLive.gameType === 'PLAYOFF_ELIMINATION') {
+    const scoreLine = `${finishedLive.playerTeam.shortName} ${finishedLive.teamScore}:${finishedLive.oppScore} ${finishedLive.opponentTeam.shortName}`;
+    const updatedBracket = career.playoffBracket
+      ? resolveEarlyRoundLiveGameInBracket(
+          career.playoffBracket,
+          career,
+          career.currentStandings || [],
+          outcome.won,
+          scoreLine
+        )
+      : null;
+    const logs = [...career.seasonLogs];
+    if (logs.length > 0) {
+      const lastIdx = logs.length - 1;
+      logs[lastIdx] = {
+        ...logs[lastIdx],
+        singleGameHighPts: Math.max(logs[lastIdx].singleGameHighPts, ps.pts),
+        playoffResult: updatedBracket?.playoffResultLabel ?? logs[lastIdx].playoffResult,
+        narrativeLog: [outcome.headline, ...logs[lastIdx].narrativeLog],
+      };
+    }
+    return {
+      ...nextCareer,
+      playoffBracket: updatedBracket,
+      seasonLogs: logs,
+    };
   }
 
   if (finishedLive.gameType === 'CONF_FINALS_GAME7') {

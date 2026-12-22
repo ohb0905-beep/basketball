@@ -1,6 +1,6 @@
 {
   "name": "road-to-mvp",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit",
     "test": "bun test src",
     "balance": "bun scripts/balance-sim.ts",
-    "balance:check": "bun scripts/balance-sim.ts 200 20261121 --check && bun scripts/nba-path-sim.ts 300 20261125 --policy=mixed --check",
+    "balance:check": "bun scripts/balance-sim.ts 200 --seeds=20261121,20261122,20261123,20261124,20261125,20261126 --check && bun scripts/nba-path-sim.ts 300 20261125 --policy=mixed --check",
     "balance:career": "bun scripts/career-growth-sim.ts"
   },
   "dependencies": {

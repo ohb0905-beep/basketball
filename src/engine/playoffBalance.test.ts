@@ -13,7 +13,12 @@ import type {
 } from '../types/game';
 import { HIGH_SCHOOL_TEAMS, NBA_TEAMS } from '../data/teams';
 import { createLiveFinalGame, skipLiveGameToEnd } from './liveGameEngine';
-import { resolveConfFinalsGame7InBracket } from './playoffEngine';
+import {
+  advancePlayoffRound,
+  batchAdvanceEarlyPlayoffRounds,
+  resolveConfFinalsGame7InBracket,
+  resolveEarlyRoundLiveGameInBracket,
+} from './playoffEngine';
 import {
   getDecisiveGameContext,
   resolveFinalsLiveGameInBracket,
@@ -426,3 +431,168 @@ test('스토어: 결정전 대기 중 끝까지 시뮬', async () => {
   assert.equal(career.seasonLogs.at(-1)!.wonChampionship, won);
   assert.equal(career.totals.championships, startChamps + (won ? 1 : 0));
 });
+
+test('PO 선수 보너스: 약팀 캐리일수록 크고 강팀도 예전보다 작아지지 않음', () => {
+  const sorted = [...NBA_TEAMS].sort((a, b) => a.rating - b.rating);
+  const withTeam = (team: TeamInfo) =>
+    ({ ...careerOf('NBA', 98, 34.5), team }) as unknown as CareerState;
+  const noTeam = calculatePlayoffPlayerBonus(careerOf('NBA', 98, 34.5));
+  const weak = calculatePlayoffPlayerBonus(withTeam(sorted[0]));
+  const strong = calculatePlayoffPlayerBonus(withTeam(sorted[sorted.length - 1]));
+  assert.ok(weak > strong, `weak ${weak} strong ${strong}`);
+  assert.ok(strong >= noTeam - 1e-9, `strong ${strong} base ${noTeam}`);
+  assert.ok(weak <= PLAYOFF_SERIES_CONFIG.maxPositivePlayerBonus);
+  // 기준선 선수는 팀과 관계없이 보너스가 사실상 0
+  const base = { ...careerOf('NBA', 84, 34.5), team: sorted[0] } as unknown as CareerState;
+  assert.ok(Math.abs(calculatePlayoffPlayerBonus(base)) <= 0.5);
+});
+
+/** NBA 2라운드짜리 대진: 1라운드에 내 시리즈(P vs Q)와 AI 시리즈(A vs B) */
+function earlyRoundOf(pWins: number, qWins: number) {
+  const mk = (id: string, seed: number) => finalsEntry(id, seed);
+  const series = (id: string, hi: StandingEntry, lo: StandingEntry, hw: number, lw: number, mine: boolean) =>
+    ({
+      ...seriesOf(1, hi, lo, hw, lw),
+      id,
+      roundLabel: '컨퍼런스 1라운드 (8강)',
+      bestOf: 7,
+      involvesPlayer: mine,
+      winnerId: null,
+      summaryLog: [],
+    }) as unknown as PlayoffSeriesMatchup;
+  const P = mk('P', 1), Q = mk('Q', 8), A = mk('A', 2), B = mk('B', 7);
+  const bracket = {
+    ...bracketOf('NBA', [series('R1_S1', P, Q, pWins, qWins, true), series('R1_S2', A, B, 0, 0, false)]),
+    year: 2030,
+    currentRound: 1,
+    totalRounds: 2,
+    playerEliminated: false,
+    playerReachedFinals: false,
+    championTeamId: null,
+    playoffResultLabel: '플레이오프 진출',
+    stageType: 'MAIN_PLAYOFF',
+  } as unknown as PlayoffBracketState;
+  const career = { ...careerOf('NBA', 84, 30), team: finalsTeam('P') } as unknown as CareerState;
+  return { bracket, career, standings: [P, A, B, Q] };
+}
+
+test('초반 라운드: 탈락 위기 경기 직전에 멈춤', () => {
+  const rng = mulberry32(20261222);
+  for (let i = 0; i < 60; i++) {
+    const { bracket, career, standings } = earlyRoundOf(0, 0);
+    const out = advancePlayoffRound(bracket, career, standings, rng);
+    const mine = out.rounds[0][0];
+    if (out.pendingEarlyRoundLiveGame) {
+      assert.equal(mine.winnerId, null);
+      assert.equal(out.currentRound, 1);
+      const ctx = getDecisiveGameContext(mine, 'P');
+      assert.ok(ctx && ctx.kind !== 'CLINCH', JSON.stringify(ctx));
+      // 다른 시리즈는 끝까지 진행
+      assert.ok(out.rounds[0][1].winnerId);
+      // 다시 눌러도 같은 자리에서 기다림
+      assert.deepEqual(advancePlayoffRound(out, career, standings, rng), out);
+    } else {
+      // 탈락 위기 없이 이겼다면 다음 라운드로
+      assert.equal(mine.winnerId, 'P');
+      assert.equal(out.currentRound, 2);
+    }
+  }
+});
+
+test('초반 라운드: 스킵은 멈추지 않음', () => {
+  const { bracket, career, standings } = earlyRoundOf(0, 3);
+  const out = advancePlayoffRound(bracket, career, standings, () => 0.99, true);
+  assert.equal(out.rounds[0][0].winnerId, 'Q');
+  assert.equal(out.pendingEarlyRoundLiveGame, false);
+  assert.equal(out.playerEliminated, true);
+});
+
+test('초반 라운드: 일괄 진행도 탈락 위기에서 멈춤', () => {
+  const { bracket, career, standings } = earlyRoundOf(1, 3);
+  const out = batchAdvanceEarlyPlayoffRounds(bracket, career, standings, () => 0.5);
+  assert.equal(out.pendingEarlyRoundLiveGame, true);
+  assert.equal(out.rounds[0][0].higherSeedWins, 1);
+  assert.equal(out.rounds[0][0].lowerSeedWins, 3);
+});
+
+test('초반 라운드 라이브: 이기면 다시 벼랑 끝, 최종전 이기면 다음 라운드', () => {
+  const { bracket, career, standings } = earlyRoundOf(1, 3);
+  const paused = advancePlayoffRound(bracket, career, standings, () => 0.5);
+  const won = resolveEarlyRoundLiveGameInBracket(paused, career, standings, true, 'P 100:90 Q', () => 0.5);
+  assert.equal(won.pendingEarlyRoundLiveGame, true);
+  assert.equal(won.rounds[0][0].higherSeedWins, 2);
+  assert.match(won.rounds[0][0].summaryLog.at(-1)!, /^5차전 실시간 중계: /);
+
+  const g7 = advancePlayoffRound(earlyRoundOf(3, 3).bracket, career, standings, () => 0.5);
+  const out = resolveEarlyRoundLiveGameInBracket(g7, career, standings, true, 'P 100:90 Q', () => 0.5);
+  assert.equal(out.rounds[0][0].winnerId, 'P');
+  assert.equal(out.currentRound, 2);
+  assert.equal(out.pendingEarlyRoundLiveGame, false);
+  assert.equal(out.playerEliminated, false);
+  // 같은 경기가 다시 들어와도 그대로
+  assert.equal(resolveEarlyRoundLiveGameInBracket(out, career, standings, false, '', () => 0.5), out);
+});
+
+test('초반 라운드 라이브: 지면 탈락하고 남은 대진은 우승팀까지 완결', () => {
+  const { bracket, career, standings } = earlyRoundOf(2, 3);
+  const paused = advancePlayoffRound(bracket, career, standings, () => 0.5);
+  const out = resolveEarlyRoundLiveGameInBracket(paused, career, standings, false, 'P 90:100 Q', () => 0.5);
+  assert.equal(out.rounds[0][0].winnerId, 'Q');
+  assert.equal(out.playerEliminated, true);
+  assert.ok(out.championTeamId);
+  assert.equal(out.pendingEarlyRoundLiveGame, false);
+});
+
+test('createLiveFinalGame 탈락 위기 제목', () => {
+  const { career } = earlyRoundOf(2, 3);
+  const live = createLiveFinalGame(career, finalsTeam('Q') as unknown as TeamInfo, 'PLAYOFF_ELIMINATION', {
+    finalsContext: { gameNo: 6, playerWins: 2, oppWins: 3, kind: 'ELIMINATION' },
+    roundLabel: '컨퍼런스 1라운드 (8강)',
+  });
+  assert.equal(live.title, '컨퍼런스 1라운드 (8강) 6차전 (벼랑 끝 승부)');
+  assert.match(live.subtitle, /시리즈 2승 3패, 지면 탈락/);
+});
+
+test('스토어: 초반 라운드 탈락 위기 라이브 흐름', async () => {
+  const S = await storeAtFinals();
+  const c = S().career!;
+  const [me, opp, a, b] = NBA_TEAMS;
+  const entry = (team: TeamInfo, rank: number, isPlayerTeam: boolean) =>
+    ({ rank, conferenceRank: rank, team, wins: 50, losses: 32, winPct: 0.6, gb: 0, isPlayerTeam, qualifiedPlayoffs: true }) as StandingEntry;
+  const mk = (id: string, hi: StandingEntry, lo: StandingEntry, hw: number, lw: number, mine: boolean): PlayoffSeriesMatchup => ({
+    id, roundNumber: 1, roundLabel: '컨퍼런스 1라운드 (8강)', conference: 'EAST', bestOf: 7, winsNeeded: 4,
+    higherSeed: hi, lowerSeed: lo, higherSeedWins: hw, lowerSeedWins: lw, winnerId: null, involvesPlayer: mine, summaryLog: [],
+  });
+  const E = [entry(me, 1, true), entry(opp, 8, false), entry(a, 2, false), entry(b, 7, false)];
+  (await loadStore()).setState({ career: {
+    ...c,
+    currentStandings: E,
+    playoffBracket: {
+      league: 'NBA', year: c.seasonYear, totalRounds: 2, currentRound: 1,
+      rounds: [[mk('R1_S1', E[0], E[1], 3, 3, true), mk('R1_S2', E[2], E[3], 0, 0, false)]],
+      playerEliminated: false, playerReachedFinals: false, championTeamId: null,
+      playoffResultLabel: '플레이오프 진출', stageType: 'MAIN_PLAYOFF',
+    },
+  } });
+  S().batchAdvanceEarlyPlayoffs();
+  assert.equal(S().career!.playoffBracket!.pendingEarlyRoundLiveGame, true);
+  S().startFinalsLiveBroadcast();
+  assert.equal(S().career!.seasonPhase, 'LIVE_FINAL_BROADCAST');
+  assert.equal(S().career!.liveGame!.gameType, 'PLAYOFF_ELIMINATION');
+  assert.match(S().career!.liveGame!.title, /7차전 \(최종전\)$/);
+  S().skipLiveGame();
+  const won = S().career!.liveGame!.finalOutcome!.won;
+  S().closeLiveGameAndReturn();
+  const after = S().career!;
+  assert.equal(after.seasonPhase, 'POSTSEASON_BRACKET');
+  assert.equal(after.liveGame, null);
+  const bracket = after.playoffBracket!;
+  assert.equal(bracket.pendingEarlyRoundLiveGame, false);
+  assert.equal(bracket.rounds[0][0].winnerId, won ? me.id : opp.id);
+  if (won) assert.equal(bracket.currentRound, 2);
+  else {
+    assert.equal(bracket.playerEliminated, true);
+    assert.ok(bracket.championTeamId);
+  }
+});
+

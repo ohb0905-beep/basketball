@@ -27,7 +27,7 @@ Next.js 15 (App Router) + React 19 + TypeScript, Zustand(세이브는 브라우�
 | `bun run test` | 전체 테스트 (`bun test src`) |
 | `bun run typecheck` | 타입 검사 |
 | `bun run lint` | ESLint |
-| `bun run balance:check` | 시드 고정 밸런스 회귀 검사 (약 50초) |
+| `bun run balance:check` | 시드 고정 밸런스 회귀 검사 (일반 지표는 시드 6개 평균, 약 4분) |
 | `bun run balance:career` | 커리어 성장·은퇴 분포 분석 (결과는 커밋 제외 폴더 `balance-results/`) |
 
 PR을 올리기 전에 CI(`.github/workflows/ci.yml`)와 같은 네 가지를 통과시킵니다.
