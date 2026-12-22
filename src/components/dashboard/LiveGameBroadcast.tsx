@@ -1049,6 +1049,8 @@ export function LiveGameBroadcast() {
                   ? t('dashboard.LiveGameBroadcast.47')
                   : liveGame.gameType === 'CONF_FINALS_GAME7' && !userWon
                   ? t('dashboard.LiveGameBroadcast.48')
+                  : liveGame.gameType === 'PLAYOFF_ELIMINATION'
+                  ? t('dashboard.LiveGameBroadcast.50')
                   : isInternationalLiveGame(liveGame.gameType)
                   ? t('dashboard.LiveGameBroadcast.49')
                   : liveGame.gameType === 'LEAGUE_FINALS' &&

@@ -139,7 +139,7 @@ for (let run = 0; run < CAREERS; run++) {
         const b = c.playoffBracket;
         if (b.championTeamId) st.enterOffseasonFromPlayoffs();
         else if (b.playerReachedFinals && !b.pendingFinalsLiveGame) withRandom(finalsRng, () => st.advanceFinalsToDecisiveGame());
-        else if (b.playerReachedFinals || b.pendingConfFinalsGame7) st.startFinalsLiveBroadcast();
+        else if (b.playerReachedFinals || b.pendingConfFinalsGame7 || b.pendingEarlyRoundLiveGame) st.startFinalsLiveBroadcast();
         else st.advancePlayoffBracketRound();
         continue;
       }

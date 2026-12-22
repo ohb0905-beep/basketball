@@ -10,9 +10,31 @@ import {
   LEAGUE_BALANCE_META,
   PLAYOFF_SEED_CONFIG,
   PLAYOFF_SERIES_CONFIG,
+  REGULAR_SEASON_WIN_CONFIG,
   clampNum,
 } from '../config/balanceConfig';
 import { calculateBiomechanicalProfile, calculateOvr } from './statCalculator';
+import { getPlayerCarryScale, getPlayerTeamBaseOffset } from './seasonSimulator';
+
+/**
+ * 정규시즌 캐리를 PO 레이팅 단위로 맞추는 배율.
+ * PO는 팀 전력 차를 정규시즌보다 크게 반영하므로(경기 기울기 / 정규시즌 기울기),
+ * 선수 기여도 같은 비율로 키워야 캐리로 받은 시드만큼 PO에서도 버팁니다.
+ * 약팀 캐리일수록 크고 강팀일수록 작은 정규시즌 캐리 배율을 그대로 씁니다.
+ */
+function getPlayoffCarryMultiplier(career: CareerState): number {
+  if (!career.team) return 1;
+  const slopeRatio =
+    PLAYOFF_SERIES_CONFIG.gameWinProbSlope /
+    REGULAR_SEASON_WIN_CONFIG.teamRatingSlope;
+  // 강팀 에이스가 예전보다 약해지지는 않게 1배 아래로는 내리지 않습니다.
+  return Math.max(
+    1,
+    slopeRatio *
+      PLAYOFF_SERIES_CONFIG.carryParityWeight *
+      getPlayerCarryScale(getPlayerTeamBaseOffset(career))
+  );
+}
 
 function estimateFallbackMpgByRole(role?: string): number {
   if (!role) return 26;
@@ -61,7 +83,8 @@ export function calculatePlayoffPlayerBonus(career: CareerState): number {
   const rawBonus =
     ((ovr - baselinePlayerOvr) * PLAYOFF_SERIES_CONFIG.playerOvrSlope +
       clutchBonus) *
-    availabilityWeight;
+    availabilityWeight *
+    (ovr > baselinePlayerOvr ? getPlayoffCarryMultiplier(career) : 1);
   return (
     (rawBonus >= 0
       ? clampNum(rawBonus, 0, PLAYOFF_SERIES_CONFIG.maxPositivePlayerBonus)

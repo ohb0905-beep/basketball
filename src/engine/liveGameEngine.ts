@@ -43,6 +43,8 @@ export function createLiveFinalGame(
     tournamentYear?: number;
     preMatches?: AsianGamesMatchLog[];
     finalsContext?: LiveGameState['finalsContext'];
+    /** PLAYOFF_ELIMINATION: 시리즈 라운드 이름 (예: 컨퍼런스 1라운드 (8강)) */
+    roundLabel?: string;
   }
 ): LiveGameState {
   const isInternational = isInternationalLiveGame(gameType);
@@ -92,7 +94,13 @@ export function createLiveFinalGame(
   const leagueShort = LEAGUE_CONFIG[career.league].shortName;
   // 단판 결승(BO1)은 결정전 문맥이 있어도 기존 결승전 문구를 씁니다.
   const finalsCtx =
-    gameType === 'LEAGUE_FINALS' && finalsBestOf > 1 ? options?.finalsContext : undefined;
+    gameType === 'LEAGUE_FINALS' && finalsBestOf > 1
+      ? options?.finalsContext
+      : gameType === 'PLAYOFF_ELIMINATION'
+      ? options?.finalsContext
+      : undefined;
+  const eliminationTag = (kind?: string) =>
+    kind === 'WINNER_TAKES_ALL' ? '(최종전)' : '(벼랑 끝 승부)';
 
   const title = isInternational
     ? isBronzeMatch
@@ -104,6 +112,10 @@ export function createLiveFinalGame(
         }`
     : gameType === 'CONF_FINALS_GAME7'
     ? `${leagueShort} 컨퍼런스 파이널 7차전`
+    : gameType === 'PLAYOFF_ELIMINATION'
+    ? `${options?.roundLabel || `${leagueShort} 플레이오프`} ${
+        finalsCtx?.gameNo ?? ''
+      }차전 ${eliminationTag(finalsCtx?.kind)}`
     : finalsCtx
     ? `${leagueShort} 파이널 ${finalsCtx.gameNo}차전 ${
         finalsCtx.kind === 'CLINCH'
@@ -120,6 +132,10 @@ export function createLiveFinalGame(
     ? `${playerTeam.name} vs ${opponentTeam.name}`
     : gameType === 'CONF_FINALS_GAME7'
     ? `${playerTeam.name} vs ${opponentTeam.name} · 시리즈 3승 3패 동률 최종전`
+    : gameType === 'PLAYOFF_ELIMINATION'
+    ? `${playerTeam.name} vs ${opponentTeam.name} · 시리즈 ${finalsCtx?.playerWins ?? 0}승 ${
+        finalsCtx?.oppWins ?? 0
+      }패, 지면 탈락`
     : finalsCtx
     ? `${playerTeam.name} vs ${opponentTeam.name} · 시리즈 ${finalsCtx.playerWins}승 ${finalsCtx.oppWins}패`
     : finalsBestOf > 1
@@ -238,6 +254,17 @@ function buildFinalOutcome(
     baseHeadline = won
       ? `컨퍼런스 파이널 7차전 승리 — ${liveGame.playerTeam.name}, ${liveGame.opponentTeam.name}에 ${teamScore}-${oppScore} 승리로 파이널 진출`
       : `컨퍼런스 파이널 7차전 패배 — ${liveGame.playerTeam.name}, ${teamScore}-${oppScore} 석패로 시즌 마감`;
+  } else if (liveGame.gameType === 'PLAYOFF_ELIMINATION') {
+    const ctx = liveGame.finalsContext;
+    const seriesWonNow =
+      won && ctx?.kind === 'WINNER_TAKES_ALL';
+    baseHeadline = !won
+      ? `플레이오프 탈락 — ${liveGame.playerTeam.name}, ${liveGame.opponentTeam.name}에 ${teamScore}-${oppScore} 패배로 시즌 마감`
+      : seriesWonNow
+      ? `최종전 승리 — ${liveGame.playerTeam.name}, ${teamScore}-${oppScore}로 시리즈 승리 (${career.name} ${playerStats.pts}점)`
+      : `벼랑 끝 생존 — ${liveGame.playerTeam.name}, ${teamScore}-${oppScore} 승리로 시리즈 ${
+          (ctx?.playerWins ?? 0) + 1
+        }승 ${ctx?.oppWins ?? 0}패 (${career.name} ${playerStats.pts}점)`;
   } else if (
     liveGame.finalsContext &&
     (won ? liveGame.finalsContext.kind === 'ELIMINATION' : liveGame.finalsContext.kind === 'CLINCH')

@@ -321,6 +321,7 @@ export interface PlayoffBracketState {
   playerEliminated: boolean;
   playerReachedFinals: boolean;
   pendingConfFinalsGame7?: boolean; // 컨퍼런스 파이널이 실제로 3승 3패 7차전에 돌입했을 때만 true
+  pendingEarlyRoundLiveGame?: boolean; // 결승 전 다전제 라운드에서 내 팀 탈락 위기 경기 직전에 멈춰 라이브 중계를 기다리는 중일 때만 true
   pendingFinalsLiveGame?: boolean; // 결승이 결정전(클린치/탈락/단판) 직전에 멈춰 라이브 중계를 기다리는 중일 때만 true
   championTeamId: string | null;
   playoffResultLabel: string;
@@ -480,6 +481,7 @@ export interface LiveGameState {
   gameType:
     | 'LEAGUE_FINALS'
     | 'CONF_FINALS_GAME7'
+    | 'PLAYOFF_ELIMINATION'
     | 'ASIAN_GAMES_FINAL'
     | 'INTERNATIONAL_FINAL'
     | 'INTERNATIONAL_BRONZE';
@@ -489,7 +491,7 @@ export interface LiveGameState {
   internationalPreMatches?: AsianGamesMatchLog[];
   title: string;
   subtitle: string;
-  /** 결승 시리즈 결정전 문맥 (1.4.0+, 없으면 예전 단판 결승) */
+  /** 결승 시리즈 결정전 문맥 (1.4.0+, 없으면 예전 단판 결승). PLAYOFF_ELIMINATION은 그 라운드 시리즈 문맥 */
   finalsContext?: {
     gameNo: number;
     playerWins: number;

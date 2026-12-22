@@ -962,7 +962,11 @@ export function createPlayoffBracket(
   };
 }
 
-export type SeriesPauseMode = 'NONE' | 'CONF_FINALS_GAME7' | 'DECISIVE_GAME';
+export type SeriesPauseMode =
+  | 'NONE'
+  | 'CONF_FINALS_GAME7'
+  | 'DECISIVE_GAME'
+  | 'ELIMINATION_GAME';
 
 export function simulateSingleSeries(
   series: PlayoffSeriesMatchup,
@@ -1027,6 +1031,23 @@ export function simulateSingleSeries(
         winnerId: null,
         summaryLog: logs,
       };
+    }
+
+    // 초반 라운드: 내 팀이 탈락 위기(벼랑 끝·최종전)인 경기 직전에 멈춰 라이브 중계로 넘깁니다.
+    if (pauseMode === 'ELIMINATION_GAME' && series.involvesPlayer) {
+      const ctx = getDecisiveGameContext(
+        { ...series, higherSeedWins: hiWins, lowerSeedWins: loWins },
+        career.team.id
+      );
+      if (ctx && ctx.kind !== 'CLINCH') {
+        return {
+          ...series,
+          higherSeedWins: hiWins,
+          lowerSeedWins: loWins,
+          winnerId: null,
+          summaryLog: logs,
+        };
+      }
     }
 
     const homeAdv = getHigherSeedHomeAdvantage(series.bestOf, gameNo);
@@ -1562,17 +1583,43 @@ export function advancePlayoffRound(
     !forceSimulateFinals &&
     !bracket.pendingConfFinalsGame7;
 
+  // 결승 전 다전제 라운드(NBA 컨퍼런스 파이널 제외)에서는 내 팀 탈락 위기 경기를 직접 뜁니다.
+  const isEarlyLiveRound =
+    currentRoundIdx < bracket.totalRounds &&
+    !(bracket.league === 'NBA' && currentRoundIdx === 3) &&
+    !forceSimulateFinals;
+  const pauseModeOf = (s: PlayoffSeriesMatchup): SeriesPauseMode =>
+    !s.involvesPlayer
+      ? 'NONE'
+      : isNbaConfFinals
+      ? 'CONF_FINALS_GAME7'
+      : isEarlyLiveRound && s.bestOf >= 3
+      ? 'ELIMINATION_GAME'
+      : 'NONE';
+
   const resolvedSeries = currentSeriesList.map((s) =>
     simulateSingleSeries(
       s,
       career,
       rng,
-      isNbaConfFinals && s.involvesPlayer ? 'CONF_FINALS_GAME7' : 'NONE',
+      pauseModeOf(s),
       getSeriesSeedModifiers(bracket, s)
     )
   );
   const updatedRounds = [...bracket.rounds];
   updatedRounds[currentRoundIdx - 1] = resolvedSeries;
+
+  // 내 팀 탈락 위기 경기에서 멈췄다면 라운드를 넘기지 않고 라이브 중계 대기 상태로 반환
+  const pausedEliminationSeries = resolvedSeries.find(
+    (s) => s.involvesPlayer && !s.winnerId && pauseModeOf(s) === 'ELIMINATION_GAME'
+  );
+  if (pausedEliminationSeries) {
+    return {
+      ...bracket,
+      rounds: updatedRounds,
+      pendingEarlyRoundLiveGame: true,
+    };
+  }
 
   // 실제로 3승 3패 7차전이 성사되었다면 라운드를 넘기지 않고 7차전 라이브 중계 대기 상태로 반환
   const pausedGame7Series = resolvedSeries.find(
@@ -1618,6 +1665,7 @@ export function advancePlayoffRound(
       rounds: updatedRounds,
       championTeamId: champEntry.team.id,
       playerEliminated,
+      pendingEarlyRoundLiveGame: false,
       playerReachedFinals:
         bracket.playerReachedFinals ||
         finalMatch.higherSeed.team.id === career.team.id ||
@@ -1819,8 +1867,61 @@ export function advancePlayoffRound(
     playerEliminated,
     playerReachedFinals,
     pendingConfFinalsGame7: false,
+    pendingEarlyRoundLiveGame: false,
     playoffResultLabel,
   };
+}
+
+/**
+ * 초반 라운드 탈락 위기 경기(라이브 중계) 결과를 브래킷에 반영합니다.
+ * 시리즈가 이어지면 다음 탈락 위기 경기까지 다시 진행하고, 끝나면 라운드를 마무리합니다.
+ */
+export function resolveEarlyRoundLiveGameInBracket(
+  bracket: PlayoffBracketState,
+  career: CareerState,
+  standings: StandingEntry[],
+  playerWon: boolean,
+  scoreLine: string,
+  rng: () => number = Math.random
+): PlayoffBracketState {
+  const rIdx = bracket.currentRound - 1;
+  const series = bracket.rounds[rIdx]?.find((s) => s.involvesPlayer);
+  // 이미 반영된 경기가 다시 들어오면 그대로 둡니다.
+  if (!bracket.pendingEarlyRoundLiveGame || !series || series.winnerId) {
+    return bracket;
+  }
+  const playerId = career.team.id;
+  const playerIsHigher = series.higherSeed.team.id === playerId;
+  const oppId = playerIsHigher ? series.lowerSeed.team.id : series.higherSeed.team.id;
+  const playerWins = (playerIsHigher ? series.higherSeedWins : series.lowerSeedWins) + (playerWon ? 1 : 0);
+  const oppWins = (playerIsHigher ? series.lowerSeedWins : series.higherSeedWins) + (playerWon ? 0 : 1);
+  const winnerId =
+    playerWins >= series.winsNeeded ? playerId : oppWins >= series.winsNeeded ? oppId : null;
+  const next: PlayoffSeriesMatchup = {
+    ...series,
+    higherSeedWins: playerIsHigher ? playerWins : oppWins,
+    lowerSeedWins: playerIsHigher ? oppWins : playerWins,
+    winnerId,
+    summaryLog: [
+      ...series.summaryLog,
+      `${playerWins + oppWins}차전 실시간 중계: ${scoreLine} (시리즈 ${
+        playerIsHigher ? playerWins : oppWins
+      }-${playerIsHigher ? oppWins : playerWins})`,
+    ],
+  };
+  const rounds = [...bracket.rounds];
+  rounds[rIdx] = rounds[rIdx].map((s) => (s.involvesPlayer ? next : s));
+  const advanced = advancePlayoffRound(
+    { ...bracket, rounds, pendingEarlyRoundLiveGame: false },
+    career,
+    standings,
+    rng,
+    false
+  );
+  // 탈락하면 남은 라운드를 우승팀까지 마무리합니다.
+  return advanced.playerEliminated && !advanced.championTeamId
+    ? skipEntirePlayoffs(advanced, career, standings, rng)
+    : advanced;
 }
 
 /**
@@ -1934,6 +2035,7 @@ export function batchAdvanceEarlyPlayoffRounds(
     !current.playerEliminated &&
     !current.playerReachedFinals &&
     !current.pendingConfFinalsGame7 &&
+    !current.pendingEarlyRoundLiveGame &&
     current.rounds.length > 0 &&
     guard < 6
   ) {

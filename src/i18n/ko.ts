@@ -368,6 +368,7 @@ export const ko = {
   'dashboard.SeasonTab.31': '컨퍼런스 파이널 7차전 입장',
   'dashboard.SeasonTab.32': '플레이인 토너먼트 진행',
   'dashboard.SeasonTab.33': '포스트시즌 라운드 진행',
+  'dashboard.SeasonTab.34': '탈락 위기 경기 실시간 중계 입장',
   // ── src/components/dashboard/TrainingTab.tsx
   'dashboard.TrainingTab.1': '골밑 득점',
   'dashboard.TrainingTab.2': '외곽 슈팅',

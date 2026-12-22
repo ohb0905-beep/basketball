@@ -7737,7 +7737,8 @@ test('66. 리그별 승률·플레이오프·라이브 결승·국제대회 정�
     };
     const N = 400;
     for (let i = 0; i < N; i++) {
-      const done = advancePlayoffRound(singleRoundBracket, c, [entryA, entryB], rng);
+      // 자동 진행 승률만 보므로 탈락 위기 라이브 정지 없이 끝까지 시뮬합니다.
+      const done = advancePlayoffRound(singleRoundBracket, c, [entryA, entryB], rng, true);
       if (done.rounds[0][0].winnerId === teamA.id) wins++;
     }
     return wins / N;

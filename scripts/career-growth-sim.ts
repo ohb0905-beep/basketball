@@ -197,7 +197,7 @@ for (let run = 0; run < CAREERS; run++) {
         if (bracket?.championTeamId) st.enterOffseasonFromPlayoffs();
         else if (bracket?.playerEliminated) st.advancePlayoffBracketRound();
         else if (bracket?.playerReachedFinals && !bracket.pendingFinalsLiveGame) withRandom(finalsRng, () => st.advanceFinalsToDecisiveGame());
-        else if (bracket?.playerReachedFinals || bracket?.pendingConfFinalsGame7) st.startFinalsLiveBroadcast();
+        else if (bracket?.playerReachedFinals || bracket?.pendingConfFinalsGame7 || bracket?.pendingEarlyRoundLiveGame) st.startFinalsLiveBroadcast();
         else st.advancePlayoffBracketRound();
         continue;
       }
