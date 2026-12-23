@@ -67,6 +67,8 @@ export const ko = {
   'common.Footer.15': '문의 / 피드백',
   'common.Footer.16': '문의 메일',
   'common.Footer.17': '본 게임은 비공식 농구 커리어 시뮬레이션 게임이며, 게임 내 언급되는 리그·구단·대회 명칭 등 관련 상표 및 지식재산권은 각 권리자에게 있습니다.',
+  // 영어판 전용 후원 링크 문구입니다. 한국어판에서는 렌더링하지 않으므로 번역하지 않습니다.
+  'common.Footer.buyMeACoffee': 'Buy me a coffee',
   // ── src/components/common/Header.tsx
   'common.Header.1': '대한민국 남자농구 국가대표팀',
   'common.Header.2': '대한민국',

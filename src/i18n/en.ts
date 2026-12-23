@@ -59,6 +59,7 @@ export const en: Record<MessageKey, string> = {
   'common.Footer.15': "Contact / Feedback",
   'common.Footer.16': "Email us",
   'common.Footer.17': "This is an unofficial basketball career simulation. All league, team and competition names, trademarks and other intellectual property belong to their respective owners.",
+  'common.Footer.buyMeACoffee': "Buy me a coffee",
   'common.Header.1': "Korea men’s national basketball team",
   'common.Header.2': "South Korea",
   'common.Header.3': "Seoul",
