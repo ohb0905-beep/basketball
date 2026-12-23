@@ -2,12 +2,12 @@
 
 import { display } from '../../i18n/display';
 import React from 'react';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Coffee } from 'lucide-react';
 import { LEAGUE_CONFIG } from '../../data/leagues';
 import { useCareerStore } from '../../store/useCareerStore';
 import { BestFiveCourt } from './BestFiveCourt';
 import { InstallGuideBanner } from '../pwa/InstallGuideBanner';
-import { localizedLink, t } from '../../i18n';
+import { getLocale, localizedLink, t } from '../../i18n';
 
 interface HeroSectionProps {
   onRequestResetModal?: () => void;
@@ -88,6 +88,30 @@ export function HeroSection({ onRequestResetModal }: HeroSectionProps = {}) {
           )}
         </div>
       </section>
+
+      {/* 후원 배너는 영어판에만 노출합니다. 한국어판에서는 렌더링하지 않아 레이아웃이 그대로입니다. */}
+      {getLocale() === 'en' && (
+        <a
+          href="https://buymeacoffee.com/bbin"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid="home-buy-me-a-coffee-banner"
+          className="min-h-[54px] px-4 py-3 rounded-2xl bg-[var(--t-accent-soft)] hover:bg-[var(--t-g200)] flex items-center justify-between gap-2 text-left cursor-pointer t-tap"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <Coffee className="w-5 h-5 text-[var(--t-accent)] shrink-0" />
+            <div className="min-w-0">
+              <span className="block text-[14px] font-bold text-[var(--t-g900)]">
+                {t('home.HeroSection.7')}
+              </span>
+              <span className="block text-[12px] text-[var(--t-g600)] truncate">
+                {t('home.HeroSection.8')}
+              </span>
+            </div>
+          </div>
+          <ChevronRight className="w-5 h-5 text-[var(--t-g400)] shrink-0" />
+        </a>
+      )}
 
       {/* 올타임 베스트 5 하프코트 & 명예의 전당 */}
       <BestFiveCourt />

@@ -673,6 +673,8 @@ export const en: Record<MessageKey, string> = {
   'home.HeroSection.4': "Continue as {name}",
   'home.HeroSection.5': "Manager Mode",
   'home.HeroSection.6': "Take charge of a team, set tactics and manage a season",
+  'home.HeroSection.7': "Buy me a coffee",
+  'home.HeroSection.8': "Support development",
   'pwa.InstallGuideBanner.1': "Add to home screen",
   'pwa.InstallGuideBanner.2': "Play full screen and launch quickly even on a weak connection.",
   'pwa.InstallGuideBanner.3': "Install app",

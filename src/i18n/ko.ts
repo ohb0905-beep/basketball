@@ -704,6 +704,9 @@ export const ko = {
   'home.HeroSection.4': '{name} 이어하기',
   'home.HeroSection.5': '감독 모드',
   'home.HeroSection.6': '직접 팀을 맡아 전술을 짜고 시즌을 운영해보세요',
+  // 영어판 전용 후원 배너 문구입니다. 한국어판에서는 렌더링하지 않으므로 번역하지 않습니다.
+  'home.HeroSection.7': 'Buy me a coffee',
+  'home.HeroSection.8': 'Support development',
   // ── src/components/pwa/InstallGuideBanner.tsx
   'pwa.InstallGuideBanner.1': '홈 화면에 앱으로 추가하기',
   'pwa.InstallGuideBanner.2': '주소창 없이 전체 화면으로, 인터넷이 약해도 바로 열립니다.',
