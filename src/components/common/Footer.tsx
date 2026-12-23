@@ -149,6 +149,16 @@ export function Footer({
                 className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors cursor-pointer"
               >{t('common.Footer.15')}</button>
             )}
+            {/* 후원 링크는 영어판에만 노출합니다. 한국어판에서는 렌더링하지 않습니다. */}
+            {getLocale() === 'en' && (
+              <a
+                href="https://buymeacoffee.com/bbin"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="footer-buy-me-a-coffee-link"
+                className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
+              >{t('common.Footer.buyMeACoffee')}</a>
+            )}
           </nav>
         </div>
 

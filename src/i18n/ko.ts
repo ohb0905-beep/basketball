@@ -67,6 +67,8 @@ export const ko = {
   'common.Footer.15': '문의 / 피드백',
   'common.Footer.16': '문의 메일',
   'common.Footer.17': '본 게임은 비공식 농구 커리어 시뮬레이션 게임이며, 게임 내 언급되는 리그·구단·대회 명칭 등 관련 상표 및 지식재산권은 각 권리자에게 있습니다.',
+  // 영어판 전용 후원 링크 문구입니다. 한국어판에서는 렌더링하지 않으므로 번역하지 않습니다.
+  'common.Footer.buyMeACoffee': 'Buy me a coffee',
   // ── src/components/common/Header.tsx
   'common.Header.1': '대한민국 남자농구 국가대표팀',
   'common.Header.2': '대한민국',
@@ -702,6 +704,9 @@ export const ko = {
   'home.HeroSection.4': '{name} 이어하기',
   'home.HeroSection.5': '감독 모드',
   'home.HeroSection.6': '직접 팀을 맡아 전술을 짜고 시즌을 운영해보세요',
+  // 영어판 전용 후원 배너 문구입니다. 한국어판에서는 렌더링하지 않으므로 번역하지 않습니다.
+  'home.HeroSection.7': 'Buy me a coffee',
+  'home.HeroSection.8': 'Support development',
   // ── src/components/pwa/InstallGuideBanner.tsx
   'pwa.InstallGuideBanner.1': '홈 화면에 앱으로 추가하기',
   'pwa.InstallGuideBanner.2': '주소창 없이 전체 화면으로, 인터넷이 약해도 바로 열립니다.',
