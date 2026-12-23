@@ -50,7 +50,11 @@ export type MessageParams = Record<string, string | number>;
 export function t(key: MessageKey, params?: MessageParams): string {
   const template = dictionaries[currentLocale][key] ?? ko[key] ?? key;
   if (!params) return template;
-  return template.replace(/\{(\w+)\}/g, (whole, name: string) =>
+  const message = currentLocale === 'en'
+    ? template.replace(/\{(\w+)\} (season|game|player|cap|goal|inductee|jersey|stop|award|record)s\b/g,
+        (phrase, key, unit) => Number(params[key]) === 1 ? `{${key}} ${unit}` : phrase)
+    : template;
+  return message.replace(/\{(\w+)\}/g, (whole, name: string) =>
     name in params ? String(params[name]) : whole,
   );
 }

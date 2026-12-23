@@ -1,6 +1,6 @@
 'use client';
 
-import { display } from '../../i18n/display';
+import { display, feedbackValue } from '../../i18n/display';
 import React, { useMemo, useState } from 'react';
 import { ChevronDown, ChevronUp, Loader2 } from 'lucide-react';
 import {
@@ -305,7 +305,7 @@ export function FeedbackModal({
                       {display(row.label)}
                     </span>
                     <span className="font-medium text-[var(--t-g800)] text-right tabular-nums break-all">
-                      {display(row.value)}
+                      {feedbackValue(row.value)}
                     </span>
                   </div>
                 ))}

@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useSyncExternalStore } from 'react';
-import { DEFAULT_LOCALE, getLocale, isSupportedLocale, loadStoredLocale, setLocale, t } from './index';
+import { DEFAULT_LOCALE, getLocale, isSupportedLocale, loadStoredLocale, setLocale } from './index';
+import { pageInfo } from './metadata';
 
 const listeners = new Set<() => void>();
 
@@ -17,18 +18,30 @@ export function useLocale(pageTitle?: string) {
   const locale = useSyncExternalStore(subscribe, getLocale, () => DEFAULT_LOCALE);
   useEffect(() => {
     document.documentElement.lang = locale;
-    // Next can finish streaming the Korean metadata after hydration.
-    const title = pageTitle ?? t('app.layout.1');
-    const syncTitle = () => {
+    const info = pageInfo(location.pathname, locale);
+    const title = pageTitle ?? info.title;
+    const syncMetadata = () => {
       if (document.title !== title) document.title = title;
+      const update = (selector: string, value: string, attr = 'content') => {
+        document.querySelectorAll(selector).forEach(element => {
+          if (element.getAttribute(attr) !== value) element.setAttribute(attr, value);
+        });
+      };
+      update('link[rel="manifest"]', info.manifest, 'href');
+      update('meta[name="application-name"]', info.app);
+      update('meta[name="apple-mobile-web-app-title"]', info.appleTitle);
+      update('meta[property="og:locale"]', locale === 'en' ? 'en_US' : 'ko_KR');
+      update('meta[name="description"]', info.description);
+      for (const selector of ['property="og:', 'name="twitter:']) {
+        update(`meta[${selector}title"]`, title);
+        update(`meta[${selector}description"]`, info.description);
+      }
     };
-    syncTitle();
-    if (!pageTitle) {
-      document.querySelector('meta[name="description"]')?.setAttribute('content', t('app.layout.2'));
-    }
-    if (locale !== 'en') return;
-    const observer = new MutationObserver(syncTitle);
-    observer.observe(document.head, { childList: true, subtree: true, characterData: true });
+    syncMetadata();
+    // Next can stream metadata directly into the body after hydration.
+    const observer = new MutationObserver(syncMetadata);
+    observer.observe(document.head, { childList: true, subtree: true, characterData: true, attributeFilter: ['content', 'href'] });
+    observer.observe(document.body, { childList: true });
     return () => observer.disconnect();
   }, [locale, pageTitle]);
   return locale;

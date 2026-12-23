@@ -1,5 +1,6 @@
 'use client';
 
+import { awardName, awardSummary } from '../../../i18n/awards';
 import { display } from '../../../i18n/display';
 import React, { useState } from 'react';
 import { ChevronRight } from 'lucide-react';
@@ -111,8 +112,8 @@ export function LastSeasonSummary({
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-[16px] font-bold tracking-[-0.02em] text-[var(--t-g900)]">
                   {awardRaceTab === 'ROY' && lastSeason.royRace
-                    ? lastSeasonLeagueMeta.royBoardTitle
-                    : lastSeasonLeagueMeta.mvpBoardTitle}
+                    ? display(lastSeasonLeagueMeta.royBoardTitle)
+                    : display(lastSeasonLeagueMeta.mvpBoardTitle)}
                 </h2>
 
                 {lastSeason.royRace ? (
@@ -149,14 +150,14 @@ export function LastSeasonSummary({
                   data-testid="award-race-narrative"
                   className="text-[13px] font-medium text-[var(--t-g700)] bg-[var(--t-g100)] rounded-2xl px-3.5 py-2.5 leading-relaxed"
                 >
-                  {activeAwardNarrative}
+                  {awardSummary(activeAwardNarrative, activeAwardRace[0], activePlayerAwardRank)}
                 </p>
               )}
 
               <div className="divide-y divide-[var(--t-g100)] -mx-2">
                 {activeAwardRace.map((entry) => (
                   <div
-                    key={`${entry.rank}-${entry.name}`}
+                    key={`${entry.rank}-${awardName(entry)}`}
                     className={`px-2.5 py-2.5 rounded-xl flex items-center justify-between gap-2 ${
                       entry.isPlayer ? 'bg-[var(--t-accent-soft)]' : ''
                     }`}
@@ -174,7 +175,7 @@ export function LastSeasonSummary({
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
                           <span className="text-[14px] font-bold text-[var(--t-g900)] truncate">
-                            {entry.name}
+                            {awardName(entry)}
                           </span>
                           <span className="text-[11px] text-[var(--t-g500)] shrink-0">
                             {display(entry.teamShortName)} · {entry.pos}

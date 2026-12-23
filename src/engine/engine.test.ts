@@ -1,3 +1,5 @@
+import { setLocale } from '../i18n';
+import { seasonLine } from '../i18n/season';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -8085,3 +8087,17 @@ test('67. 국가대표 영구 은퇴(여론 반응·차출/아크 차단) 및 �
 
 
 
+
+test('English season reports translate generated logs without rewriting the Korean originals', () => {
+  for (const roll of [0.1, 0.5, 0.9]) {
+    const { boxScore } = simulateSeason(createBaseCareer({ name: 'Alex' }), () => roll);
+    const original = [...boxScore.narrativeLog];
+    setLocale('en');
+    try {
+      for (const line of original) assert.doesNotMatch(seasonLine(line, boxScore), /[가-힣]/);
+    } finally {
+      setLocale('ko');
+    }
+    assert.deepEqual(boxScore.narrativeLog.map(line => seasonLine(line, boxScore)), original);
+  }
+});

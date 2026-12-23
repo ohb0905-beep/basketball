@@ -3,11 +3,8 @@ import { PATCH_NOTES } from '../../data/patchNotes';
 import { MarkPatchNotesSeen } from './MarkPatchNotesSeen';
 import type { LegalDocumentLayoutProps } from './LegalDocumentLayout';
 
-export const titles = {
-  '/terms': 'Terms of use',
-  '/privacy': 'Privacy policy',
-  '/patch-notes': 'Patch notes',
-};
+import { titles } from '../../i18n/metadata';
+export { titles };
 
 const updates: Record<string, string> = {
   '1.6.0': 'Play elimination games in early playoff rounds. Stars who carry their teams now have more impact in the playoffs.',

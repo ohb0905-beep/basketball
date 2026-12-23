@@ -1,5 +1,6 @@
 'use client';
 
+import { generatedName } from '../../i18n/awards';
 import { display } from '../../i18n/display';
 import React, { useState } from 'react';
 import { LEAGUE_CONFIG } from '../../data/leagues';
@@ -131,7 +132,7 @@ export function HistoryTab() {
               className="py-2.5 flex items-center justify-between gap-2 text-[13px]"
             >
               <span className="font-semibold text-[var(--t-g700)]">
-                {t('dashboard.HistoryTab.23', { leagueName: ls.leagueName, seasons: ls.seasons })}</span>
+                {t('dashboard.HistoryTab.23', { leagueName: display(ls.leagueName), seasons: ls.seasons })}</span>
               <span className="text-[var(--t-g600)] tabular-nums text-right">
                 {t('dashboard.HistoryTab.24', { points: ls.points.toLocaleString() })}{ls.championships > 0 ? t('dashboard.HistoryTab.25', { championships: ls.championships }) : ''}
                 {ls.mvps > 0 ? ` · MVP ${ls.mvps}` : ''}
@@ -169,7 +170,7 @@ export function HistoryTab() {
                   <div key={rec.id} className="py-2.5 first:pt-0 last:pb-0 space-y-0.5">
                     <div className="flex items-baseline justify-between gap-2">
                       <span className="text-[14px] font-bold text-[var(--t-g900)] truncate">
-                        {rec.year} {rec.tournamentName}
+                        {rec.year} {display(rec.tournamentName)}
                       </span>
                       <span
                         className={`text-[13px] font-bold shrink-0 ${
@@ -213,7 +214,7 @@ export function HistoryTab() {
               <div key={rv.id} className="py-3 first:pt-1 last:pb-1 space-y-1">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-[15px] font-bold text-[var(--t-g900)]">
-                    {rv.name}{' '}
+                    {generatedName(rv.name)}{' '}
                     <span className="text-[12px] font-medium text-[var(--t-g500)]">
                       {rv.pos} · {display(rv.teamName)}
                     </span>
@@ -288,7 +289,7 @@ export function HistoryTab() {
                       <div className="flex items-baseline justify-between gap-2">
                         <div className="min-w-0">
                           <span className="text-[12px] font-bold text-[var(--t-g500)] tabular-nums">
-                            {t('dashboard.HistoryTab.39', { year: log.year, age: log.age, v: LEAGUE_CONFIG[log.league]?.shortName || log.league })}
+                            {t('dashboard.HistoryTab.39', { year: log.year, age: log.age, v: display(LEAGUE_CONFIG[log.league]?.shortName || log.league) })}
                           </span>
                           <div className="text-[15px] font-bold text-[var(--t-g900)] truncate">
                             {display(log.teamName)}
@@ -310,7 +311,7 @@ export function HistoryTab() {
 
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-[var(--t-g500)] tabular-nums">
                         <span>
-                          {t('dashboard.HistoryTab.40', { wins: log.wins, losses: log.losses, v: log.playoffResult || '-' })}
+                          {t('dashboard.HistoryTab.40', { wins: log.wins, losses: log.losses, v: display(log.playoffResult || '') || '-' })}
                         </span>
                         {awards.length > 0 && (
                           <span className="font-bold text-[var(--t-gold)]">
@@ -335,10 +336,10 @@ export function HistoryTab() {
                     {t('dashboard.HistoryTab.41', { year: m.year, age: m.age, teamName: display(m.teamName) })}
                   </div>
                   <div className="text-[14px] font-bold text-[var(--t-g900)]">
-                    {m.title}
+                    {display(m.title)}
                   </div>
                   <p className="text-[13px] text-[var(--t-g600)] leading-snug">
-                    {m.description}
+                    {display(m.description)}
                   </p>
                 </div>
               ))}
@@ -360,7 +361,7 @@ export function HistoryTab() {
                         : 'bg-[var(--t-g100)] text-[var(--t-g600)]'
                     }`}
                   >
-                    {LEAGUE_CONFIG[lg].shortName}
+                    {display(LEAGUE_CONFIG[lg].shortName)}
                   </button>
                 );
               })}
@@ -398,7 +399,7 @@ export function HistoryTab() {
                         {entry.isUserRecord && (
                           <span className="font-bold text-[var(--t-accent-ink)] mr-1">{t('dashboard.HistoryTab.42')}</span>
                         )}
-                        {entry.holderName} · {display(entry.teamName)} ({entry.year})
+                        {entry.isUserRecord ? entry.holderName : display(entry.holderName)} · {display(entry.teamName)} ({entry.year})
                       </span>
                       {currentValue > 0 && !isAlreadyHolder && (
                         <span className="tabular-nums shrink-0 font-semibold text-[var(--t-g700)]">{t('dashboard.HistoryTab.43', { formattedCurr })}

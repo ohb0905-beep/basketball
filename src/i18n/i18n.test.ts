@@ -1,6 +1,10 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { display } from './display';
+import { awardName } from './awards';
+import { livePlay } from './live';
+import { SURVEY_QUESTIONS } from '../lib/survey';
+import { LEAGUE_BALANCE_META } from '../config/balanceConfig';
+import { display, feedbackValue } from './display';
 import { localizedLink, DEFAULT_LOCALE, getLocale, isSupportedLocale, setLocale, t } from './index';
 import { ko, type MessageKey } from './ko';
 import { en } from './en';
@@ -70,4 +74,46 @@ describe('한국어 하드코딩 방지', () => {
       .filter((h) => !ALLOWED.some((a) => h.file.endsWith(a)));
     assert.deepEqual(hits.map((h) => `${h.file}:${h.line} ${h.text}`), []);
   });
+});
+
+test('English renders stored labels and inflects season counts without changing Korean saves', () => {
+  setLocale('en');
+  try {
+    assert.equal(display('3&D 윙'), '3-and-D wing');
+    assert.equal(display('8강 토너먼트 탈락'), 'Quarterfinal exit');
+    assert.equal(display('선택 결과 반영 완료'), 'Choice applied');
+    assert.equal(t('dashboard.HistoryTab.23', { leagueName: 'NBA', seasons: 1 }), 'NBA (1 season)');
+    assert.equal(t('dashboard.HistoryTab.23', { leagueName: 'NBA', seasons: 11 }), 'NBA (11 seasons)');
+  } finally {
+    setLocale('ko');
+  }
+  assert.equal(display('8강 토너먼트 탈락'), '8강 토너먼트 탈락');
+});
+
+test('generated players, league awards, play-by-play and survey labels follow the locale', () => {
+  const generated = { name: '김성훈', isPlayer: false };
+  const play = { text: '3점 성공', type: 'THREE_MAKE' } as const;
+  setLocale('en');
+  try {
+    assert.equal(awardName(generated), 'Sung-hoon Kim');
+    assert.equal(awardName({ ...generated, isPlayer: true }), generated.name);
+    assert.equal(livePlay(play, 'Alex'), 'Alex knocks down a three.');
+    assert.equal(display('라커룸 케미 70+ · 골밑 65+ 필요'), 'Team chemistry 70+ · INS 65+');
+    assert.equal(feedbackValue('홈 화면 (/)'), 'Home (/)');
+    assert.equal(feedbackValue('모바일 · 375x820 · Chrome (Linux)'), 'Mobile · 375x820 · Chrome (Linux)');
+    assert.equal(feedbackValue('NBA · 2026시즌 (정규시즌)'), 'NBA · 2026 season (Regular season)');
+    assert.equal(display('우승 3 · MVP 2 · 올스타 4'), 'Titles 3 · MVP 2 · All-Star selections 4');
+    for (const league of Object.values(LEAGUE_BALANCE_META)) {
+      assert.doesNotMatch(display(league.mvpBoardTitle), /[가-힣]/);
+      assert.doesNotMatch(display(league.royBoardTitle), /[가-힣]/);
+    }
+    for (const { title, options } of SURVEY_QUESTIONS) {
+      assert.doesNotMatch(display(title), /[가-힣]/);
+      for (const { label } of options) assert.doesNotMatch(display(label), /[가-힣]/);
+    }
+  } finally {
+    setLocale('ko');
+  }
+  assert.equal(awardName(generated), generated.name);
+  assert.equal(livePlay(play, 'Alex'), play.text);
 });

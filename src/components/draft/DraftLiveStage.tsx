@@ -1,5 +1,6 @@
 'use client';
 
+import { display } from '../../i18n/display';
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useCareerStore } from '../../store/useCareerStore';
@@ -115,7 +116,7 @@ export function DraftLiveStage() {
                   ? t('draft.DraftLiveStage.6')
                   : isKbl
                   ? t('draft.DraftLiveStage.7', { pickNumber: (dr.pickNumber) ?? '', name: (dr.draftedTeam?.name) ?? '', name2: career.name })
-                  : `“With the #${dr.pickNumber} pick, the ${dr.draftedTeam?.name} select ${career.name}!”`}
+                  : `“With the #${dr.pickNumber} pick, ${display(dr.draftedTeam?.name ?? '')} select ${career.name}!”`}
               </h2>
             </motion.div>
           )}
@@ -176,7 +177,7 @@ export function DraftLiveStage() {
                     onClick={() => finalizeDraftSigning('KBL')}
                     className="t-cta"
                   >
-                    {t('draft.DraftLiveStage.18', { shortName: (dr.draftedTeam?.shortName) ?? '' })}</button>
+                    {t('draft.DraftLiveStage.18', { shortName: display(dr.draftedTeam?.shortName ?? '') })}</button>
                 )}
 
                 {!isKbl && isFirstRound && (
@@ -195,7 +196,7 @@ export function DraftLiveStage() {
                         onClick={() => finalizeDraftSigning('TWO_WAY')}
                         className="t-cta"
                       >
-                        {t('draft.DraftLiveStage.20', { shortName: twoWayTargetTeam.shortName })}</button>
+                        {t('draft.DraftLiveStage.20', { shortName: display(twoWayTargetTeam.shortName) })}</button>
                     )}
 
                     <div className="grid grid-cols-2 gap-2.5">

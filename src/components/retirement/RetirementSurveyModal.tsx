@@ -1,5 +1,6 @@
 'use client';
 
+import { display } from '../../i18n/display';
 import React, { useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { Modal } from '../common/Modal';
@@ -100,11 +101,11 @@ export function RetirementSurveyModal({ open, career, onClose }: RetirementSurve
         {SURVEY_QUESTIONS.map((question, index) => (
           <fieldset key={question.id} className="space-y-2">
             <legend className="text-[13px] font-bold text-[var(--t-g800)]">
-              {index + 1}. {question.title}
+              {index + 1}. {display(question.title)}
             </legend>
             <div
               role="radiogroup"
-              aria-label={question.title}
+              aria-label={display(question.title)}
               className="grid grid-cols-5 gap-1"
             >
               {question.options.map((option) => {
@@ -126,7 +127,7 @@ export function RetirementSurveyModal({ open, career, onClose }: RetirementSurve
                         : 'bg-[var(--t-g100)] text-[var(--t-g800)] hover:bg-[var(--t-g200)]/80'
                     }`}
                   >
-                    {option.label}
+                    {display(option.label)}
                   </button>
                 );
               })}

@@ -6,6 +6,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import { t } from '../src/i18n';
 
 export const metadata: Metadata = {
+  manifest: '/manifest.webmanifest',
   title: t('app.layout.1'),
   description:
     t('app.layout.2'),

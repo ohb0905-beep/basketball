@@ -110,7 +110,7 @@ export function JerseyRetirementStage({
                 </div>
               </div>
               <p className="text-[11px] font-bold tracking-[0.08em] text-white/80 truncate">
-                {team.shortName}
+                {display(team.shortName)}
               </p>
               <p className="text-[48px] font-bold leading-none tracking-[-0.04em] text-white tabular-nums my-2">
                 {jerseyNumber}

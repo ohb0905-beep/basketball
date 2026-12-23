@@ -404,7 +404,7 @@ export function BestFiveCourt() {
                         {rec.isUserRecord && (
                           <span className="font-bold text-[var(--t-accent-ink)] mr-1">{t('home.BestFiveCourt.20')}</span>
                         )}
-                        {rec.holderName} · {display(rec.teamName)} ({rec.year})
+                        {rec.isUserRecord ? rec.holderName : display(rec.holderName)} · {display(rec.teamName)} ({rec.year})
                       </span>
                     </div>
                     <span
@@ -433,7 +433,7 @@ export function BestFiveCourt() {
         }
         subtitle={
           selectedEntry
-            ? `${selectedEntry.primaryPos} · ${selectedEntry.legacyTitle}`
+            ? `${selectedEntry.primaryPos} · ${display(selectedEntry.legacyTitle)}`
             : undefined
         }
         onClose={closeEntry}
@@ -444,7 +444,7 @@ export function BestFiveCourt() {
               <TeamEmblem team={selectedEntry.iconicTeam} size="lg" />
               <div className="min-w-0">
                 <p className="text-[16px] font-bold text-[var(--t-g900)] truncate">
-                  {selectedEntry.iconicTeam.name}
+                  {display(selectedEntry.iconicTeam.name)}
                 </p>
                 <p className="text-[13px] font-semibold text-[var(--t-accent-ink)] mt-0.5">
                   {selectedEntry.jerseyRetired

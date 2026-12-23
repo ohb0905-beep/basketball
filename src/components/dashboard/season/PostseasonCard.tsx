@@ -66,7 +66,7 @@ export function PostseasonCard({
                     ? t('dashboard.season.PostseasonCard.3', { shortName: display(championEntry.team.shortName), playoffResultLabel: display(bracket.playoffResultLabel) })
                     : bracket.playerReachedFinals
                     ? t('dashboard.season.PostseasonCard.4')
-                    : myCurrentSeries?.roundLabel || t('dashboard.season.PostseasonCard.5', { currentRound: bracket.currentRound })}
+                    : display(myCurrentSeries?.roundLabel || '') || t('dashboard.season.PostseasonCard.5', { currentRound: bracket.currentRound })}
                 </h2>
               </div>
               {!bracket.championTeamId && (
@@ -99,7 +99,13 @@ export function PostseasonCard({
               <div className="py-4 px-3 rounded-2xl bg-[var(--t-g100)] space-y-2.5">
                 <div className="flex items-center justify-between text-[11px] font-semibold text-[var(--t-g500)] px-1">
                   <span>
-                    {t('dashboard.season.PostseasonCard.8', { roundLabel: myCurrentSeries.roundLabel, bestOf: myCurrentSeries.bestOf, winsNeeded: myCurrentSeries.winsNeeded })}</span>
+                    {myCurrentSeries.bestOf === 1
+                      ? `${display(myCurrentSeries.roundLabel)} · ${t('dashboard.bracket.bracketParts.4')}`
+                      : t('dashboard.season.PostseasonCard.8', {
+                          roundLabel: display(myCurrentSeries.roundLabel),
+                          bestOf: myCurrentSeries.bestOf,
+                          winsNeeded: myCurrentSeries.winsNeeded,
+                        })}</span>
                   <span className="text-[var(--t-accent-ink)]">
                     {myCurrentSeries.winnerId ? t('dashboard.season.PostseasonCard.9') : t('dashboard.season.PostseasonCard.10')}
                   </span>

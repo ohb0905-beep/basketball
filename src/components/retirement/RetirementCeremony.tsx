@@ -115,14 +115,14 @@ function TeamStintsTimeline({ stints }: { stints: TeamStintSummary[] }) {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline justify-between gap-2">
                     <h4 className="text-[15px] font-bold text-[var(--t-g900)] truncate">
-                      {stint.teamName}
+                      {display(stint.teamName)}
                     </h4>
                     <span className="text-[12px] font-semibold text-[var(--t-g500)] tabular-nums shrink-0">
                       {yearSpan}
                     </span>
                   </div>
                   <p className="text-[12px] text-[var(--t-g500)] tabular-nums mt-0.5">
-                    {t('retirement.RetirementCeremony.5', { leagueShortName: stint.leagueShortName, seasons: stint.seasons, gp: stint.gp, peakOvr: stint.peakOvr })}
+                    {t('retirement.RetirementCeremony.5', { leagueShortName: display(stint.leagueShortName), seasons: stint.seasons, gp: stint.gp, peakOvr: stint.peakOvr })}
                   </p>
                   <p className="text-[13px] font-semibold text-[var(--t-g800)] tabular-nums mt-1.5">
                     {stint.avgPpg.toFixed(1)} PPG · {stint.avgRpg.toFixed(1)} RPG ·{' '}
@@ -286,7 +286,7 @@ function SeasonStatsTable({ retro }: { retro: CareerRetrospective }) {
                   </td>
                   <td className="py-2.5 px-2 whitespace-nowrap">
                     <span className="font-semibold text-[var(--t-g800)]">
-                      {s.teamShortName}
+                      {display(s.teamShortName)}
                     </span>
                     <span className="text-[11px] text-[var(--t-g500)] ml-1">
                       {s.leagueShortName}
@@ -642,7 +642,7 @@ export function RetirementCeremony({
               {currentChapter.key === 'PROLOGUE' && (
                 <div className="space-y-6">
                   <div className="space-y-2">
-                    <p className="text-[12px] font-bold text-[var(--t-gold)] tabular-nums">{t('retirement.RetirementCeremony.35', { retirementReasonLabel: retro.retirementReasonLabel })}
+                    <p className="text-[12px] font-bold text-[var(--t-gold)] tabular-nums">{t('retirement.RetirementCeremony.35', { retirementReasonLabel: display(retro.retirementReasonLabel) })}
                     </p>
                     <h1 className="text-[28px] sm:text-[34px] font-bold tracking-[-0.03em] text-[var(--t-g900)] leading-[1.2] text-balance">
                       #{retro.jerseyNumber} {retro.playerName}
@@ -726,14 +726,14 @@ export function RetirementCeremony({
                           {t('retirement.RetirementCeremony.48', { year: retro.peakSeason.year, age: retro.peakSeason.age })}</span>
                       </div>
                       <p className="text-[17px] font-bold text-[var(--t-g900)]">
-                        {retro.peakSeason.teamName} ({retro.peakSeason.leagueShortName}) · OVR{' '}
+                        {display(retro.peakSeason.teamName)} ({display(retro.peakSeason.leagueShortName)}) · OVR{' '}
                         {retro.peakSeason.ovr}
                       </p>
                       <p className="text-[13px] text-[var(--t-g600)] tabular-nums">
                         {t('retirement.RetirementCeremony.49', { ppg: retro.peakSeason.ppg.toFixed(1), rpg: retro.peakSeason.rpg.toFixed(1), apg: retro.peakSeason.apg.toFixed(1), fgPct: retro.peakSeason.fgPct.toFixed(1), tpPct: retro.peakSeason.tpPct.toFixed(1) })}</p>
                       <p className="text-[12px] text-[var(--t-g500)]">
-                        {t('retirement.RetirementCeremony.50', { wins: retro.peakSeason.wins, losses: retro.peakSeason.losses, playoffResult: retro.peakSeason.playoffResult, v: retro.peakSeason.headline
-                          ? ` — ${retro.peakSeason.headline}`
+                        {t('retirement.RetirementCeremony.50', { wins: retro.peakSeason.wins, losses: retro.peakSeason.losses, playoffResult: display(retro.peakSeason.playoffResult), v: retro.peakSeason.headline
+                          ? ` — ${display(retro.peakSeason.headline)}`
                           : '' })}
                       </p>
                     </div>
@@ -784,7 +784,7 @@ export function RetirementCeremony({
                     <p className="text-[12px] font-bold text-[var(--t-gold)] tabular-nums">
                       {t('retirement.RetirementCeremony.55', { v: String(chapters.length).padStart(2, '0') })}</p>
                     <h2 className="text-[26px] sm:text-[30px] font-bold tracking-[-0.03em] text-[var(--t-g900)] text-balance">
-                      {retro.legacyTitle}
+                      {display(retro.legacyTitle)}
                     </h2>
                     <p className="text-[14px] text-[var(--t-g600)] leading-[1.7] max-w-[48ch] mx-auto">
                       {retro.epitaph}
@@ -817,7 +817,7 @@ export function RetirementCeremony({
                     <div className="py-2.5 flex items-center justify-between gap-3">
                       <span className="text-[var(--t-g500)]">{t('retirement.RetirementCeremony.59')}</span>
                       <span className="font-bold text-[var(--t-g900)]">
-                        {retro.jerseyCeremony.honoredTeam.name}
+                        {display(retro.jerseyCeremony.honoredTeam.name)}
                         {retro.jerseyCeremony.jerseyRetired
                           ? t('retirement.RetirementCeremony.60', { jerseyNumber: retro.jerseyNumber })
                           : ''}
@@ -883,10 +883,10 @@ export function RetirementCeremony({
                     #{retro.jerseyNumber} {retro.playerName}
                   </h1>
                   <p className="text-[13px] font-semibold text-[var(--t-accent-ink)] truncate">
-                    {t('retirement.RetirementCeremony.66', { legacyTitle: retro.legacyTitle, legacyScore: retro.legacyScore.toLocaleString() })}
+                    {t('retirement.RetirementCeremony.66', { legacyTitle: display(retro.legacyTitle), legacyScore: retro.legacyScore.toLocaleString() })}
                   </p>
                   <p className="text-[12px] text-[var(--t-g500)] tabular-nums mt-0.5">
-                    {careerSpanText} · {retro.retirementReasonLabel}
+                    {careerSpanText} · {display(retro.retirementReasonLabel)}
                   </p>
                 </div>
               </div>
@@ -1035,7 +1035,7 @@ export function RetirementCeremony({
                     <TeamEmblem team={retro.jerseyCeremony.honoredTeam} size="lg" />
                     <div className="min-w-0 flex-1 space-y-0.5">
                       <h3 className="text-[17px] font-bold text-[var(--t-g900)] truncate">
-                        {retro.jerseyCeremony.honoredTeam.name}
+                        {display(retro.jerseyCeremony.honoredTeam.name)}
                       </h3>
                       <p className="text-[12px] text-[var(--t-g600)] tabular-nums">
                         {t('retirement.RetirementCeremony.84', { honoredTeamSeasons: retro.jerseyCeremony.honoredTeamSeasons, honoredTeamPoints: retro.jerseyCeremony.honoredTeamPoints.toLocaleString(), honoredTeamChamps: retro.jerseyCeremony.honoredTeamChamps, honoredTeamMvps: retro.jerseyCeremony.honoredTeamMvps })}
@@ -1088,7 +1088,7 @@ export function RetirementCeremony({
                       >
                         <div className="min-w-0">
                           <span className="font-bold text-[var(--t-g900)]">
-                            {rec.leagueShortName} {display(rec.label)}
+                            {display(rec.leagueShortName)} {display(rec.label)}
                           </span>
                           <span className="block text-[12px] text-[var(--t-g500)]">
                             {display(rec.teamName)} ({rec.year})

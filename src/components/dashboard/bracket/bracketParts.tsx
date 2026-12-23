@@ -1,5 +1,6 @@
 'use client';
 
+import { display } from '../../../i18n/display';
 import { motion } from 'motion/react';
 import {
   PlayoffBracketState,
@@ -51,7 +52,7 @@ export function SeriesSlotCard({
           {placeholderTitle}
         </span>
         {byeSeed ? (
-          <span className="text-[10px] font-bold text-[var(--t-g600)] truncate max-w-full">{t('dashboard.bracket.bracketParts.1', { v: byeSeed.conferenceRank || byeSeed.rank, shortName: byeSeed.team.shortName })}</span>
+          <span className="text-[10px] font-bold text-[var(--t-g600)] truncate max-w-full">{t('dashboard.bracket.bracketParts.1', { v: byeSeed.conferenceRank || byeSeed.rank, shortName: display(byeSeed.team.shortName) })}</span>
         ) : (
           <span className="text-[10px] text-[var(--t-g400)]">{t('dashboard.bracket.bracketParts.2')}</span>
         )}
@@ -123,7 +124,7 @@ export function SeriesSlotCard({
               hiIsPlayer || hiWon ? 'font-bold' : 'font-medium'
             }`}
           >
-            {match.higherSeed.team.shortName}
+            {display(match.higherSeed.team.shortName)}
           </span>
         </div>
         <span
@@ -161,7 +162,7 @@ export function SeriesSlotCard({
               loIsPlayer || loWon ? 'font-bold' : 'font-medium'
             }`}
           >
-            {match.lowerSeed.team.shortName}
+            {display(match.lowerSeed.team.shortName)}
           </span>
         </div>
         <span
