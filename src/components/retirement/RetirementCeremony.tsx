@@ -1,5 +1,6 @@
 'use client';
 
+import { display } from '../../i18n/display';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
@@ -34,7 +35,7 @@ import { CareerShareModal } from './CareerShareModal';
 import { CareerTrajectoryChart } from './CareerTrajectoryChart';
 import { JerseyRetirementStage } from './JerseyRetirementStage';
 import { TrophyCabinetSection } from './TrophyCabinetSection';
-import { t } from '../../i18n';
+import { localizedLink, t } from '../../i18n';
 
 type ChapterKey =
   | 'PROLOGUE'
@@ -365,7 +366,7 @@ function ManagerModeEntryCard() {
         {t('retirement.RetirementCeremony.93')}
       </p>
       <a
-        href="https://manager.roadtomvp.com/?ref=player-retirement"
+        href={localizedLink('https://manager.roadtomvp.com/?ref=player-retirement')}
         target="_blank"
         rel="noopener noreferrer"
         data-testid="manager-mode-entry-cta"
@@ -1082,15 +1083,15 @@ export function RetirementCeremony({
                   <div className="divide-y divide-[var(--t-g100)]">
                     {retro.brokenRecords.map((rec, idx) => (
                       <div
-                        key={`${rec.league}_${rec.label}_${idx}`}
+                        key={`${rec.league}_${display(rec.label)}_${idx}`}
                         className="py-2.5 flex items-center justify-between gap-3 text-[13px]"
                       >
                         <div className="min-w-0">
                           <span className="font-bold text-[var(--t-g900)]">
-                            {rec.leagueShortName} {rec.label}
+                            {rec.leagueShortName} {display(rec.label)}
                           </span>
                           <span className="block text-[12px] text-[var(--t-g500)]">
-                            {rec.teamName} ({rec.year})
+                            {display(rec.teamName)} ({rec.year})
                           </span>
                         </div>
                         <span className="font-bold text-[var(--t-accent)] tabular-nums shrink-0">

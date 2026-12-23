@@ -1,5 +1,6 @@
 'use client';
 
+import { display } from '../../../i18n/display';
 import React, { useState } from 'react';
 import { LEAGUE_CONFIG } from '../../../data/leagues';
 import { Modal } from '../../common/Modal';
@@ -47,7 +48,7 @@ export function SeasonDetailSheet({
         title={lastSeason ? t('dashboard.season.SeasonDetailSheet.1', { year: lastSeason.year }) : ''}
         subtitle={
           lastSeason
-            ? t('dashboard.season.SeasonDetailSheet.2', { name: leagueInfo.name, wins: lastSeason.wins, losses: lastSeason.losses })
+            ? t('dashboard.season.SeasonDetailSheet.2', { name: display(leagueInfo.name), wins: lastSeason.wins, losses: lastSeason.losses })
             : undefined
         }
         onClose={() => setShowDetailSheet(false)}
@@ -168,7 +169,7 @@ export function SeasonDetailSheet({
                             ? row.conferenceRank || row.rank
                             : row.rank}
                         </span>
-                        <span className="truncate">{row.team.name}</span>
+                        <span className="truncate">{display(row.team.name)}</span>
                       </div>
                       <div className="flex items-center gap-3 shrink-0">
                         <span className="font-semibold">

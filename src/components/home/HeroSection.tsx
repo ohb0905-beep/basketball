@@ -1,12 +1,13 @@
 'use client';
 
+import { display } from '../../i18n/display';
 import React from 'react';
 import { ChevronRight } from 'lucide-react';
 import { LEAGUE_CONFIG } from '../../data/leagues';
 import { useCareerStore } from '../../store/useCareerStore';
 import { BestFiveCourt } from './BestFiveCourt';
 import { InstallGuideBanner } from '../pwa/InstallGuideBanner';
-import { t } from '../../i18n';
+import { localizedLink, t } from '../../i18n';
 
 interface HeroSectionProps {
   onRequestResetModal?: () => void;
@@ -24,7 +25,7 @@ export function HeroSection({ onRequestResetModal }: HeroSectionProps = {}) {
 
       {/* 감독모드 진입 배너 (메인 화면 상단) */}
       <a
-        href="https://manager.roadtomvp.com/?ref=player-main"
+        href={localizedLink('https://manager.roadtomvp.com/?ref=player-main')}
         target="_blank"
         rel="noopener noreferrer"
         data-testid="home-manager-entry-banner"
@@ -79,7 +80,7 @@ export function HeroSection({ onRequestResetModal }: HeroSectionProps = {}) {
                 <span className="block text-[14px] font-bold text-[var(--t-g900)] truncate">
                   {t('home.HeroSection.4', { name: career.name })}</span>
                 <span className="block text-[12px] text-[var(--t-g600)] tabular-nums truncate">
-                  {LEAGUE_CONFIG[career.league].shortName} · {career.team.shortName} · OVR {career.ovr}
+                  {display(LEAGUE_CONFIG[career.league].shortName)} · {display(career.team.shortName)} · OVR {career.ovr}
                 </span>
               </div>
               <ChevronRight className="w-5 h-5 text-[var(--t-g400)] shrink-0" />

@@ -1,5 +1,6 @@
 'use client';
 
+import { display } from '../../i18n/display';
 import React from 'react';
 import { LEAGUE_CONFIG } from '../../data/leagues';
 import {
@@ -28,7 +29,7 @@ export function PlayerHeader({ career }: { career: CareerState }) {
     career.playstyle || 'ALL_ROUNDER',
     career.primaryPos
   ).label;
-  const traitLabels = (career.traits || []).map((tId) => getTraitInfo(tId).name);
+  const traitLabels = (career.traits || []).map((tId) => display(getTraitInfo(tId).name));
   const cash = getEffectiveCashBalance(career);
   const militaryStatus = getMilitaryStatusDisplay(career);
   // 1.2.0: 병역 상태는 대한민국 국적에만 표시하고, 국적은 이름 옆에 국기로 보여 줍니다.
@@ -52,11 +53,11 @@ export function PlayerHeader({ career }: { career: CareerState }) {
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 text-[12px] text-[var(--t-g500)] truncate">
               <span className="font-bold text-[var(--t-accent-ink)] shrink-0">
-                {leagueInfo.shortName}
+                {display(leagueInfo.shortName)}
               </span>
               <span aria-hidden="true">·</span>
               <span className="font-medium text-[var(--t-g700)] truncate">
-                {career.team.name}
+                {display(career.team.name)}
               </span>
               {isAtGrowthCap && (
                 <>
@@ -86,8 +87,8 @@ export function PlayerHeader({ career }: { career: CareerState }) {
               <span
                 data-testid="header-nationality"
                 role="img"
-                aria-label={t('dashboard.PlayerHeader.3', { name: nationalityInfo.name })}
-                title={nationalityInfo.name}
+                aria-label={t('dashboard.PlayerHeader.3', { name: display(nationalityInfo.name) })}
+                title={display(nationalityInfo.name)}
               >
                 {nationalityInfo.flag}
               </span>{' '}{t('dashboard.PlayerHeader.2', { primaryPos: career.primaryPos, v: career.secondaryPos ? `/${career.secondaryPos}` : '', heightCm: career.heightCm, age: career.age })}</p>
@@ -100,12 +101,12 @@ export function PlayerHeader({ career }: { career: CareerState }) {
                     data-testid="header-military-status"
                     className={`font-semibold ${militaryToneClass}`}
                   >
-                    {militaryStatus.label}
+                    {display(militaryStatus.label)}
                   </span>
                   {' · '}
                 </>
               )}
-              {playstyleLabel}
+              {display(playstyleLabel)}
               {traitLabels.length > 0 ? ` · ${traitLabels.join(' · ')}` : ''}
             </p>
           </div>
@@ -126,7 +127,7 @@ export function PlayerHeader({ career }: { career: CareerState }) {
         <div className="min-w-0">
           <span className="block text-[11px] text-[var(--t-g500)]">{t('dashboard.PlayerHeader.4')}</span>
           <span className="block text-[13px] font-bold text-[var(--t-g900)] truncate mt-0.5">
-            {career.role}
+            {display(career.role)}
           </span>
         </div>
 
@@ -143,7 +144,7 @@ export function PlayerHeader({ career }: { career: CareerState }) {
             data-testid="header-contract-summary"
             className="block text-[13px] font-bold text-[var(--t-g900)] tabular-nums truncate mt-0.5"
           >
-            {formatHeaderContractSummary(career)}
+            {display(formatHeaderContractSummary(career))}
           </span>
         </div>
 

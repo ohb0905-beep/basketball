@@ -1,13 +1,13 @@
 'use client';
 
 import React, { useSyncExternalStore } from 'react';
-import { CONTACT_EMAIL, GAME_NAME, GAME_VERSION } from '../../config/appMeta';
+import { CONTACT_EMAIL, GAME_VERSION } from '../../config/appMeta';
 import {
   hasUnseenPatchNotes,
   markPatchNotesSeen,
   subscribePatchNotesSeen,
 } from '../../lib/patchNotesSeen';
-import { t } from '../../i18n';
+import { getLocale, localizedLink, t } from '../../i18n';
 
 export interface FooterProps {
   onRequestFeedbackModal?: () => void;
@@ -57,7 +57,7 @@ export function Footer({
                 v{GAME_VERSION}
               </span>
               <a
-                href="/patch-notes"
+                href={`/patch-notes?lang=${getLocale()}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="footer-patch-notes-link"
@@ -78,14 +78,14 @@ export function Footer({
           <nav aria-label={t('common.Footer.2')} className="flex flex-col items-center sm:items-start">
             <span className="min-h-[32px] inline-flex items-center font-bold text-[var(--t-g500)]">{t('common.Footer.2')}</span>
               <a
-                href="https://home.roadtomvp.com"
+                href={localizedLink('https://home.roadtomvp.com')}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="footer-home-link"
                 className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
               >{t('common.Footer.3')}</a>
               <a
-                href="https://manager.roadtomvp.com/"
+                href={localizedLink('https://manager.roadtomvp.com/')}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="footer-manager-link"
@@ -96,21 +96,21 @@ export function Footer({
           <nav aria-label={t('common.Footer.5')} className="flex flex-col items-center sm:items-start">
             <span className="min-h-[32px] inline-flex items-center font-bold text-[var(--t-g500)]">{t('common.Footer.6')}</span>
               <a
-                href="https://home.roadtomvp.com/guide#mvp"
+                href={localizedLink('https://home.roadtomvp.com/guide#mvp')}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="footer-guide-link"
                 className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
               >{t('common.Footer.7')}</a>
               <a
-                href="https://home.roadtomvp.com/mvp-guide"
+                href={localizedLink('https://home.roadtomvp.com/mvp-guide')}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="footer-mvp-guide-link"
                 className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
               >{t('common.Footer.8')}</a>
               <a
-                href="https://home.roadtomvp.com/manager-guide"
+                href={localizedLink('https://home.roadtomvp.com/manager-guide')}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="footer-manager-guide-link"
@@ -121,21 +121,21 @@ export function Footer({
           <nav aria-label={t('common.Footer.10')} className="flex flex-col items-center sm:items-start">
             <span className="min-h-[32px] inline-flex items-center font-bold text-[var(--t-g500)]">{t('common.Footer.11')}</span>
               <a
-                href="https://home.roadtomvp.com/about"
+                href={localizedLink('https://home.roadtomvp.com/about')}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="footer-about-link"
                 className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
               >{t('common.Footer.12')}</a>
               <a
-                href="/privacy"
+                href={`/privacy?lang=${getLocale()}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="footer-privacy-link"
                 className="min-h-[32px] inline-flex items-center font-medium text-[var(--t-g600)] hover:text-[var(--t-g900)] hover:underline underline-offset-4 whitespace-nowrap transition-colors"
               >{t('common.Footer.13')}</a>
               <a
-                href="/terms"
+                href={`/terms?lang=${getLocale()}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="footer-terms-link"
@@ -171,7 +171,7 @@ export function Footer({
           suppressHydrationWarning
           className="text-[11px] text-[var(--t-g400)] tabular-nums text-center sm:text-left"
         >
-          © {COPYRIGHT_YEAR} {GAME_NAME}(Road to MVP). All rights reserved.
+          © {COPYRIGHT_YEAR} Road to MVP. All rights reserved.
         </p>
       </div>
     </footer>

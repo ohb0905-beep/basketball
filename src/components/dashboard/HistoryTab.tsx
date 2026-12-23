@@ -1,5 +1,6 @@
 'use client';
 
+import { display } from '../../i18n/display';
 import React, { useState } from 'react';
 import { LEAGUE_CONFIG } from '../../data/leagues';
 import { getLeagueRecordChases } from '../../engine/recordBookEngine';
@@ -214,7 +215,7 @@ export function HistoryTab() {
                   <span className="text-[15px] font-bold text-[var(--t-g900)]">
                     {rv.name}{' '}
                     <span className="text-[12px] font-medium text-[var(--t-g500)]">
-                      {rv.pos} · {rv.teamName}
+                      {rv.pos} · {display(rv.teamName)}
                     </span>
                   </span>
                   <span className="text-[13px] font-bold text-[var(--t-accent)] tabular-nums shrink-0">
@@ -290,7 +291,7 @@ export function HistoryTab() {
                             {t('dashboard.HistoryTab.39', { year: log.year, age: log.age, v: LEAGUE_CONFIG[log.league]?.shortName || log.league })}
                           </span>
                           <div className="text-[15px] font-bold text-[var(--t-g900)] truncate">
-                            {log.teamName}
+                            {display(log.teamName)}
                           </div>
                         </div>
                         <span className="text-[13px] font-bold text-[var(--t-accent)] tabular-nums shrink-0">
@@ -331,7 +332,7 @@ export function HistoryTab() {
                 <div key={m.id} className="relative space-y-0.5">
                   <span className="absolute -left-5 top-1.5 w-[10px] h-[10px] rounded-full bg-[var(--t-g400)] border-2 border-[var(--t-card)]" />
                   <div className="text-[12px] font-semibold text-[var(--t-g500)] tabular-nums">
-                    {t('dashboard.HistoryTab.41', { year: m.year, age: m.age, teamName: m.teamName })}
+                    {t('dashboard.HistoryTab.41', { year: m.year, age: m.age, teamName: display(m.teamName) })}
                   </div>
                   <div className="text-[14px] font-bold text-[var(--t-g900)]">
                     {m.title}
@@ -369,17 +370,17 @@ export function HistoryTab() {
               {recordChases.map(({ entry, currentValue, progressPct, isAlreadyHolder }) => {
                 const isInt = entry.unit === '점' || entry.unit === '회';
                 const formattedTarget = isInt
-                  ? `${entry.value.toLocaleString()}${entry.unit}`
-                  : `${entry.value.toFixed(1)} ${entry.unit}`;
+                  ? `${entry.value.toLocaleString()}${display(entry.unit)}`
+                  : `${entry.value.toFixed(1)} ${display(entry.unit)}`;
                 const formattedCurr = isInt
-                  ? `${currentValue.toLocaleString()}${entry.unit}`
-                  : `${currentValue.toFixed(1)} ${entry.unit}`;
+                  ? `${currentValue.toLocaleString()}${display(entry.unit)}`
+                  : `${currentValue.toFixed(1)} ${display(entry.unit)}`;
 
                 return (
                   <div key={entry.id} className="py-3 first:pt-0 last:pb-0 space-y-1.5">
                     <div className="flex items-baseline justify-between gap-2">
                       <span className="text-[14px] font-bold text-[var(--t-g900)]">
-                        {entry.label}
+                        {display(entry.label)}
                       </span>
                       <span
                         className={`text-[15px] font-bold tabular-nums shrink-0 ${
@@ -397,7 +398,7 @@ export function HistoryTab() {
                         {entry.isUserRecord && (
                           <span className="font-bold text-[var(--t-accent-ink)] mr-1">{t('dashboard.HistoryTab.42')}</span>
                         )}
-                        {entry.holderName} · {entry.teamName} ({entry.year})
+                        {entry.holderName} · {display(entry.teamName)} ({entry.year})
                       </span>
                       {currentValue > 0 && !isAlreadyHolder && (
                         <span className="tabular-nums shrink-0 font-semibold text-[var(--t-g700)]">{t('dashboard.HistoryTab.43', { formattedCurr })}

@@ -1,6 +1,7 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DEFAULT_LOCALE, getLocale, isSupportedLocale, setLocale, t } from './index';
+import { display } from './display';
+import { localizedLink, DEFAULT_LOCALE, getLocale, isSupportedLocale, setLocale, t } from './index';
 import { ko, type MessageKey } from './ko';
 import { en } from './en';
 import { scanAll } from '../../scripts/i18n-scan';
@@ -24,13 +25,28 @@ describe('t()', () => {
   });
 
   test('지원하지 않는 언어로는 바뀌지 않는다', () => {
-    assert.equal(isSupportedLocale('en'), false);
-    setLocale('en');
+    assert.equal(isSupportedLocale('fr'), false);
+    setLocale('fr' as typeof DEFAULT_LOCALE);
     assert.equal(getLocale(), 'ko');
   });
 });
 
 describe('사전', () => {
+  test('English covers every screen key', () => {
+    assert.deepEqual(Object.keys(en).sort(), Object.keys(ko).sort());
+    setLocale('en');
+    try {
+      assert.equal(t('app.1'), 'Season');
+      assert.equal(display('경복고등학교 다음 학년 진급'), 'Gyeongbok High School · Advance to next year');
+      assert.equal(display('미필 (만 27세)'), 'Service due at 27');
+      assert.equal(display('코치의 기회'), 'A chance from the coach');
+      assert.equal(localizedLink('https://home.roadtomvp.com/guide?ref=game#mvp'),
+        'https://home.roadtomvp.com/guide?ref=game&lang=en#mvp');
+    } finally {
+      setLocale('ko');
+    }
+    assert.equal(display('경복고등학교 다음 학년 진급'), '경복고등학교 다음 학년 진급');
+  });
   test('영어 사전의 키는 모두 한국어 사전에 있고 자리표시자가 같다', () => {
     for (const [key, text] of Object.entries(en)) {
       const source = ko[key as MessageKey];

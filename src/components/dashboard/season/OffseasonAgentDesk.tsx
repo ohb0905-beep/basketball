@@ -1,5 +1,6 @@
 'use client';
 
+import { display } from '../../../i18n/display';
 import React, { useState } from 'react';
 import { ChevronRight, Lock, RotateCcw } from 'lucide-react';
 import {
@@ -160,7 +161,7 @@ export function OffseasonAgentDesk({
               <div className="space-y-1">
                 <span className="block text-[12px] font-bold text-[var(--t-accent-ink)]">{t('dashboard.season.OffseasonAgentDesk.17')}</span>
                 <p className="text-[13px] text-[var(--t-g700)] leading-relaxed">
-                  {t('dashboard.season.OffseasonAgentDesk.18', { shortName: career.team.shortName })}</p>
+                  {t('dashboard.season.OffseasonAgentDesk.18', { shortName: display(career.team.shortName) })}</p>
               </div>
               <div className="divide-y divide-[var(--t-g200)]/60 -mx-1.5">
                 {contenderPathOptions.map((option) => (
@@ -177,7 +178,7 @@ export function OffseasonAgentDesk({
                     {option.targetTeam && <TeamEmblem team={option.targetTeam} size="sm" />}
                     <div className="min-w-0 flex-1 space-y-0.5">
                       <span className="block text-[15px] font-bold text-[var(--t-g900)] truncate">
-                        {option.targetTeam?.name ?? option.title}
+                        {display(option.targetTeam?.name ?? option.title)}
                       </span>
                       <span className="block text-[12px] text-[var(--t-g600)] truncate tabular-nums">
                         {option.locked
@@ -245,9 +246,9 @@ export function OffseasonAgentDesk({
                       <TeamEmblem team={career.team} size="md" />
                       <div className="min-w-0 flex-1">
                         <span className="block text-[11px] font-bold text-[var(--t-accent-ink)]">
-                          {t('dashboard.season.OffseasonAgentDesk.24', { shortName: LEAGUE_CONFIG[career.league].shortName })}</span>
+                          {t('dashboard.season.OffseasonAgentDesk.24', { shortName: display(LEAGUE_CONFIG[career.league].shortName) })}</span>
                         <span className="block text-[16px] font-bold text-[var(--t-g900)] truncate">
-                          {career.team.name}
+                          {display(career.team.name)}
                         </span>
                         <span className="block text-[12px] text-[var(--t-g600)] tabular-nums mt-0.5">{t('dashboard.season.OffseasonAgentDesk.25', { formatCurrencyDetailed: formatCurrencyDetailed(career.annualSalary), contractYearsLeft: career.contractYearsLeft })}{' '}
                           {stayOption.promisedRoleLabel || t('dashboard.season.OffseasonAgentDesk.26')}
@@ -279,10 +280,10 @@ export function OffseasonAgentDesk({
                         >
                           <div className="min-w-0 flex-1 space-y-0.5">
                             <span className="block text-[14px] font-bold text-[var(--t-g900)] truncate">
-                              {option.title}
+                              {display(option.title)}
                             </span>
                             <span className="block text-[12px] text-[var(--t-g500)] truncate">
-                              {option.subtitle}
+                              {display(option.subtitle)}
                             </span>
                           </div>
                           <ChevronRight className="w-4 h-4 text-[var(--t-g400)] shrink-0" />
@@ -339,7 +340,7 @@ export function OffseasonAgentDesk({
                           <div className="min-w-0 flex-1 space-y-0.5">
                             <div className="flex items-center gap-1.5">
                               <span className="text-[15px] font-bold text-[var(--t-g900)] truncate">
-                                {option.title}
+                                {display(option.title)}
                               </span>
                               {option.locked && (
                                 <Lock className="w-3.5 h-3.5 text-[var(--t-g400)] shrink-0" />
@@ -347,7 +348,7 @@ export function OffseasonAgentDesk({
                             </div>
                             <p className="text-[12px] text-[var(--t-g500)] line-clamp-2 tabular-nums leading-snug">
                               <OptionLeagueLabel option={option} />
-                              {dirLabel} · {roleText} · {chanceText}
+                              {display(dirLabel)} · {display(roleText)} · {chanceText}
                             </p>
                           </div>
 
@@ -399,7 +400,7 @@ export function OffseasonAgentDesk({
                     <div className="min-w-0 flex-1 space-y-0.5">
                       <div className="flex items-center gap-1.5">
                         <span className="text-[15px] font-bold text-[var(--t-g900)] truncate">
-                          {option.title}
+                          {display(option.title)}
                         </span>
                         {option.locked && (
                           <Lock className="w-3.5 h-3.5 text-[var(--t-g400)] shrink-0" />
@@ -407,7 +408,7 @@ export function OffseasonAgentDesk({
                       </div>
                       <p className="text-[12px] text-[var(--t-g500)] line-clamp-2 tabular-nums leading-snug">
                         <OptionLeagueLabel option={option} />
-                        {dirLabel} · {roleText} · {salaryText}
+                        {display(dirLabel)} · {display(roleText)} · {display(salaryText)}
                       </p>
                     </div>
 
@@ -441,7 +442,7 @@ function OptionLeagueLabel({ option }: { option: OffseasonOption }) {
         data-testid="offseason-option-league"
         className="font-bold text-[var(--t-accent-ink)]"
       >
-        {leagueInfo.shortName}
+        {display(leagueInfo.shortName)}
       </span>
       {' · '}
     </>

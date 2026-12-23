@@ -17,10 +17,10 @@ const TACTIC_OPTIONS: {
   label: string;
   effect: string;
 }[] = [
-  { id: 'ACE_HERO', label: t('dashboard.LiveGameBroadcast.1'), effect: t('dashboard.LiveGameBroadcast.2') },
-  { id: 'UNSELFISH_PASS', label: t('dashboard.LiveGameBroadcast.3'), effect: t('dashboard.LiveGameBroadcast.4') },
-  { id: 'LOCKDOWN_DEFENSE', label: t('dashboard.LiveGameBroadcast.5'), effect: t('dashboard.LiveGameBroadcast.6') },
-  { id: 'PACE_CONSERVE', label: t('dashboard.LiveGameBroadcast.7'), effect: t('dashboard.LiveGameBroadcast.8') },
+  { id: 'ACE_HERO', get label() { return t('dashboard.LiveGameBroadcast.1'); }, get effect() { return t('dashboard.LiveGameBroadcast.2'); } },
+  { id: 'UNSELFISH_PASS', get label() { return t('dashboard.LiveGameBroadcast.3'); }, get effect() { return t('dashboard.LiveGameBroadcast.4'); } },
+  { id: 'LOCKDOWN_DEFENSE', get label() { return t('dashboard.LiveGameBroadcast.5'); }, get effect() { return t('dashboard.LiveGameBroadcast.6'); } },
+  { id: 'PACE_CONSERVE', get label() { return t('dashboard.LiveGameBroadcast.7'); }, get effect() { return t('dashboard.LiveGameBroadcast.8'); } },
 ];
 
 const COURT_W = 320;

@@ -1,5 +1,6 @@
 'use client';
 
+import { display } from '../../i18n/display';
 import React, { useMemo, useState } from 'react';
 import { ChevronDown, ChevronUp, Loader2 } from 'lucide-react';
 import {
@@ -163,7 +164,7 @@ export function FeedbackModal({
             </label>
             {type && (
               <span className="text-[12px] font-medium text-[var(--t-accent-ink)]">
-                {FEEDBACK_TYPE_LABELS[type]}
+                {display(FEEDBACK_TYPE_LABELS[type])}
               </span>
             )}
           </div>
@@ -195,7 +196,7 @@ export function FeedbackModal({
                       : 'bg-[var(--t-g100)] text-[var(--t-g800)] hover:bg-[var(--t-g200)]/80'
                   }`}
                 >
-                  {option.label}
+                  {display(option.label)}
                 </button>
               );
             })}
@@ -291,20 +292,20 @@ export function FeedbackModal({
                 <div className="py-1.5 first:pt-0 flex items-baseline justify-between gap-3">
                   <span className="text-[var(--t-g500)] shrink-0">{t('common.FeedbackModal.19')}</span>
                   <span className="font-semibold text-[var(--t-g900)] text-right truncate">
-                    {type ? FEEDBACK_TYPE_LABELS[type] : t('common.FeedbackModal.20')} ·{' '}
+                    {type ? display(FEEDBACK_TYPE_LABELS[type]) : t('common.FeedbackModal.20')} ·{' '}
                     {title.trim() || t('common.FeedbackModal.21')}
                   </span>
                 </div>
                 {contextRows.map((row) => (
                   <div
-                    key={row.label}
+                    key={display(row.label)}
                     className="py-1.5 last:pb-0 flex items-baseline justify-between gap-3"
                   >
                     <span className="text-[var(--t-g500)] shrink-0">
-                      {row.label}
+                      {display(row.label)}
                     </span>
                     <span className="font-medium text-[var(--t-g800)] text-right tabular-nums break-all">
-                      {row.value}
+                      {display(row.value)}
                     </span>
                   </div>
                 ))}

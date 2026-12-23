@@ -1,5 +1,6 @@
 'use client';
 
+import { display } from '../../../i18n/display';
 import React, { useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 import {
@@ -176,7 +177,7 @@ export function LastSeasonSummary({
                             {entry.name}
                           </span>
                           <span className="text-[11px] text-[var(--t-g500)] shrink-0">
-                            {entry.teamShortName} · {entry.pos}
+                            {display(entry.teamShortName)} · {entry.pos}
                           </span>
                         </div>
                         <span className="block text-[12px] text-[var(--t-g500)] tabular-nums">
@@ -198,7 +199,7 @@ export function LastSeasonSummary({
           <p className="text-[16px] font-bold text-[var(--t-g900)]">
             {t('dashboard.season.LastSeasonSummary.9', { seasonYear: career.seasonYear })}</p>
           <p className="text-[13px] text-[var(--t-g500)]">
-            {t('dashboard.season.LastSeasonSummary.10', { name: leagueInfo.name, games: leagueInfo.games })}</p>
+            {t('dashboard.season.LastSeasonSummary.10', { name: display(leagueInfo.name), games: leagueInfo.games })}</p>
         </section>
       )}
     </>
