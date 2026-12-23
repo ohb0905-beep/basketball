@@ -1,5 +1,7 @@
 'use client';
 
+import { display } from '../../i18n/display';
+
 import React, { useState } from 'react';
 import {
   Award,
@@ -120,7 +122,7 @@ export function TrophyCabinetSection({
                       {champ.titleLabel}
                     </span>
                     <span className="text-[12px] text-[var(--t-g500)]">
-                      · {champ.teamName}
+                      · {display(champ.teamName)}
                     </span>
                   </div>
                   <p className="text-[12px] text-[var(--t-g500)] tabular-nums mt-0.5">
@@ -224,7 +226,7 @@ export function TrophyCabinetSection({
                           {ent.year}
                         </span>
                         <span className="text-[var(--t-g700)]">
-                          {ent.teamName}
+                          {display(ent.teamName)}
                         </span>
                         <span className="text-[var(--t-g500)] text-[12px]">
                           {' '}

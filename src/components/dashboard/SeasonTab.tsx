@@ -1,5 +1,6 @@
 'use client';
 
+import { display } from '../../i18n/display';
 import { useEffect, useState } from 'react';
 import { Zap } from 'lucide-react';
 import {
@@ -28,7 +29,6 @@ import { PersonalCareSheet } from './season/PersonalCareSheet';
 import { SeasonDetailSheet } from './season/SeasonDetailSheet';
 import { t } from '../../i18n';
 
-const RHYTHM_LABELS = [t('dashboard.SeasonTab.1'), t('dashboard.SeasonTab.2'), t('dashboard.SeasonTab.3'), t('dashboard.SeasonTab.4')];
 
 export function SeasonTab() {
   const career = useCareerStore((s) => s.career);
@@ -190,12 +190,12 @@ export function SeasonTab() {
 
   const currentRhythmStep =
     progress >= 100
-      ? RHYTHM_LABELS[3]
+      ? t('dashboard.SeasonTab.4')
       : progress >= 75
-      ? RHYTHM_LABELS[2]
+      ? t('dashboard.SeasonTab.3')
       : progress >= 50
-      ? RHYTHM_LABELS[1]
-      : RHYTHM_LABELS[0];
+      ? t('dashboard.SeasonTab.2')
+      : t('dashboard.SeasonTab.1');
 
   // 하단 플로팅 CTA 도크 표시 여부
   const showRegularSeasonDock =
@@ -280,7 +280,7 @@ export function SeasonTab() {
         >
           <div className="flex items-baseline justify-between gap-2">
             <span className="text-[12px] font-bold text-[var(--t-accent-ink)]">
-              {t('dashboard.SeasonTab.9', { shortName: leagueInfo.shortName })}{' '}
+              {t('dashboard.SeasonTab.9', { shortName: display(leagueInfo.shortName) })}{' '}
               {featuredChase.isAlreadyHolder ? t('dashboard.SeasonTab.10') : t('dashboard.SeasonTab.11')}
             </span>
             <span className="text-[12px] font-bold text-[var(--t-g500)] tabular-nums">
@@ -290,7 +290,7 @@ export function SeasonTab() {
 
           <div className="flex items-baseline justify-between gap-2">
             <span className="text-[15px] font-bold text-[var(--t-g900)] truncate">
-              {featuredChase.entry.label}
+              {display(featuredChase.entry.label)}
             </span>
             <span className="text-[13px] font-bold text-[var(--t-g900)] tabular-nums shrink-0">
               {featuredChase.entry.unit === '점' || featuredChase.entry.unit === '회'

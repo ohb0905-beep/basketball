@@ -1,5 +1,6 @@
 'use client';
 
+import { display } from '../../i18n/display';
 import React, { useState } from 'react';
 import { generateLeagueFallbackSvgDataUri } from '../../data/logoFallbacks';
 import { useCareerStore } from '../../store/useCareerStore';
@@ -52,13 +53,13 @@ export function TeamEmblem({ team, size = 'md', className = '' }: TeamEmblemProp
       className={`${sizeClasses} ${className} relative flex items-center justify-center ${
         isNationalFlag ? 'rounded-xl p-0.5' : 'rounded-full p-1'
       } bg-[var(--t-g100)] shrink-0 overflow-hidden select-none`}
-      title={team.name}
+      title={display(team.name)}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         key={activeSrc}
         src={activeSrc}
-        alt={team.name}
+        alt={display(team.name)}
         className="w-full h-full object-contain"
         referrerPolicy="no-referrer"
         onError={() => {

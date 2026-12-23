@@ -1,5 +1,6 @@
 'use client';
 
+import { display } from '../../i18n/display';
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUp, RotateCcw } from 'lucide-react';
@@ -109,7 +110,7 @@ export function JerseyRetirementStage({
                 </div>
               </div>
               <p className="text-[11px] font-bold tracking-[0.08em] text-white/80 truncate">
-                {team.shortName}
+                {display(team.shortName)}
               </p>
               <p className="text-[48px] font-bold leading-none tracking-[-0.04em] text-white tabular-nums my-2">
                 {jerseyNumber}
@@ -127,8 +128,8 @@ export function JerseyRetirementStage({
           <div className="w-full max-w-[360px] text-center space-y-3 pt-2">
             <p className="text-[13px] font-semibold text-[#fbbf24]">
               {isRaised
-                ? t('retirement.JerseyRetirementStage.1', { name: team.name, jerseyNumber })
-                : t('retirement.JerseyRetirementStage.2', { name: team.name })}
+                ? t('retirement.JerseyRetirementStage.1', { name: display(team.name), jerseyNumber })
+                : t('retirement.JerseyRetirementStage.2', { name: display(team.name) })}
             </p>
 
             {!isRaised ? (

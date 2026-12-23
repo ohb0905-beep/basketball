@@ -1,5 +1,6 @@
 'use client';
 
+import { display } from '../../i18n/display';
 import React, { useState } from 'react';
 import { ChevronRight, Play, Trash2 } from 'lucide-react';
 import { LEAGUE_CONFIG } from '../../data/leagues';
@@ -335,10 +336,10 @@ export function BestFiveCourt() {
                           unlocked ? 'text-[var(--t-g900)]' : 'text-[var(--t-g400)]'
                         }`}
                       >
-                        {tier.title}
+                        {display(tier.title)}
                       </span>
                       <span className="block text-[12px] text-[var(--t-g500)] leading-snug">
-                        {tier.criteria}
+                        {display(tier.criteria)}
                       </span>
                     </div>
                     <span
@@ -378,7 +379,7 @@ export function BestFiveCourt() {
                         : 'bg-[var(--t-g100)] text-[var(--t-g600)]'
                     }`}
                   >
-                    {LEAGUE_CONFIG[lg].shortName}
+                    {display(LEAGUE_CONFIG[lg].shortName)}
                   </button>
                 );
               })}
@@ -388,8 +389,8 @@ export function BestFiveCourt() {
               {normalizedRecords[selectedRecordLeague].map((rec) => {
                 const isInt = rec.unit === '점' || rec.unit === '회';
                 const formatted = isInt
-                  ? `${rec.value.toLocaleString()}${rec.unit}`
-                  : `${rec.value.toFixed(1)} ${rec.unit}`;
+                  ? `${rec.value.toLocaleString()}${display(rec.unit)}`
+                  : `${rec.value.toFixed(1)} ${display(rec.unit)}`;
                 return (
                   <div
                     key={rec.id}
@@ -397,13 +398,13 @@ export function BestFiveCourt() {
                   >
                     <div className="min-w-0">
                       <span className="block text-[14px] font-bold text-[var(--t-g900)] truncate">
-                        {rec.label}
+                        {display(rec.label)}
                       </span>
                       <span className="block text-[12px] text-[var(--t-g500)] truncate">
                         {rec.isUserRecord && (
                           <span className="font-bold text-[var(--t-accent-ink)] mr-1">{t('home.BestFiveCourt.20')}</span>
                         )}
-                        {rec.holderName} · {rec.teamName} ({rec.year})
+                        {rec.isUserRecord ? rec.holderName : display(rec.holderName)} · {display(rec.teamName)} ({rec.year})
                       </span>
                     </div>
                     <span
@@ -432,7 +433,7 @@ export function BestFiveCourt() {
         }
         subtitle={
           selectedEntry
-            ? `${selectedEntry.primaryPos} · ${selectedEntry.legacyTitle}`
+            ? `${selectedEntry.primaryPos} · ${display(selectedEntry.legacyTitle)}`
             : undefined
         }
         onClose={closeEntry}
@@ -443,7 +444,7 @@ export function BestFiveCourt() {
               <TeamEmblem team={selectedEntry.iconicTeam} size="lg" />
               <div className="min-w-0">
                 <p className="text-[16px] font-bold text-[var(--t-g900)] truncate">
-                  {selectedEntry.iconicTeam.name}
+                  {display(selectedEntry.iconicTeam.name)}
                 </p>
                 <p className="text-[13px] font-semibold text-[var(--t-accent-ink)] mt-0.5">
                   {selectedEntry.jerseyRetired
@@ -529,7 +530,7 @@ export function BestFiveCourt() {
                   <span className="text-[var(--t-g600)] shrink-0">{t('home.BestFiveCourt.32')}</span>
                   <span className="font-semibold text-[var(--t-g800)] text-right truncate">
                     {selectedEntry.traits
-                      .map((tId) => getTraitInfo(tId).name)
+                      .map((tId) => display(getTraitInfo(tId).name))
                       .join(' · ')}
                   </span>
                 </div>

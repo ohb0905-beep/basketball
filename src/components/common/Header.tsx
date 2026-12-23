@@ -12,7 +12,8 @@ import {
 } from '../../data/teams';
 import { useTheme } from '../../hooks/useTheme';
 import { useCareerStore } from '../../store/useCareerStore';
-import { t } from '../../i18n';
+import { toggleLocale } from '../../i18n/useLocale';
+import { getLocale, t } from '../../i18n';
 
 interface HeaderProps {
   onRequestResetModal?: () => void;
@@ -158,6 +159,14 @@ export function Header({
         </button>
 
         <div className="flex items-center gap-0.5 shrink-0">
+          <button
+            type="button"
+            className="min-h-[44px] min-w-[40px] text-[13px] font-semibold cursor-pointer"
+            aria-label={getLocale() === 'en' ? t('language.korean') : 'English'}
+            onClick={toggleLocale}
+          >
+            {getLocale() === 'en' ? 'KO' : 'EN'}
+          </button>
           {hasCareer && view !== 'DASHBOARD' && !isRetired && (
             <button
               type="button"

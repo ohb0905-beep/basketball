@@ -5,6 +5,7 @@
  */
 export const ko = {
   // ── app/layout.tsx
+  'language.korean': '한국어',
   'app.layout.1': '로드 투 MVP',
   'app.layout.2': '고교 신입생으로 시작해 대학, KBL, 해외 리그, G리그, NCAA를 거쳐 NBA MVP와 영구결번 레전드에 도전하는 농구 커리어 시뮬레이션',
   'app.layout.3': '로드투MVP',

@@ -8,6 +8,8 @@ import {
   InternationalTournamentRecord,
   CareerState,
 } from '../../../types/game';
+import { display } from '../../../i18n/display';
+import { internationalSummary } from '../../../i18n/live';
 import { t } from '../../../i18n';
 
 function getInternationalResultLabel(
@@ -43,7 +45,7 @@ export function InternationalSummaryCard({
                 <span className="text-[12px] font-bold text-[var(--t-accent-ink)]">{t('dashboard.season.InternationalSummaryCard.7', { year: career.lastInternationalSummary.year })}
                 </span>
                 <h2 className="text-[17px] font-bold tracking-[-0.02em] text-[var(--t-g900)] mt-0.5 truncate">
-                  {career.lastInternationalSummary.tournamentName} ·{' '}
+                  {display(career.lastInternationalSummary.tournamentName)} ·{' '}
                   {getInternationalResultLabel(career.lastInternationalSummary.result)}
                 </h2>
               </div>
@@ -58,7 +60,7 @@ export function InternationalSummaryCard({
             </div>
 
             <p className="text-[13px] text-[var(--t-g700)] leading-relaxed">
-              {career.lastInternationalSummary.summaryHeadline}
+              {internationalSummary(career.lastInternationalSummary)}
             </p>
 
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-bold tabular-nums">
@@ -83,11 +85,11 @@ export function InternationalSummaryCard({
               <div className="divide-y divide-[var(--t-g100)] border-t border-[var(--t-g100)] text-[12px] tabular-nums">
                 {career.lastInternationalSummary.matches.map((m, idx) => (
                   <div
-                    key={`${m.stageLabel}-${idx}`}
+                    key={`${display(m.stageLabel)}-${idx}`}
                     className="py-2 flex items-center justify-between gap-2"
                   >
                     <span className="text-[var(--t-g600)] truncate">
-                      {m.stageLabel} · vs {m.opponentName}
+                      {display(m.stageLabel)} · vs {display(m.opponentName)}
                     </span>
                     <span
                       className={`font-bold shrink-0 ${

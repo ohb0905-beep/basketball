@@ -1,5 +1,6 @@
 'use client';
 
+import { display } from '../../../i18n/display';
 import { motion } from 'motion/react';
 import { Crown, Trophy } from 'lucide-react';
 import {
@@ -165,7 +166,7 @@ export function Bracket16Layout({
                     </span>
                     <TeamEmblem team={championEntry.team} size="sm" />
                     <span className="text-[12px] font-bold text-[var(--t-g900)]">
-                      {championEntry.team.shortName}
+                      {display(championEntry.team.shortName)}
                     </span>
                   </motion.div>
                 ) : (
@@ -408,7 +409,7 @@ export function Bracket12Layout({
                 </span>
                 <TeamEmblem team={championEntry.team} size="sm" />
                 <span className="text-[12px] font-bold text-[var(--t-g900)]">
-                  {championEntry.team.shortName}
+                  {display(championEntry.team.shortName)}
                 </span>
               </div>
             )}
@@ -608,7 +609,7 @@ export function Bracket8Layout({
                 </span>
                 <TeamEmblem team={championEntry.team} size="sm" />
                 <span className="text-[12px] font-bold text-[var(--t-g900)]">
-                  {championEntry.team.shortName}
+                  {display(championEntry.team.shortName)}
                 </span>
               </div>
             )}
@@ -780,7 +781,7 @@ export function Bracket6Layout({
                 </span>
                 <TeamEmblem team={championEntry.team} size="sm" />
                 <span className="text-[12px] font-bold text-[var(--t-g900)]">
-                  {championEntry.team.shortName}
+                  {display(championEntry.team.shortName)}
                 </span>
               </div>
             )}
@@ -913,7 +914,7 @@ export function Bracket4Layout({
                   <Crown className="w-3 h-3" />{' '}{t('dashboard.bracket.BracketLayouts.29')}</span>
                 <TeamEmblem team={championEntry.team} size="sm" />
                 <span className="text-[12px] font-bold text-[var(--t-g900)]">
-                  {championEntry.team.shortName}
+                  {display(championEntry.team.shortName)}
                 </span>
               </div>
             )}

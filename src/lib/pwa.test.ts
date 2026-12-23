@@ -8,7 +8,7 @@ import {
   markInstallGuideDismissed,
   resolveInstallGuideKind,
 } from './pwa';
-import manifest from '../../app/manifest';
+import manifest from '../i18n/manifest';
 
 const ANDROID = 'Mozilla/5.0 (Linux; Android 14; SM-S918N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36';
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1';
@@ -60,4 +60,12 @@ test('1.1.4 오프라인 캐시는 통계·관리자 요청을 건드리지 않�
   assert.match(sw, /url\.pathname\.startsWith\('\/admin\/'\)/);
   assert.match(sw, /searchParams\.get\('v'\)/);
   assert.match(sw, /request\.mode === 'navigate'[\s\S]*networkFirst/);
+});
+
+test('English installs open in English and keep the same app identity', () => {
+  const app = manifest('en');
+  assert.equal(app.id, manifest().id);
+  assert.equal(app.name, 'Road to MVP');
+  assert.equal(app.lang, 'en');
+  assert.equal(app.start_url, '/?lang=en');
 });

@@ -1,5 +1,6 @@
 'use client';
 
+import { display } from '../../i18n/display';
 import React, { forwardRef } from 'react';
 import {
   CAREER_CARD_HEIGHT,
@@ -80,7 +81,7 @@ export const CareerShareCard = forwardRef<HTMLDivElement, CareerShareCardProps>(
             <span style={{ fontSize: 64, lineHeight: 1 }}>{data.legacyEmoji}</span>
           )}
           <span style={{ fontSize: 36, fontWeight: 700, color: CARD_COLORS.gold, ...ellipsis }}>
-            {data.legacyTitle}
+            {display(data.legacyTitle)}
           </span>
           <span style={{ marginLeft: 'auto', fontSize: 30, fontWeight: 700, color: CARD_COLORS.sub }}>{t('retirement.CareerShareCard.1', { legacyScore: data.legacyScore })}
           </span>
@@ -118,7 +119,7 @@ export const CareerShareCard = forwardRef<HTMLDivElement, CareerShareCardProps>(
         {data.honorLines.length > 0 && (
           <div style={{ marginTop: 36, display: 'flex', flexDirection: 'column', gap: 10 }}>
             {data.honorLines.map((line) => (
-              <div key={line.label} style={{ display: 'flex', alignItems: 'baseline', gap: 20 }}>
+              <div key={display(line.label)} style={{ display: 'flex', alignItems: 'baseline', gap: 20 }}>
                 <span
                   style={{
                     width: 180,
@@ -129,10 +130,10 @@ export const CareerShareCard = forwardRef<HTMLDivElement, CareerShareCardProps>(
                     ...ellipsis,
                   }}
                 >
-                  {line.label === '아마추어' ? line.label : `🏆 ${line.label}`}
+                  {line.label === '아마추어' ? display(line.label) : `🏆 ${display(line.label)}`}
                 </span>
                 <span style={{ fontSize: 30, fontWeight: 700, color: CARD_COLORS.text, ...ellipsis }}>
-                  {line.text}
+                  {display(line.text)}
                 </span>
               </div>
             ))}
@@ -176,7 +177,7 @@ export const CareerShareCard = forwardRef<HTMLDivElement, CareerShareCardProps>(
                       <img
                         key={`${src}-${retryToken}`}
                         src={src}
-                        alt={stint.teamShortName}
+                        alt={display(stint.teamShortName)}
                         crossOrigin="anonymous"
                         style={{ width: 88, height: 88, objectFit: 'contain' }}
                         onLoad={() => onLogoStatus(stint.teamId, true)}
@@ -194,7 +195,7 @@ export const CareerShareCard = forwardRef<HTMLDivElement, CareerShareCardProps>(
                       ...ellipsis,
                     }}
                   >
-                    {stint.teamShortName}
+                    {display(stint.teamShortName)}
                   </div>
                   <div
                     style={{
@@ -206,7 +207,7 @@ export const CareerShareCard = forwardRef<HTMLDivElement, CareerShareCardProps>(
                       ...ellipsis,
                     }}
                   >
-                    {t('retirement.CareerShareCard.7', { leagueShortName: stint.leagueShortName, seasons: stint.seasons })}</div>
+                    {t('retirement.CareerShareCard.7', { leagueShortName: display(stint.leagueShortName), seasons: stint.seasons })}</div>
                 </div>
               </React.Fragment>
             );
@@ -226,7 +227,7 @@ export const CareerShareCard = forwardRef<HTMLDivElement, CareerShareCardProps>(
               color: CARD_COLORS.sub,
               ...ellipsis,
             }}
-          >{t('retirement.CareerShareCard.9', { peakSeasonLabel: data.peakSeasonLabel })}
+          >{t('retirement.CareerShareCard.9', { peakSeasonLabel: display(data.peakSeasonLabel) })}
           </div>
         )}
 

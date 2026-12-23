@@ -1,14 +1,17 @@
 import type { MetadataRoute } from 'next';
-import { getLocale, t } from '../src/i18n';
+import { en } from './en';
+import { ko } from './ko';
+import type { Locale } from './index';
 
-export default function manifest(): MetadataRoute.Manifest {
+export default function manifest(lang: Locale = 'ko'): MetadataRoute.Manifest {
+  const messages = lang === 'en' ? en : ko;
   return {
     id: '/',
-    name: t('app.manifest.1'),
-    short_name: t('app.manifest.2'),
-    description: t('app.manifest.3'),
-    lang: getLocale(),
-    start_url: '/',
+    name: messages['app.manifest.1'],
+    short_name: messages['app.manifest.2'],
+    description: messages['app.manifest.3'],
+    lang,
+    start_url: lang === 'en' ? '/?lang=en' : '/',
     scope: '/',
     display: 'standalone',
     orientation: 'portrait',

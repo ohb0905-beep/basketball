@@ -1,5 +1,6 @@
 'use client';
 
+import { display } from '../../i18n/display';
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
@@ -35,12 +36,12 @@ import { formatCashDelta, stripLeadingEmoji } from '../../utils/formatters';
 import { t } from '../../i18n';
 
 const STAT_LABEL_KO: Record<keyof PlayerStats, string> = {
-  ins: t('common.Modal.1'),
-  out: t('common.Modal.2'),
-  ply: t('common.Modal.3'),
-  def: t('common.Modal.4'),
-  reb: t('common.Modal.5'),
-  phy: t('common.Modal.6'),
+  get ins() { return t('common.Modal.1'); },
+  get out() { return t('common.Modal.2'); },
+  get ply() { return t('common.Modal.3'); },
+  get def() { return t('common.Modal.4'); },
+  get reb() { return t('common.Modal.5'); },
+  get phy() { return t('common.Modal.6'); },
 };
 
 export interface ModalProps {
@@ -199,8 +200,8 @@ export function CareerEventModal({
               <div className="flex items-center justify-between gap-2 text-[12px] font-semibold">
                 <span className="text-[var(--t-accent-ink)] truncate">
                   {event.arcTitle
-                    ? `${event.arcTitle} · ${event.subtitle}`
-                    : event.subtitle || t('common.Modal.8')}
+                    ? `${display(event.arcTitle)} · ${display(event.subtitle || '')}`
+                    : display(event.subtitle || '') || t('common.Modal.8')}
                 </span>
                 {career && (
                   <span className="text-[var(--t-g500)] tabular-nums shrink-0">{t('common.Modal.9', { v: formatCashDelta(currentCash).replace('+', '') })}
@@ -208,17 +209,17 @@ export function CareerEventModal({
                 )}
               </div>
               <h2 className="text-[20px] font-bold tracking-[-0.03em] text-[var(--t-g900)] leading-snug">
-                {event.title}
+                {display(event.title)}
               </h2>
               <p className="text-[14px] text-[var(--t-g600)] leading-relaxed">
-                {event.description}
+                {display(event.description)}
               </p>
             </div>
 
             {rollingChoice ? (
               <div className="py-6 px-4 rounded-2xl bg-[var(--t-g100)] text-center space-y-3.5">
                 <p className="text-[15px] font-bold text-[var(--t-g900)]">
-                  {rollingChoice.label}
+                  {display(rollingChoice.label)}
                 </p>
                 <div className="w-full h-1.5 rounded-full bg-[var(--t-g200)] overflow-hidden">
                   <motion.div
@@ -302,7 +303,7 @@ export function CareerEventModal({
                           {isLockedByReq && (
                             <Lock className="w-3.5 h-3.5 text-[var(--t-g400)] shrink-0" />
                           )}
-                          <span>{choice.label}</span>
+                          <span>{display(choice.label)}</span>
                         </span>
                         <span
                           className={`text-[12px] font-bold tabular-nums shrink-0 ${metaColor}`}
@@ -320,28 +321,28 @@ export function CareerEventModal({
                           }`}
                         >
                           {isLockedByReq
-                            ? t('common.Modal.17', { missingSummary: (unlockStatus.missingSummary) ?? '' })
-                            : t('common.Modal.18', { requirementLabel: unlockStatus.requirementLabel.replace(
+                            ? t('common.Modal.17', { missingSummary: display(unlockStatus.missingSummary ?? '') })
+                            : t('common.Modal.18', { requirementLabel: display(unlockStatus.requirementLabel.replace(
                                 /^전용 분기\s*·\s*/,
                                 ''
-                              ) })}
+                              )) })}
                         </p>
                       )}
 
                       <p className="text-[13px] text-[var(--t-g600)] leading-snug">
-                        {choice.description}
+                        {display(choice.description)}
                       </p>
 
                       {(choice.effectSummary || (choice.successCheck && career)) && (
                         <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[12px]">
                           {choice.effectSummary && (
                             <span className="font-semibold text-[var(--t-g700)]">
-                              {choice.effectSummary}
+                              {display(choice.effectSummary)}
                             </span>
                           )}
                           {choice.successCheck && career && (
                             <span className="font-medium text-[var(--t-g500)] tabular-nums">
-                              {choice.successCheck.label ||
+                              {display(choice.successCheck.label || '') ||
                                 STAT_LABEL_KO[choice.successCheck.statKey]}{' '}
                               {career.stats[choice.successCheck.statKey]}
                             </span>
@@ -472,15 +473,15 @@ export function CareerEventModal({
                 )}
               </div>
               <h3 className="text-[20px] font-bold tracking-[-0.03em] text-[var(--t-g900)] leading-snug">
-                {lastOutcome.eventTitle}
+                {display(lastOutcome.eventTitle)}
               </h3>
               <p className="text-[13px] text-[var(--t-g500)]">
-                {lastOutcome.choiceLabel}
+                {display(lastOutcome.choiceLabel)}
               </p>
             </div>
 
             <p className="text-[14px] text-[var(--t-g700)] leading-relaxed">
-              {lastOutcome.narrative}
+              {display(lastOutcome.narrative)}
             </p>
 
             {deltaItems.length > 0 && (
@@ -509,7 +510,7 @@ export function CareerEventModal({
               <div className="p-3.5 rounded-2xl bg-[var(--t-g100)] space-y-1">
                 <p className="text-[11px] font-bold text-[var(--t-accent-ink)]">{t('common.Modal.29')}</p>
                 <p className="text-[13px] text-[var(--t-g800)] leading-relaxed">
-                  {lastOutcome.arcProgressNote}
+                  {display(lastOutcome.arcProgressNote)}
                 </p>
               </div>
             )}
@@ -966,11 +967,11 @@ export function ToastBanner() {
       <span className={`w-1 h-7 rounded-full shrink-0 ${accentBar}`} />
       <div className="flex-1 min-w-0">
         <p className="text-[13px] font-semibold leading-snug truncate">
-          {stripLeadingEmoji(toast.title)}
+          {display(stripLeadingEmoji(toast.title))}
         </p>
         {toast.description && (
           <p className="text-[12px] opacity-75 truncate mt-0.5">
-            {toast.description}
+            {display(toast.description)}
           </p>
         )}
       </div>

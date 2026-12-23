@@ -1,5 +1,6 @@
 'use client';
 
+import { display } from '../../i18n/display';
 import React, { useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { POSITION_HEIGHT_RANGES, POSITION_LABELS } from '../../data/archetypes';
@@ -35,12 +36,12 @@ import { getScoutingBalanceBadges } from '../create/PlayerCreator';
 import { t } from '../../i18n';
 
 const STAT_META: { key: keyof PlayerStats; label: string; code: string }[] = [
-  { key: 'ins', label: t('dashboard.TrainingTab.1'), code: 'INS' },
-  { key: 'out', label: t('dashboard.TrainingTab.2'), code: 'OUT' },
-  { key: 'ply', label: t('dashboard.TrainingTab.3'), code: 'PLY' },
-  { key: 'def', label: t('dashboard.TrainingTab.4'), code: 'DEF' },
-  { key: 'reb', label: t('dashboard.TrainingTab.5'), code: 'REB' },
-  { key: 'phy', label: t('dashboard.TrainingTab.6'), code: 'PHY' },
+  { key: 'ins', get label() { return t('dashboard.TrainingTab.1'); }, code: 'INS' },
+  { key: 'out', get label() { return t('dashboard.TrainingTab.2'); }, code: 'OUT' },
+  { key: 'ply', get label() { return t('dashboard.TrainingTab.3'); }, code: 'PLY' },
+  { key: 'def', get label() { return t('dashboard.TrainingTab.4'); }, code: 'DEF' },
+  { key: 'reb', get label() { return t('dashboard.TrainingTab.5'); }, code: 'REB' },
+  { key: 'phy', get label() { return t('dashboard.TrainingTab.6'); }, code: 'PHY' },
 ];
 
 const TRAINING_PRESETS: {
@@ -51,20 +52,20 @@ const TRAINING_PRESETS: {
 }[] = [
   {
     id: 'SHOOTING_SPACING',
-    label: t('dashboard.TrainingTab.7'),
-    desc: t('dashboard.TrainingTab.8'),
+    get label() { return t('dashboard.TrainingTab.7'); },
+    get desc() { return t('dashboard.TrainingTab.8'); },
     matchesFocus: (f) => f === 'OUTSIDE_SHOOTING',
   },
   {
     id: 'ALL_AROUND',
-    label: t('dashboard.TrainingTab.9'),
-    desc: t('dashboard.TrainingTab.10'),
+    get label() { return t('dashboard.TrainingTab.9'); },
+    get desc() { return t('dashboard.TrainingTab.10'); },
     matchesFocus: (f) => f === 'BALANCED',
   },
   {
     id: 'DEFENSE_GLASS',
-    label: t('dashboard.TrainingTab.11'),
-    desc: t('dashboard.TrainingTab.12'),
+    get label() { return t('dashboard.TrainingTab.11'); },
+    get desc() { return t('dashboard.TrainingTab.12'); },
     matchesFocus: (f, pos) =>
       pos === 'PF' || pos === 'C'
         ? f === 'REBOUND_POST'
@@ -72,8 +73,8 @@ const TRAINING_PRESETS: {
   },
   {
     id: 'PHYSICAL_ENGINE',
-    label: t('dashboard.TrainingTab.13'),
-    desc: t('dashboard.TrainingTab.14'),
+    get label() { return t('dashboard.TrainingTab.13'); },
+    get desc() { return t('dashboard.TrainingTab.14'); },
     matchesFocus: (f) => f === 'PHYSICAL_CONDITIONING',
   },
 ];
@@ -83,13 +84,13 @@ const TRAINING_FOCUS_OPTIONS: {
   label: string;
   tag: string;
 }[] = [
-  { id: 'BALANCED', label: t('dashboard.TrainingTab.15'), tag: t('dashboard.TrainingTab.10') },
-  { id: 'OUTSIDE_SHOOTING', label: t('dashboard.TrainingTab.2'), tag: t('dashboard.TrainingTab.16') },
-  { id: 'INSIDE_SCORING', label: t('dashboard.TrainingTab.17'), tag: t('dashboard.TrainingTab.18') },
-  { id: 'PLAYMAKING', label: t('dashboard.TrainingTab.19'), tag: t('dashboard.TrainingTab.20') },
-  { id: 'DEFENSE_LOCKDOWN', label: t('dashboard.TrainingTab.21'), tag: t('dashboard.TrainingTab.22') },
-  { id: 'REBOUND_POST', label: t('dashboard.TrainingTab.23'), tag: t('dashboard.TrainingTab.24') },
-  { id: 'PHYSICAL_CONDITIONING', label: t('dashboard.TrainingTab.25'), tag: t('dashboard.TrainingTab.26') },
+  { id: 'BALANCED', get label() { return t('dashboard.TrainingTab.15'); }, get tag() { return t('dashboard.TrainingTab.10'); } },
+  { id: 'OUTSIDE_SHOOTING', get label() { return t('dashboard.TrainingTab.2'); }, get tag() { return t('dashboard.TrainingTab.16'); } },
+  { id: 'INSIDE_SCORING', get label() { return t('dashboard.TrainingTab.17'); }, get tag() { return t('dashboard.TrainingTab.18'); } },
+  { id: 'PLAYMAKING', get label() { return t('dashboard.TrainingTab.19'); }, get tag() { return t('dashboard.TrainingTab.20'); } },
+  { id: 'DEFENSE_LOCKDOWN', get label() { return t('dashboard.TrainingTab.21'); }, get tag() { return t('dashboard.TrainingTab.22'); } },
+  { id: 'REBOUND_POST', get label() { return t('dashboard.TrainingTab.23'); }, get tag() { return t('dashboard.TrainingTab.24'); } },
+  { id: 'PHYSICAL_CONDITIONING', get label() { return t('dashboard.TrainingTab.25'); }, get tag() { return t('dashboard.TrainingTab.26'); } },
 ];
 
 export function TrainingTab() {
@@ -157,13 +158,13 @@ export function TrainingTab() {
         <div className="min-w-0">
           <h2 className="text-[17px] font-bold tracking-[-0.02em] text-[var(--t-g900)]">{t('dashboard.TrainingTab.27')}</h2>
           <p className="text-[12px] text-[var(--t-g500)] mt-0.5 truncate">
-            {t('dashboard.TrainingTab.28', { label: dnaInfo.label, label2: agingPhase.label, careerMinutes: careerMinutes.toLocaleString() })}</p>
+            {t('dashboard.TrainingTab.28', { label: display(dnaInfo.label), label2: display(agingPhase.label), careerMinutes: careerMinutes.toLocaleString() })}</p>
         </div>
 
         {(career.campAgingShield || agingPhase.phaseId === 'VETERAN_MANAGE' || agingPhase.phaseId === 'DECLINE') && (
           <div className="px-3.5 py-2.5 rounded-2xl bg-[var(--t-g100)] flex items-center justify-between gap-2 text-[12px]">
             <span className="text-[var(--t-g700)] leading-snug">
-              {agingPhase.description}
+              {display(agingPhase.description)}
             </span>
             {career.campAgingShield && (
               <span className="font-bold text-[var(--t-ok)] shrink-0">{t('dashboard.TrainingTab.29')}</span>
@@ -221,7 +222,7 @@ export function TrainingTab() {
           <div className="pt-3.5 border-t border-[var(--t-g100)] space-y-1">
             <span className="block text-[12px] font-semibold text-[var(--t-g500)]">{t('dashboard.TrainingTab.30')}</span>
             <p className="text-[13px] font-medium text-[var(--t-g800)] leading-relaxed">
-              {career.badges.join(' · ')}
+              {career.badges.map(display).join(' · ')}
             </p>
           </div>
         )}
@@ -240,7 +241,7 @@ export function TrainingTab() {
               <div key={axis} className="space-y-1.5 min-w-0">
                 <div className="flex items-baseline justify-between gap-1 text-[12px]">
                   <span className="font-semibold text-[var(--t-g700)] truncate">
-                    {RELATIONSHIP_LABELS[axis]}
+                    {display(RELATIONSHIP_LABELS[axis])}
                   </span>
                   <span className="font-bold text-[var(--t-g900)] tabular-nums shrink-0">
                     {val}
@@ -280,7 +281,7 @@ export function TrainingTab() {
               <div key={arc.id} className="py-2.5 first:pt-0 last:pb-0 space-y-0.5">
                 <div className="flex items-baseline justify-between gap-2 text-[13px]">
                   <span className="font-bold text-[var(--t-g900)] truncate">
-                    {arc.title}
+                    {display(arc.title)}
                   </span>
                   <span
                     className={`text-[12px] font-bold tabular-nums shrink-0 ${
@@ -297,7 +298,7 @@ export function TrainingTab() {
                   </span>
                 </div>
                 <p className="text-[12px] text-[var(--t-g500)] leading-snug">
-                  {arc.summary}
+                  {display(arc.summary)}
                 </p>
               </div>
             );
@@ -398,14 +399,14 @@ export function TrainingTab() {
               >
                 <div className="min-w-0 space-y-0.5">
                   <div className="text-[15px] font-bold text-[var(--t-g900)] truncate">
-                    {camp.title}
+                    {display(camp.title)}
                   </div>
                   <div className="text-[12px] text-[var(--t-g500)] tabular-nums truncate">
-                    {camp.effectText} · {formatCurrencyDetailed(camp.costUsd)}
+                    {display(camp.effectText)} · {formatCurrencyDetailed(camp.costUsd)}
                   </div>
                   {camp.capWarning && (
                     <div className="text-[11px] font-medium text-[var(--t-warn)] truncate">
-                      {camp.capWarning}
+                      {display(camp.capWarning)}
                     </div>
                   )}
                 </div>
@@ -467,7 +468,7 @@ export function TrainingTab() {
             </span>
           </div>
           <p className="text-[13px] text-[var(--t-g600)] leading-relaxed">
-            {rec.coachAdvice}
+            {display(rec.coachAdvice)}
           </p>
 
           {(rec.bestPrimaryPos !== career.primaryPos || rec.canUnlockSecondary) && (

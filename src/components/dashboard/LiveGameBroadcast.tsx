@@ -1,5 +1,7 @@
 'use client';
 
+import { display } from '../../i18n/display';
+import { liveTitle, livePlay, clutchSituation, liveResult } from '../../i18n/live';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { isInternationalLiveGame } from '../../engine/internationalEngine';
@@ -17,10 +19,10 @@ const TACTIC_OPTIONS: {
   label: string;
   effect: string;
 }[] = [
-  { id: 'ACE_HERO', label: t('dashboard.LiveGameBroadcast.1'), effect: t('dashboard.LiveGameBroadcast.2') },
-  { id: 'UNSELFISH_PASS', label: t('dashboard.LiveGameBroadcast.3'), effect: t('dashboard.LiveGameBroadcast.4') },
-  { id: 'LOCKDOWN_DEFENSE', label: t('dashboard.LiveGameBroadcast.5'), effect: t('dashboard.LiveGameBroadcast.6') },
-  { id: 'PACE_CONSERVE', label: t('dashboard.LiveGameBroadcast.7'), effect: t('dashboard.LiveGameBroadcast.8') },
+  { id: 'ACE_HERO', get label() { return t('dashboard.LiveGameBroadcast.1'); }, get effect() { return t('dashboard.LiveGameBroadcast.2'); } },
+  { id: 'UNSELFISH_PASS', get label() { return t('dashboard.LiveGameBroadcast.3'); }, get effect() { return t('dashboard.LiveGameBroadcast.4'); } },
+  { id: 'LOCKDOWN_DEFENSE', get label() { return t('dashboard.LiveGameBroadcast.5'); }, get effect() { return t('dashboard.LiveGameBroadcast.6'); } },
+  { id: 'PACE_CONSERVE', get label() { return t('dashboard.LiveGameBroadcast.7'); }, get effect() { return t('dashboard.LiveGameBroadcast.8'); } },
 ];
 
 const COURT_W = 320;
@@ -612,7 +614,7 @@ export function LiveGameBroadcast() {
               LIVE
             </span>
             <h2 className="text-[18px] font-bold tracking-[-0.02em] text-[var(--t-g900)] truncate">
-              {liveGame.title}
+              {liveTitle(liveGame)}
             </h2>
           </div>
 
@@ -650,8 +652,8 @@ export function LiveGameBroadcast() {
             <div className="px-3 py-2 rounded-xl bg-[var(--t-g100)] text-[12px] text-[var(--t-g600)] flex flex-wrap items-center gap-x-2.5 gap-y-1 tabular-nums">
               <span className="font-bold text-[var(--t-accent-ink)]">{t('dashboard.LiveGameBroadcast.15')}</span>
               {liveGame.internationalPreMatches.map((m, idx) => (
-                <span key={`${m.stageLabel}-${idx}`}>
-                  {m.stageLabel} {m.korScore}:{m.oppScore} {m.opponentName} (
+                <span key={`${display(m.stageLabel)}-${idx}`}>
+                  {display(m.stageLabel)} {m.korScore}:{m.oppScore} {display(m.opponentName)} (
                   {m.won ? t('dashboard.LiveGameBroadcast.16') : t('dashboard.LiveGameBroadcast.17')})
                 </span>
               ))}
@@ -663,7 +665,7 @@ export function LiveGameBroadcast() {
           <div className="flex flex-col items-center gap-1 min-w-0">
             <TeamEmblem team={liveGame.playerTeam} size="md" />
             <span className="text-[12px] font-semibold text-[var(--t-g600)] truncate max-w-full">
-              {liveGame.playerTeam.shortName}
+              {display(liveGame.playerTeam.shortName)}
             </span>
             <span
               data-testid="live-team-score"
@@ -695,7 +697,7 @@ export function LiveGameBroadcast() {
           <div className="flex flex-col items-center gap-1 min-w-0">
             <TeamEmblem team={liveGame.opponentTeam} size="md" />
             <span className="text-[12px] font-semibold text-[var(--t-g600)] truncate max-w-full">
-              {liveGame.opponentTeam.shortName}
+              {display(liveGame.opponentTeam.shortName)}
             </span>
             <span
               data-testid="live-opp-score"
@@ -727,7 +729,7 @@ export function LiveGameBroadcast() {
               <tbody>
                 <tr className="text-[var(--t-g900)]">
                   <td className="text-left font-bold text-[var(--t-accent-ink)] py-1 pr-2 truncate max-w-[96px]">
-                    {liveGame.playerTeam.shortName}
+                    {display(liveGame.playerTeam.shortName)}
                   </td>
                   {liveGame.quarterLogs.map((ql, idx) => {
                     const isCurrentReplayQ =
@@ -747,7 +749,7 @@ export function LiveGameBroadcast() {
                 </tr>
                 <tr className="text-[var(--t-g700)]">
                   <td className="text-left font-semibold py-1 pr-2 truncate max-w-[96px]">
-                    {liveGame.opponentTeam.shortName}
+                    {display(liveGame.opponentTeam.shortName)}
                   </td>
                   {liveGame.quarterLogs.map((ql, idx) => {
                     const isCurrentReplayQ =
@@ -849,7 +851,7 @@ export function LiveGameBroadcast() {
                           {play.teamScoreAfter} : {play.oppScoreAfter}
                         </span>
                       </div>
-                      <p>{play.text}</p>
+                      <p>{livePlay(play, career.name)}</p>
                     </motion.div>
                   );
                 })}
@@ -874,7 +876,7 @@ export function LiveGameBroadcast() {
                 : t('dashboard.LiveGameBroadcast.27', { Math: Math.abs(scoreDiff) })}
             </span>
             <p className="text-[15px] font-bold text-[var(--t-g900)] leading-snug">
-              {liveGame.clutchSituationText}
+              {clutchSituation(liveGame)}
             </p>
           </div>
 
@@ -1009,7 +1011,7 @@ export function LiveGameBroadcast() {
             </div>
           )}
           <p className="text-[15px] font-bold text-[var(--t-g900)] leading-relaxed">
-            {liveGame.finalOutcome.headline}
+            {liveResult(liveGame)}
           </p>
         </section>
       )}

@@ -23,15 +23,17 @@ import { RetirementCeremony } from '../components/retirement/RetirementCeremony'
 import { attachCareerAnalyticsTracker } from '../lib/analytics';
 import { useCareerStore } from '../store/useCareerStore';
 import { hasSeasonBottomDock } from '../utils/formatters';
+import { useLocale } from '../i18n/useLocale';
 import { t } from '../i18n';
 
 const DASHBOARD_TABS = [
-  { id: 'SEASON' as const, label: t('app.1'), icon: Calendar },
-  { id: 'TRAINING' as const, label: t('app.2'), icon: SlidersHorizontal },
-  { id: 'HISTORY' as const, label: t('app.3'), icon: BookMarked },
+  { id: 'SEASON' as const, get label() { return t('app.1'); }, icon: Calendar },
+  { id: 'TRAINING' as const, get label() { return t('app.2'); }, icon: SlidersHorizontal },
+  { id: 'HISTORY' as const, get label() { return t('app.3'); }, icon: BookMarked },
 ];
 
 export default function BenchToMvpApp() {
+  useLocale();
   const view = useCareerStore((s) => s.view);
   const career = useCareerStore((s) => s.career);
   const hofList = useCareerStore((s) => s.hofList);

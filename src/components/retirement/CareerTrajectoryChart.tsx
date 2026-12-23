@@ -1,5 +1,7 @@
 'use client';
 
+import { display } from '../../i18n/display';
+
 import React, { useMemo, useState } from 'react';
 import { RetrospectiveSeasonPoint } from '../../types/game';
 import { t } from '../../i18n';
@@ -277,7 +279,7 @@ export function CareerTrajectoryChart({
         <div className="flex items-baseline justify-between gap-2">
           <div className="min-w-0">
             <span className="text-[14px] font-bold text-[var(--t-g900)] tabular-nums">
-              {t('retirement.CareerTrajectoryChart.16', { year: selected.year, teamName: selected.teamName })}
+              {t('retirement.CareerTrajectoryChart.16', { year: selected.year, teamName: display(selected.teamName) })}
             </span>
             <p className="text-[12px] text-[var(--t-g500)] tabular-nums">
               {t('retirement.CareerTrajectoryChart.17', { leagueShortName: selected.leagueShortName, age: selected.age, ovr: selected.ovr, wins: selected.wins, losses: selected.losses, playoffResult: selected.playoffResult })}</p>

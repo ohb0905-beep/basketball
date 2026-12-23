@@ -26,18 +26,18 @@ const PERSONAL_CARE_ITEMS: {
 }[] = [
   {
     id: 'BIOMECH_SKILL_LAB',
-    effect: t('dashboard.season.PersonalCareSheet.1'),
-    title: t('dashboard.season.PersonalCareSheet.2'),
+    get effect() { return t('dashboard.season.PersonalCareSheet.1'); },
+    get title() { return t('dashboard.season.PersonalCareSheet.2'); },
   },
   {
     id: 'REHAB_LOAD_MGMT',
-    effect: t('dashboard.season.PersonalCareSheet.3'),
-    title: t('dashboard.season.PersonalCareSheet.4'),
+    get effect() { return t('dashboard.season.PersonalCareSheet.3'); },
+    get title() { return t('dashboard.season.PersonalCareSheet.4'); },
   },
   {
     id: 'SIGNATURE_SNEAKER_MARKETING',
-    effect: t('dashboard.season.PersonalCareSheet.5'),
-    title: t('dashboard.season.PersonalCareSheet.6'),
+    get effect() { return t('dashboard.season.PersonalCareSheet.5'); },
+    get title() { return t('dashboard.season.PersonalCareSheet.6'); },
   },
 ];
 

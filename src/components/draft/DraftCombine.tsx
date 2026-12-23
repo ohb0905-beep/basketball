@@ -14,20 +14,20 @@ const COMBINE_DRILLS: {
 }[] = [
   {
     id: 'DRILL_SHOOTING',
-    title: t('draft.DraftCombine.1'),
-    effect: t('draft.DraftCombine.2'),
+    get title() { return t('draft.DraftCombine.1'); },
+    get effect() { return t('draft.DraftCombine.2'); },
     statKey: 'out',
   },
   {
     id: 'DRILL_ATHLETIC',
-    title: t('draft.DraftCombine.3'),
-    effect: t('draft.DraftCombine.4'),
+    get title() { return t('draft.DraftCombine.3'); },
+    get effect() { return t('draft.DraftCombine.4'); },
     statKey: 'phy',
   },
   {
     id: 'DRILL_SCRIMMAGE',
-    title: t('draft.DraftCombine.5'),
-    effect: t('draft.DraftCombine.6'),
+    get title() { return t('draft.DraftCombine.5'); },
+    get effect() { return t('draft.DraftCombine.6'); },
     statKey: 'ply',
   },
 ];

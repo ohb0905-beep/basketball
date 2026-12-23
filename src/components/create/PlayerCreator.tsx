@@ -1,5 +1,6 @@
 'use client';
 
+import { display } from '../../i18n/display';
 import React, { useMemo, useState } from 'react';
 import { ArrowLeft, Search } from 'lucide-react';
 import {
@@ -30,8 +31,8 @@ const POSITIONS: Position[] = ['PG', 'SG', 'SF', 'PF', 'C'];
 /** 1.2.0: 입학할 고교의 나라 */
 type SchoolCountry = 'KR' | 'US';
 const SCHOOL_COUNTRY_TABS: { id: SchoolCountry; label: string; flag: string }[] = [
-  { id: 'KR', label: t('create.PlayerCreator.1'), flag: '🇰🇷' },
-  { id: 'US', label: t('create.PlayerCreator.2'), flag: '🇺🇸' },
+  { id: 'KR', get label() { return t('create.PlayerCreator.1'); }, flag: '🇰🇷' },
+  { id: 'US', get label() { return t('create.PlayerCreator.2'); }, flag: '🇺🇸' },
 ];
 
 function getSchoolsByCountry(country: SchoolCountry) {
@@ -116,7 +117,7 @@ export function PlayerCreator() {
     if (!q) return schoolList;
     return schoolList.filter(
       (t) =>
-        t.name.toLowerCase().includes(q) || t.city.toLowerCase().includes(q)
+        display(t.name).toLowerCase().includes(q) || display(t.city).toLowerCase().includes(q) || t.name.toLowerCase().includes(q) || t.city.toLowerCase().includes(q)
     );
   }, [schoolQuery, schoolList]);
 
@@ -296,7 +297,7 @@ export function PlayerCreator() {
               >
                 {NATIONALITIES.map((n) => (
                   <option key={n.code} value={n.code}>
-                    {n.flag} {n.name}
+                    {n.flag} {display(n.name)}
                   </option>
                 ))}
               </select>
@@ -306,7 +307,7 @@ export function PlayerCreator() {
               >
                 {isKorean
                   ? t('create.PlayerCreator.23')
-                  : t('create.PlayerCreator.24', { name: nationalityInfo.name })}
+                  : t('create.PlayerCreator.24', { name: display(nationalityInfo.name) })}
               </p>
             </div>
           </div>
@@ -320,7 +321,7 @@ export function PlayerCreator() {
             <div className="space-y-1">
               <h1 className="text-[22px] font-bold tracking-[-0.03em] text-[var(--t-g900)] text-balance">{t('create.PlayerCreator.25')}</h1>
               <p className="text-[13px] text-[var(--t-g600)]">
-                {t('create.PlayerCreator.26', { title: currentArch.title, optimalMin: heightRange.optimalMin, optimalMax: heightRange.optimalMax })}</p>
+                {t('create.PlayerCreator.26', { title: display(currentArch.title), optimalMin: heightRange.optimalMin, optimalMax: heightRange.optimalMax })}</p>
             </div>
 
             {/* 5포지션 세그먼트 */}
@@ -340,7 +341,7 @@ export function PlayerCreator() {
                   >
                     <span className="block text-[14px]">{pos}</span>
                     <span className="block text-[10px] text-[var(--t-g500)] truncate px-0.5">
-                      {POSITION_LABELS[pos].split(' ')[0]}
+                      {display(POSITION_LABELS[pos].split(' ')[0])}
                     </span>
                   </button>
                 );
@@ -362,7 +363,7 @@ export function PlayerCreator() {
                     cm
                   </span>
                   <span className="text-[12px] font-semibold text-[var(--t-accent-ink)] ml-2">
-                    {heightMod.label}
+                    {display(heightMod.label)}
                   </span>
                 </div>
               </div>
@@ -457,7 +458,7 @@ export function PlayerCreator() {
             <h1 className="text-[22px] font-bold tracking-[-0.03em] text-[var(--t-g900)] text-balance">{t('create.PlayerCreator.37')}</h1>
             <p className="text-[13px] text-[var(--t-g600)] tabular-nums">
               {jerseyNumber ? `#${jerseyNumber} ` : ''}
-              {name} · {nationalityInfo.flag} {nationalityInfo.name} · {primaryPos} · {heightCm}cm
+              {name} · {nationalityInfo.flag} {display(nationalityInfo.name)} · {primaryPos} · {heightCm}cm
             </p>
           </div>
 
@@ -525,10 +526,10 @@ export function PlayerCreator() {
                   <TeamEmblem team={team} size="sm" />
                   <div className="min-w-0 flex-1">
                     <span className="block text-[15px] font-bold text-[var(--t-g900)] truncate">
-                      {team.name}
+                      {display(team.name)}
                     </span>
                     <span className="block text-[12px] text-[var(--t-g500)] tabular-nums">
-                      {t('create.PlayerCreator.43', { city: team.city, rating: team.rating })}
+                      {t('create.PlayerCreator.43', { city: display(team.city), rating: team.rating })}
                     </span>
                   </div>
                   <SelectionCheckCircle selected={selected} />
@@ -555,7 +556,7 @@ export function PlayerCreator() {
           >
             {step < 3
               ? t('create.PlayerCreator.44')
-              : t('create.PlayerCreator.45', { shortName: selectedSchool.shortName })}
+              : t('create.PlayerCreator.45', { shortName: display(selectedSchool.shortName) })}
           </button>
         </div>
       </div>

@@ -1,5 +1,6 @@
 'use client';
 
+import { display } from '../../../i18n/display';
 import React from 'react';
 import { LEAGUE_CONFIG } from '../../../data/leagues';
 import {
@@ -57,15 +58,15 @@ export function PostseasonCard({
             <div className="flex items-baseline justify-between gap-2">
               <div className="min-w-0">
                 <span className="text-[12px] font-bold text-[var(--t-accent-ink)]">
-                  {t('dashboard.season.PostseasonCard.1', { shortName: leagueInfo.shortName })}</span>
+                  {t('dashboard.season.PostseasonCard.1', { shortName: display(leagueInfo.shortName) })}</span>
                 <h2 className="text-[18px] font-bold tracking-[-0.02em] text-[var(--t-g900)] mt-0.5 truncate">
                   {isBracketClimbing && bracket.playerEliminated
-                    ? t('dashboard.season.PostseasonCard.2', { playoffResultLabel: bracket.playoffResultLabel })
+                    ? t('dashboard.season.PostseasonCard.2', { playoffResultLabel: display(bracket.playoffResultLabel) })
                     : championEntry
-                    ? t('dashboard.season.PostseasonCard.3', { shortName: championEntry.team.shortName, playoffResultLabel: bracket.playoffResultLabel })
+                    ? t('dashboard.season.PostseasonCard.3', { shortName: display(championEntry.team.shortName), playoffResultLabel: display(bracket.playoffResultLabel) })
                     : bracket.playerReachedFinals
                     ? t('dashboard.season.PostseasonCard.4')
-                    : myCurrentSeries?.roundLabel || t('dashboard.season.PostseasonCard.5', { currentRound: bracket.currentRound })}
+                    : display(myCurrentSeries?.roundLabel || '') || t('dashboard.season.PostseasonCard.5', { currentRound: bracket.currentRound })}
                 </h2>
               </div>
               {!bracket.championTeamId && (
@@ -84,21 +85,27 @@ export function PostseasonCard({
                   <TeamEmblem team={championEntry.team} size="md" />
                   <div className="min-w-0">
                     <span className="block text-[11px] font-bold text-[var(--t-gold)]">
-                      {t('dashboard.season.PostseasonCard.7', { shortName: leagueInfo.shortName })}</span>
+                      {t('dashboard.season.PostseasonCard.7', { shortName: display(leagueInfo.shortName) })}</span>
                     <span className="block text-[15px] font-bold text-[var(--t-g900)] truncate">
-                      {championEntry.team.name}
+                      {display(championEntry.team.name)}
                     </span>
                   </div>
                 </div>
                 <span className="text-[12px] font-bold text-[var(--t-g600)] shrink-0">
-                  {bracket.playoffResultLabel}
+                  {display(bracket.playoffResultLabel)}
                 </span>
               </div>
             ) : myCurrentSeries ? (
               <div className="py-4 px-3 rounded-2xl bg-[var(--t-g100)] space-y-2.5">
                 <div className="flex items-center justify-between text-[11px] font-semibold text-[var(--t-g500)] px-1">
                   <span>
-                    {t('dashboard.season.PostseasonCard.8', { roundLabel: myCurrentSeries.roundLabel, bestOf: myCurrentSeries.bestOf, winsNeeded: myCurrentSeries.winsNeeded })}</span>
+                    {myCurrentSeries.bestOf === 1
+                      ? `${display(myCurrentSeries.roundLabel)} · ${t('dashboard.bracket.bracketParts.4')}`
+                      : t('dashboard.season.PostseasonCard.8', {
+                          roundLabel: display(myCurrentSeries.roundLabel),
+                          bestOf: myCurrentSeries.bestOf,
+                          winsNeeded: myCurrentSeries.winsNeeded,
+                        })}</span>
                   <span className="text-[var(--t-accent-ink)]">
                     {myCurrentSeries.winnerId ? t('dashboard.season.PostseasonCard.9') : t('dashboard.season.PostseasonCard.10')}
                   </span>
@@ -108,7 +115,7 @@ export function PostseasonCard({
                   <div className="flex flex-col items-center gap-1 min-w-0">
                     <TeamEmblem team={myCurrentSeries.higherSeed.team} size="md" />
                     <span className="text-[12px] font-bold text-[var(--t-g900)] truncate max-w-full">
-                      {myCurrentSeries.higherSeed.team.shortName}
+                      {display(myCurrentSeries.higherSeed.team.shortName)}
                     </span>
                   </div>
 
@@ -119,7 +126,7 @@ export function PostseasonCard({
                   <div className="flex flex-col items-center gap-1 min-w-0">
                     <TeamEmblem team={myCurrentSeries.lowerSeed.team} size="md" />
                     <span className="text-[12px] font-bold text-[var(--t-g900)] truncate max-w-full">
-                      {myCurrentSeries.lowerSeed.team.shortName}
+                      {display(myCurrentSeries.lowerSeed.team.shortName)}
                     </span>
                   </div>
                 </div>
