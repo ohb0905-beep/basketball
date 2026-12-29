@@ -4,4 +4,4 @@
 export const GAME_VERSION = '1.6.0';
 export const GAME_NAME = '로드 투 MVP';
 /** 플레이어 문의 메일 (ImprovMX로 운영자 메일함에 전달) */
-export const CONTACT_EMAIL = 'contact@roadtomvp.com';
+export const CONTACT_EMAIL = 'contact@roadtogames.com';
